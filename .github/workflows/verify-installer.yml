@@ -3,22 +3,19 @@ on:
   push:
     branches: [verification/windows-v1.0.0]
 permissions:
-  # GitHub requires push access to read draft assets. Only the fixed download step receives the job token.
-  contents: write
+  contents: none
 jobs:
   inspect:
-    if: github.actor == 'wuyangmiemiecheng-hue' && github.repository == 'wuyangmiemiecheng-hue/enargeia-studio'
+    if: github.repository == 'wuyangmiemiecheng-hue/enargeia-studio'
     runs-on: windows-2022
     timeout-minutes: 8
     steps:
       - name: Fetch the official v1.0.0 installer and verify its digest
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
           $setup = Join-Path $env:RUNNER_TEMP 'Enargeia_1.0.0_x64-setup.exe'
-          gh api 'repos/wuyangmiemiecheng-hue/enargeia-studio/releases/assets/890022376' -H 'Accept: application/octet-stream' > $setup
+          curl.exe --fail --location --retry 3 --proto '=https' --proto-redir '=https' -o $setup 'https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases/download/v1.0.0/Enargeia_1.0.0_x64-setup.exe'
           if ($LASTEXITCODE) { throw 'Cannot read release asset' }
           if ((Get-FileHash $setup).Hash -ne '493B01C0332E95ACC46A99DCCC2F77A99C08B8FB2CCBEFADFE06CBB3B76A3161') { throw 'Unexpected installer' }
       - name: Test fresh setup, removal, data retention and reinstall on this disposable VM
@@ -27,7 +24,6 @@ jobs:
           TYPE_OF_RUNNER: ${{ runner.environment }}
         run: |
           $ErrorActionPreference = 'Stop'
-          if ($env:GH_TOKEN -or $env:GITHUB_TOKEN) { throw 'Unexpected credential in install step' }
           if ($env:TYPE_OF_RUNNER -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows') { throw 'Hosted Windows only' }
           $base = Join-Path $env:LOCALAPPDATA 'Enargeia'
           $data = Join-Path $env:LOCALAPPDATA 'studio.enargeia.desktop'
