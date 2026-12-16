@@ -1,0 +1,62 @@
+name: Verify the Enargeia v1.0.0 Windows installer
+on:
+  push:
+    branches: [verification/windows-v1.0.0]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.repository == 'wuyangmiemiecheng-hue/enargeia-studio'
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Fetch the official v1.0.0 installer and verify its digest
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = Join-Path $env:RUNNER_TEMP 'Enargeia_1.0.0_x64-setup.exe'
+          gh api 'repos/wuyangmiemiecheng-hue/enargeia-studio/releases/assets/890022376' -H 'Accept: application/octet-stream' > $setup
+          if ($LASTEXITCODE) { throw 'Cannot read release asset' }
+          if ((Get-FileHash $setup).Hash -ne '493B01C0332E95ACC46A99DCCC2F77A99C08B8FB2CCBEFADFE06CBB3B76A3161') { throw 'Unexpected installer' }
+      - name: Test fresh setup, removal, data retention and reinstall on this disposable VM
+        shell: pwsh
+        env:
+          TYPE_OF_RUNNER: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:TYPE_OF_RUNNER -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows') { throw 'Hosted Windows only' }
+          $base = Join-Path $env:LOCALAPPDATA 'Enargeia'
+          $data = Join-Path $env:LOCALAPPDATA 'studio.enargeia.desktop'
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Enargeia'
+          $setup = Join-Path $env:RUNNER_TEMP 'Enargeia_1.0.0_x64-setup.exe'
+          $app = Join-Path $base 'enargeia.exe'
+          $sample = Join-Path $base 'Kitchen-A.blend'
+          $stored = Join-Path $data 'projects\test\main.blend'
+          $remove = Join-Path $base 'uninstall.exe'
+          if ((Test-Path $base) -or (Test-Path $data) -or (Test-Path $key)) { throw 'Expected a new VM' }
+          function Install-EnargeiaRelease {
+            $code = (Start-Process -FilePath $setup -ArgumentList '/S' -WindowStyle Hidden -PassThru -Wait).ExitCode
+            if ($code -ne 0) { throw "Setup failed with exit code $code" }
+            $entry = Get-ItemProperty -LiteralPath $key
+            if ($entry.DisplayName -cne 'Enargeia' -or $entry.DisplayVersion -ne '1.0.0' -or $entry.InstallLocation.Trim('"') -ne $base -or $entry.UninstallString.Trim('"') -ne $remove) { throw 'Registration mismatch' }
+            if ((Get-FileHash $app).Hash -ne 'C589478C104E6F06363D7936C91DD407EB8E3AD088CE3891060A69DAA140C79B') { throw 'Binary mismatch' }
+            if ((Get-FileHash $sample).Hash -ne '393456f31dfd6ece6ee7a829c2c24032c9eb776e1d47f7b154fa19c51a386c48') { throw 'Sample mismatch' }
+            $files = @(Get-ChildItem -LiteralPath $base -File -Recurse | Sort-Object FullName | Get-FileHash)
+            if ($files.Count -ne 16) { throw 'Incomplete payload' }
+            return ($files.Hash -join ',')
+          }
+          $original = Install-EnargeiaRelease
+          Write-Host 'Clean install verified, including all 16 payload files'
+          New-Item -ItemType Directory -Path (Split-Path $stored) -Force | Out-Null
+          Copy-Item -LiteralPath $sample -Destination $stored
+          $before = (Get-FileHash $stored).Hash
+          $result = (Start-Process -FilePath $remove -ArgumentList '/S' -WindowStyle Hidden -Wait -PassThru).ExitCode
+          if ($result -ne 0) { throw "Uninstaller failed with exit code $result" }
+          for ($i=0; $i -lt 30 -and ((Test-Path $key) -or (Test-Path $app) -or (Test-Path $remove)); $i++) { Start-Sleep -Seconds 1 }
+          if ((Test-Path $key) -or (Test-Path $app) -or (Test-Path $remove) -or (Test-Path $sample)) { throw 'Registered files still present' }
+          if ((Get-FileHash $stored).Hash -ne $before) { throw 'Project changed during removal' }
+          Write-Host 'Uninstall verified, registration gone and copied .blend unchanged'
+          if ((Install-EnargeiaRelease) -cne $original -or (Get-FileHash $stored).Hash -ne $before) { throw 'Reinstall mismatch' }
+          Write-Host 'Reinstall verified with matching payload and project hashes'
