@@ -3,10 +3,11 @@ on:
   push:
     branches: [verification/windows-v1.0.0]
 permissions:
-  contents: read
+  # GitHub requires push access to read draft assets. Only the fixed download step receives the job token.
+  contents: write
 jobs:
   inspect:
-    if: github.repository == 'wuyangmiemiecheng-hue/enargeia-studio'
+    if: github.actor == 'wuyangmiemiecheng-hue' && github.repository == 'wuyangmiemiecheng-hue/enargeia-studio'
     runs-on: windows-2022
     timeout-minutes: 8
     steps:
@@ -26,6 +27,7 @@ jobs:
           TYPE_OF_RUNNER: ${{ runner.environment }}
         run: |
           $ErrorActionPreference = 'Stop'
+          if ($env:GH_TOKEN -or $env:GITHUB_TOKEN) { throw 'Unexpected credential in install step' }
           if ($env:TYPE_OF_RUNNER -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows') { throw 'Hosted Windows only' }
           $base = Join-Path $env:LOCALAPPDATA 'Enargeia'
           $data = Join-Path $env:LOCALAPPDATA 'studio.enargeia.desktop'
