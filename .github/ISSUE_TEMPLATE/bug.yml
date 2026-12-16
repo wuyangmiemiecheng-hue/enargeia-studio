@@ -1,0 +1,39 @@
+name: Bug report
+description: Reproduce a problem with a minimal scene
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "For suspected vulnerabilities use SECURITY.md. Remove private paths, accounts, credentials, project files and client work."
+  - type: input
+    id: version
+    attributes:
+      label: Application version and build
+      placeholder: "Copy the version from About"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Windows, GPU, display scale, Blender and integration versions
+      description: "Please omit usernames, machine names and device IDs."
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal steps using a disposable project
+      description: "Include view mode, camera, frame range and recording status when relevant."
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Privacy check
+      options:
+        - label: "I removed private data and have permission to share the attached material."
+          required: true

@@ -1,0 +1,41 @@
+name: Windows checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    env:
+      CI: "true"
+      VITE_ENARGEIA_REPOSITORY: "https://github.com/wuyangmiemiecheng-hue/enargeia-studio"
+      RUSTUP_TOOLCHAIN: "1.94.0-x86_64-pc-windows-msvc"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          package-manager-cache: false
+          node-version: "24.14.1"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Prepare Rust
+        run: rustup toolchain install 1.94.0-x86_64-pc-windows-msvc --profile minimal
+      - run: npm ci --no-audit --no-fund
+      - run: npm run verify
+      - run: npm run check
+      - run: npm run test --workspace apps/desktop -- --maxWorkers=1
+      - run: npm run build
+      - run: cargo test --locked --manifest-path packages/agents/Cargo.toml
+      - run: cargo test --locked --manifest-path packages/updater/Cargo.toml
+      - run: cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml
+      - name: Parse bridge and worker without executing Blender
+        run: python -I -c "import ast,pathlib; ps=[p for d in ('packages/blender-addon','packages/render') for p in pathlib.Path(d).glob('*.py')]; assert ps; [ast.parse(p.read_text(encoding='utf-8-sig'),filename=str(p)) for p in ps]"
+      - run: python docs/benchmarks/reproduce.py
+      - run: python tools/notices.py

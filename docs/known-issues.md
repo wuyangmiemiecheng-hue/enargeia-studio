@@ -1,0 +1,27 @@
+# Tested scope and known issues
+
+[Home](../README.md) · [Performance study](benchmarks/README.md) · [Roadmap](roadmap.md)
+
+## Historical engineering baseline
+
+**0.1.11 RC6H2, 16 December 2026.** The internal review covered builds and harnesses at different stages. The checklist is a record of evidence coverage. It is not a probability of success, a regression-free guarantee or a v1.0 test report.
+
+| Group | Total | Passed | In progress | Retest | Failed | Blocked |
+|---|---:|---:|---:|---:|---:|---:|
+| Original workflows | 36 | 13 | 17 | 2 | 1 | 3 |
+| Controls | 45 | 38 | 6 | 1 | 0 | 0 |
+| R11 regressions | 28 | 19 | 4 | 3 | 1 | 1 |
+| Total | 109 | 70 | 27 | 6 | 2 | 4 |
+
+### Observed limits
+
+| Symptom | Condition | Practical response |
+|---|---|---|
+| Slow viewport navigation | T34. 7,001 independent objects, 10.533 visible changes/s. Mixed-load dual playback was 12.667 pairs/s in another run. | Try one view, stop screen capture and separate heavy renders from camera review. |
+| Delayed alignment after pause | R11 checklist entry. Up to 114.2 ms in normal trials and 418 ms with injected delay, above the 300 ms target. | Wait for the image and frame display to settle before saving a reference. |
+| Conversation is visible locally but missing from a folder | Continuation and a second conversation have evidence. Official desktop folder grouping after a restart remains unconfirmed. | Keep the existing thread and account. Check the linked conversation information before creating a replacement. |
+| Old paths remain after moving a library | Linked textures, old threads, backup copies and provider data may still use the original location. | Keep the original paths until you have checked the project, old conversation and recovery. |
+
+### Additional verification
+
+Cross-display scaling, native drag-and-drop, IME composition, fresh Windows installations, account changes, genuine power loss and a full disk were not fully covered together. The historical installer was unsigned. Consult the [actual release](https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases) for the signature status and tests of the file you are installing. Report reproducible issues with a minimal scene and no private data.

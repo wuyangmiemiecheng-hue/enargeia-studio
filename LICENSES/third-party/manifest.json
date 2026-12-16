@@ -1,0 +1,223 @@
+[
+  {
+    "file": "LICENSES/third-party/Apache-2.0.txt",
+    "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+    "sources": [
+      "https://raw.githubusercontent.com/rust-lang/rust/1.94.0/LICENSE-APACHE"
+    ],
+    "packages": [
+      "cargo:fxhash v0.2.1",
+      "cargo:mac v0.1.1",
+      "cargo:siphasher v0.3.11",
+      "cargo:siphasher v1.0.2",
+      "packaging:Rust v1.94.0"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/Dropbox-BSD-3-Clause.txt",
+    "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae",
+    "sources": [
+      "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/6032b6a9b20e03737135c55a0270ccffcc1438ef/LICENSE",
+      "https://raw.githubusercontent.com/dropbox/rust-brotli/769efcbca153bfc4737f1986459da5d9d23368b8/LICENSE.BSD-3-Clause"
+    ],
+    "packages": [
+      "cargo:alloc-stdlib v0.2.2",
+      "cargo:brotli v8.0.2"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/NSIS-3.13-COPYING.txt",
+    "sha256": "6cc665347be5c84b76bf0fd6f85fbb0c33261e89b3408aa3e3e55dbe95e12d89",
+    "sources": [
+      "https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/nsis-3.13.zip/download#COPYING"
+    ],
+    "packages": [
+      "packaging:NSIS v3.13"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/WebView2SDK-LICENSE.txt",
+    "sha256": "324083bf015092054be9d5851dafa1b79cbfab3331ff983476d502839515d8bb",
+    "sources": [
+      "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3650.58/microsoft.web.webview2.1.0.3650.58.nupkg#LICENSE.txt"
+    ],
+    "packages": [
+      "cargo:webview2-com-sys v0.38.2"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/WebView2SDK-NOTICE.txt",
+    "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90",
+    "sources": [
+      "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3650.58/microsoft.web.webview2.1.0.3650.58.nupkg#NOTICE.txt"
+    ],
+    "packages": [
+      "cargo:webview2-com-sys v0.38.2"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/convert-case-MIT.txt",
+    "sha256": "e100f7104b0df01d9ca81432d47c21ec30c86ab8b3d706f6c5c61f5a3c0a661c",
+    "sources": [
+      "https://raw.githubusercontent.com/rutrum/convert-case/637e1aec1717e3a4af07dff1c1dec7a4eb971b2a/LICENSE"
+    ],
+    "packages": [
+      "cargo:convert_case v0.4.0"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/esbuild-MIT.txt",
+    "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+    "sources": [
+      "https://raw.githubusercontent.com/evanw/esbuild/609683d892977362a0f99026cb74b96263d728a9/LICENSE.md"
+    ],
+    "packages": [
+      "npm:@esbuild/win32-x64 v0.28.2"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/fxhash-header.txt",
+    "sha256": "5d392ff1ac69a18c9beb41720ecbfd56f7792a1ec4321428e73757d4283f5a61",
+    "sources": [
+      "https://static.crates.io/crates/fxhash/fxhash-0.2.1.crate#lib.rs"
+    ],
+    "packages": [
+      "cargo:fxhash v0.2.1"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/html5ever-COPYRIGHT.txt",
+    "sha256": "c6b91503fc0a9852e688b56eef715dba9a1ab4b074e86875af2471ce0163b2e5",
+    "sources": [
+      "https://raw.githubusercontent.com/servo/html5ever/0e4e125b8672abad4ff14d1e0043d3be9305af6a/COPYRIGHT"
+    ],
+    "packages": [
+      "cargo:match_token v0.1.0"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/html5ever-MIT.txt",
+    "sha256": "86dd7f026f916daf7511e39951ad8ea8cf55a8db67ae64060dacf829761c18f3",
+    "sources": [
+      "https://raw.githubusercontent.com/servo/html5ever/0e4e125b8672abad4ff14d1e0043d3be9305af6a/LICENSE-MIT"
+    ],
+    "packages": [
+      "cargo:match_token v0.1.0"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/nsis-tauri-utils-MIT.txt",
+    "sha256": "1c1020fa10a6bf318717e82c911bcc54ebdfb9bb280460ae332bcb2f82f57fbe",
+    "sources": [
+      "https://github.com/tauri-apps/nsis-tauri-utils/releases/tag/nsis_tauri_utils-v0.6.1"
+    ],
+    "packages": [
+      "packaging:nsis_tauri_utils v0.6.1"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/rust-phf-MIT.txt",
+    "sha256": "d8870d5e2ab20fc50915b711c5aa7588131c9abcc1bcb980da1efd7486522a46",
+    "sources": [
+      "https://raw.githubusercontent.com/sfackler/rust-phf/3cc6f05cb07933af4cf886645d1170bdcb306b6b/LICENSE",
+      "https://raw.githubusercontent.com/sfackler/rust-phf/3ea14b2166553ad6e7b9afe7244144f5d661b6c6/LICENSE",
+      "https://raw.githubusercontent.com/sfackler/rust-phf/81c7cc5b48649108428671d3b8ad151f6fbdb359/LICENSE",
+      "https://raw.githubusercontent.com/sfackler/rust-phf/bed01538ae576876f11189d541875d228acef9e8/LICENSE"
+    ],
+    "packages": [
+      "cargo:phf v0.10.1",
+      "cargo:phf v0.8.0",
+      "cargo:phf_codegen v0.8.0",
+      "cargo:phf_generator v0.10.0",
+      "cargo:phf_generator v0.8.0",
+      "cargo:phf_macros v0.10.0",
+      "cargo:phf_shared v0.10.0",
+      "cargo:phf_shared v0.8.0"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/rust-unic-COPYRIGHT.txt",
+    "sha256": "f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b",
+    "sources": [
+      "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/COPYRIGHT.md",
+      "https://raw.githubusercontent.com/open-i18n/rust-unic/8a6ce83063d90b91ae2ce59eddb803edd393fca9/COPYRIGHT.md"
+    ],
+    "packages": [
+      "cargo:unic-char-property v0.9.0",
+      "cargo:unic-char-range v0.9.0",
+      "cargo:unic-common v0.9.0",
+      "cargo:unic-ucd-ident v0.9.0",
+      "cargo:unic-ucd-version v0.9.0"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/rust-unic-MIT.txt",
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "sources": [
+      "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+      "https://raw.githubusercontent.com/open-i18n/rust-unic/8a6ce83063d90b91ae2ce59eddb803edd393fca9/LICENSE-MIT"
+    ],
+    "packages": [
+      "cargo:unic-char-property v0.9.0",
+      "cargo:unic-char-range v0.9.0",
+      "cargo:unic-common v0.9.0",
+      "cargo:unic-ucd-ident v0.9.0",
+      "cargo:unic-ucd-version v0.9.0"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/saxes-ISC.txt",
+    "sha256": "0fac2374380621b22e6b50451057721a9c52935b02d16d106a9f04897f061d0e",
+    "sources": [
+      "https://raw.githubusercontent.com/lddubeau/saxes/211fa0ebec9b628affc09219199639887174bfc3/LICENSE"
+    ],
+    "packages": [
+      "npm:saxes v6.0.0"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/servo-MPL-2.0.txt",
+    "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e",
+    "sources": [
+      "https://raw.githubusercontent.com/servo/servo/e82d7868d999d84f6d59719e4c397e5252aecb85/LICENSE"
+    ],
+    "packages": [
+      "cargo:selectors v0.24.0"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/stackback-V8.txt",
+    "sha256": "b154c4cabeeb587f5cc63a41d0551ae69504460762d189a72ae141558ec5d184",
+    "sources": [
+      "https://registry.npmjs.org/stackback/-/stackback-0.0.2.tgz#package/formatstack.js"
+    ],
+    "packages": [
+      "npm:stackback v0.0.2"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/tauri-MIT.txt",
+    "sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d",
+    "sources": [
+      "https://raw.githubusercontent.com/tauri-apps/tauri/8d67af37b6d3fc0aedaab58549b1bca5b34fda19/LICENSE_MIT",
+      "https://raw.githubusercontent.com/tauri-apps/tauri/e8a798648533627cda58889c09ec970a47e56dc8/LICENSE-MIT"
+    ],
+    "packages": [
+      "cargo:tauri-plugin v2.5.3",
+      "npm:@tauri-apps/cli-win32-x64-msvc v2.13.1"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/webview2-rs-MIT.txt",
+    "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+    "sources": [
+      "https://raw.githubusercontent.com/wravery/webview2-rs/b74dc5e2b394044bea5191052868ce7a106c202c/LICENSE",
+      "https://raw.githubusercontent.com/wravery/webview2-rs/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE"
+    ],
+    "packages": [
+      "cargo:webview2-com v0.38.2",
+      "cargo:webview2-com-macros v0.8.1",
+      "cargo:webview2-com-sys v0.38.2"
+    ]
+  }
+]

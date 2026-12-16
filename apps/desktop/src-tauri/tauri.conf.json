@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Enargeia",
+  "mainBinaryName": "enargeia",
+  "version": "1.0.0",
+  "identifier": "studio.enargeia.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Enargeia",
+        "backgroundColor": "#101928",
+        "width": 1540,
+        "height": 880,
+        "minWidth": 1050,
+        "minHeight": 680,
+        "visible": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "五羊咩咩成",
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../../../examples/kitchen/Kitchen-A.blend": "Kitchen-A.blend",
+      "../../../packages/blender-addon/*.py": "addon/",
+      "../../../packages/render/worker.py": "worker.py",
+      "../../../LICENSE": "licenses/MIT.txt",
+      "../../../LICENSES/GPL-3.0-or-later.txt": "licenses/GPL-3.0-or-later.txt",
+      "../../../LICENSES/Liquid-Glass.txt": "licenses/Liquid-Glass.txt",
+      "../../../docs/licensing.md": "licenses/licensing.md",
+      "../../../docs/THIRD-PARTY.md": "THIRD-PARTY.md",
+      "../../../docs/THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt",
+      "../../../docs/THIRD-PARTY-INVENTORY.json": "THIRD-PARTY-INVENTORY.json"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "r11.nsh",
+        "headerImage": "icons/header.bmp",
+        "sidebarImage": "icons/sidebar.bmp",
+        "languages": [
+          "SimpChinese",
+          "English"
+        ],
+        "displayLanguageSelector": true
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "requireSignedVersion": true,
+      "pubkey": ""
+    }
+  }
+}

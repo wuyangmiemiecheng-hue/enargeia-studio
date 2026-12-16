@@ -1,0 +1,24 @@
+# Changelog
+
+## [1.0.0](https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases/tag/v1.0.0) · 2026-12-16
+
+The first public Windows x64 edition of **Enargeia · 显境**. The linked release records the publication date, source revision, Windows checks and downloadable files.
+
+### Workspace
+
+- A blue room and orange camera path introduce the workspace. Click or press Esc to skip. Replay the opening in **Settings → About** without interrupting your scene. The title switches between English and Simplified Chinese.
+- Start from an empty scene or work on a copy of Kitchen-A. Keep project conversations, inspect the proposed target and approve selected changes before Blender writes them.
+- Scrub two linked views, adjust camera focal length and switch between smooth playback and frame inspection. Rendering uses a saved snapshot so subsequent edits can continue independently.
+- Review storage locations and move a project or library while retaining the original copy. Resume supported jobs and check the resulting frames.
+
+### Compatibility and rollback
+
+Install alongside the R11 preview. Enargeia has a separate application ID and data directory. It does not import the old database, sign you in, move provider conversations or delete existing projects. Back up the project, library and linked textures before moving anything. Check a copy in Enargeia before editing. For rollback, save new work separately, close Enargeia and reopen the previous installation with its original library. Never replace one version's database with another.
+
+### Scope
+
+The interface supports English and Simplified Chinese. The nine project introductions cover the same workflow. Blender, the signed-in Codex client, MCP for Blender and FFmpeg are separate installations. Automatic updates are disabled. See [setup](docs/quickstart.md), [known issues](docs/known-issues.md) and [component licensing](docs/licensing.md).
+
+### Before 1.0
+
+The [historical 0.1.11 RC6H2 study](docs/benchmarks/README.md) preserves the preview measurements, including slow navigation and delayed pause alignment. Measurements for an installed 1.0 build are published separately in its release notes.

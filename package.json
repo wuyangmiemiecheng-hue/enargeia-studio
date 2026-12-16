@@ -1,0 +1,16 @@
+{
+  "name": "enargeia",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/desktop --",
+    "check": "npm run check --workspace apps/desktop --",
+    "build": "npm run build --workspace apps/desktop --",
+    "test": "npm run test --workspace apps/desktop --",
+    "tauri": "npm run tauri --workspace apps/desktop --",
+    "verify": "npm run verify --workspace apps/desktop --"
+  }
+}

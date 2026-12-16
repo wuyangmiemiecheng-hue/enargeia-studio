@@ -1,0 +1,21 @@
+name: Workflow request
+description: Describe a camera, scene or rendering workflow
+title: "[Workflow] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to create?
+      description: "Use a generic example without client details."
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current steps and where you lose time
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What observable result would solve it?
+    validations:
+      required: true

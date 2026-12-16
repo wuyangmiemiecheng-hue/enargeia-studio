@@ -1,0 +1,55 @@
+html, body { background: #101928; margin: 0 }
+:is(#bw-intro,.en-intro-replay):not([data-running]), :is(#bw-intro,.en-intro-replay):not([data-running]) * { animation-play-state: paused !important }
+/* If the native timeout shows a very slow WebView before the JS runs,
+   keep the supplied lockup visible instead of freezing at zero opacity. */
+:is(#bw-intro,.en-intro-replay):not([data-running]) :is(svg,.bw-name,.en-motto,.bw-spline,.bw-key) { opacity:1 !important; transform:none !important; filter:none !important; stroke-dashoffset:0 !important }
+:is(#bw-intro,.en-intro-replay) {
+  position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;
+  overflow:hidden;user-select:none;pointer-events:auto;
+  background:radial-gradient(ellipse at 47% 43%,#334e7047,transparent 46%),
+    radial-gradient(ellipse at 10% 4%,#567fbc4f,transparent 49%),
+    radial-gradient(ellipse at 89% 93%,#56567e54,transparent 43%),
+    linear-gradient(152deg,#101928dc,#0c1421cb 58%,#0a1224e8);
+  backdrop-filter:blur(42px) saturate(1.15);
+  animation:bw-reveal 410ms 1640ms ease-in-out both;
+}
+:is(#bw-intro,.en-intro-replay) .bw-lockup {display:grid;justify-items:center;gap:15px;transform:translateY(-5%);}
+:is(#bw-intro,.en-intro-replay) svg {width:clamp(100px,19vh,158px);height:auto;overflow:visible;
+  filter:drop-shadow(0 17px 24px rgba(2,9,29,.33));
+  animation:bw-arrive 700ms cubic-bezier(.2,.74,.23,1) both;}
+:is(#bw-intro,.en-intro-replay) .bw-sheen {animation:bw-polish 735ms 255ms ease-out both}
+:is(#bw-intro,.en-intro-replay) .bw-spline {stroke-dasharray:1 1;animation:bw-draw 530ms 360ms cubic-bezier(.35,.05,.2,1) both}
+:is(#bw-intro,.en-intro-replay) .bw-key {animation:bw-place 245ms 756ms both}
+:is(#bw-intro,.en-intro-replay) .bw-name {
+  display:flex;align-items:center;gap:.56em;color:#f5f8ff;font:600 clamp(25px,4.6vh,42px)/1.17 "Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;
+  letter-spacing:-.045em;animation:bw-title 525ms 365ms cubic-bezier(.22,.73,.2,1) both
+}
+:is(#bw-intro,.en-intro-replay) .en-han {
+  border-inline-start:1px solid #c4d6ef66;padding-inline-start:.76em;
+  font:500 .64em/1.08 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  color:#e5f1ff;letter-spacing:.12em
+}
+:is(#bw-intro,.en-intro-replay) .en-motto {
+  margin-top:-5px;color:#becfe8;font:400 clamp(14px,2.1vh,19px)/1.4 "Segoe UI",Inter,system-ui,sans-serif;
+  letter-spacing:.018em;animation:bw-title 440ms 555ms cubic-bezier(.22,.73,.2,1) both
+}
+@keyframes bw-arrive {
+  0% {opacity:0;transform:perspective(580px) translateY(19px) rotateY(-28deg) scale(.77)}
+  65% {opacity:1;transform:perspective(580px) translateY(-2px) rotateY(3deg) scale(1.025)}
+  100% {opacity:1;transform:perspective(580px) translateY(0) rotateY(0) scale(1)}
+}
+@keyframes bw-polish {from{transform:translateX(-12px)}to{transform:translateX(204px)}}
+@keyframes bw-draw {from{stroke-dashoffset:1;opacity:0}8%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes bw-place {0%{opacity:0}60%{opacity:1;filter:brightness(1.5)}100%{opacity:1;filter:brightness(1)}}
+@keyframes bw-title {from{opacity:0;transform:translateY(11px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes bw-reveal {from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce) {:is(#bw-intro,.en-intro-replay),:is(#bw-intro,.en-intro-replay) * {display:none;animation:none}}
+
+/* About preview is decorative and bounded by the existing identity panel. */
+.en-intro-host {position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:16px}
+.en-intro-host :is(#bw-intro,.en-intro-replay) {position:absolute;pointer-events:none;z-index:1;background-color:#101928;backdrop-filter:none}
+.en-intro-host :is(#bw-intro,.en-intro-replay) .bw-lockup {transform:none;gap:9px}
+.en-intro-host :is(#bw-intro,.en-intro-replay) svg {width:80px}
+.en-intro-host :is(#bw-intro,.en-intro-replay) .bw-name {font-size:23px}
+.en-intro-host :is(#bw-intro,.en-intro-replay) .en-motto {font-size:14px}
+@media (prefers-reduced-motion:reduce) {.en-replay-control { display:none !important }}

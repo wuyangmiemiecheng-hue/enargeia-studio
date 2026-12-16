@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" fill="none">
+<defs>
+ <linearGradient id="bw-l" x1="15" y1="37" x2="63" y2="66" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#f2fbff"/><stop offset=".22" stop-color="#badfff"/><stop offset=".68" stop-color="#76b7fe"/><stop offset="1" stop-color="#9ed4ff"/>
+ </linearGradient>
+ <linearGradient id="bw-r" x1="62" y1="74" x2="107" y2="29" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#264ec7"/><stop offset=".25" stop-color="#4176e7"/><stop offset=".77" stop-color="#719efa"/><stop offset="1" stop-color="#bed5ff"/>
+ </linearGradient>
+ <linearGradient id="bw-f" x1="17" y1="75" x2="98" y2="119" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#79c6ff"/><stop offset=".3" stop-color="#3272d6"/><stop offset=".65" stop-color="#1647bb"/><stop offset="1" stop-color="#5eb5fa"/>
+ </linearGradient>
+ <linearGradient id="bw-ed" x1="25" y1="20" x2="84" y2="106" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#feffff"/><stop offset=".36" stop-color="#c8e6ff"/><stop offset=".6" stop-color="#7daeff"/><stop offset=".86" stop-color="#e8f4ff"/><stop offset="1" stop-color="#94bcff"/>
+ </linearGradient>
+ <linearGradient id="bw-tr" x1="8" y1="83" x2="100" y2="50" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#ff7234"/><stop offset=".64" stop-color="#ff982d"/><stop offset="1" stop-color="#ff8220"/>
+ </linearGradient>
+ <linearGradient id="bw-sh" x1="0" y1=".5" x2="1" y2=".5">
+  <stop stop-color="white" stop-opacity="0"/><stop offset=".35" stop-color="white" stop-opacity=".3"/><stop offset=".55" stop-color="white" stop-opacity=".68"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+ </linearGradient>
+ <path id="bw-edge" d="M58.7 9.8 Q65 6 71.3 9.8L109.5 31.8 Q115 35 115 42V86Q115 92 109 95.5L71.5 117.8Q65 121.5 58.5 117.8L21 95.5Q15 92 15 86V42Q15 35 20.5 31.8Z"/>
+ <clipPath id="bw-cut"><use href="#bw-edge"/></clipPath>
+</defs>
+<g class="bw-room">
+<use href="#bw-edge" fill="#295ab3"/>
+<g clip-path="url(#bw-cut)">
+ <path d="M10 2H65V65L10 96Z" fill="url(#bw-l)"/>
+ <path d="M65 2H121V96L65 65Z" fill="url(#bw-r)"/>
+ <path d="M9 95L65 64L121 95V124H9Z" fill="url(#bw-f)"/>
+ <path d="M65 7V64 M14 92 L62 65Q65 63 68 65L116 92" stroke="#dff5ff" stroke-width="2.2" opacity=".93"/>
+
+</g>
+<use href="#bw-edge" stroke="url(#bw-ed)" stroke-width="2.2"/>
+</g>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path pathLength="1" class="bw-spline" d="M8 82C35 81 76 70 99 47" stroke="#553015" stroke-opacity=".26" stroke-width="6"/>
+ <path pathLength="1" class="bw-spline" d="M8 82C35 81 76 70 99 47" stroke="url(#bw-tr)" stroke-width="4.8"/>
+ <rect class="bw-key" x="93" y="41" width="12" height="12" rx=".9" transform="rotate(45 99 47)" fill="#ff8524" stroke="#ffc584" stroke-width=".7"/>
+</g>
+</svg>

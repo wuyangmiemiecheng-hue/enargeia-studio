@@ -1,0 +1,139 @@
+/* Appearance changes interface tokens only. Never recolor image/canvas content. */
+:root {
+  --wb-color:#2469f5;
+  --active:color-mix(in srgb,var(--wb-color),white 64%);
+  --wb-tint:color-mix(in srgb,var(--surface) 45%,transparent);
+  --wb-glow:color-mix(in srgb,var(--wb-color) 18%,transparent);
+}
+:root[data-theme=light] {
+  --wall:#edf0f5; --surface:#fafbfe; --sink:#e5e9f2; --edge:#d0d6e1;
+  --low:#535e73; --ink:#151c2c; --active:color-mix(in srgb,var(--wb-color),black 18%);
+  --glassbg:#edf0f7;--wb-tint:#ffffff92;
+  background:var(--wall); color:var(--ink)
+}
+body {background:var(--wall)}
+:root .bg-blue-600 {background-color:var(--wb-color)}
+:root [data-theme] :has(> [data-glass-highlight].bg-blue-600),
+:root[data-theme] :has(> [data-glass-highlight].bg-blue-600){color:white}
+:root[data-theme] :focus-visible {--tw-ring-color:var(--active)}
+:root :focus-visible {outline-color:var(--active)}
+:root .rail:hover {background:var(--active)}
+:root .composer:focus-within {border-color:var(--active)}
+:root .sender>svg {color:var(--active)}
+:root[data-glass=solid] {--wb-tint:var(--surface)}
+:root[data-glass=solid] :is([role=dialog],[role=menu]) {
+  background:var(--surface)!important;backdrop-filter:none!important;color:var(--ink)!important
+}
+:root[data-theme=light] :is(.nav,footer,.composer,.empty,.bwt-root,.bwt-head){
+  color:var(--ink);background:var(--surface);border-color:var(--edge)
+}
+:root[data-theme=light] :is(.view-error,.note) {color:#f7faff}
+:root[data-theme=light] :is(.empty strong, .camera input,.settings input:not([type=checkbox]):not([type=range]),.editor-text) {
+  color:var(--ink)
+}
+:root[data-theme=light] :is(.camera input,.settings input:not([type=checkbox]):not([type=range]),.editor-text){background:#fff}
+:root[data-theme=light] :is(.bubble,.cliprow,.attachment,.pos,.tip,.bwt-read,.bwt-tracks::before){
+  background:var(--sink);color:var(--ink)
+}
+:root[data-theme=light] .bwt-root{--tl-blue:var(--wb-color);--tl-lines:var(--edge)}
+:root[data-theme=light] .bwt-names>div:nth-child(n) {color:var(--ink);background:var(--surface);border-color:var(--edge)}
+:root[data-theme=light] .bwt-names>div:nth-child(even),:root[data-theme=light] .bwt-curve:nth-child(n)::before,:root[data-theme=light] .bwt-tracks::before{background:var(--sink)}
+:root[data-theme=light] .bwt-playhead>span{color:white}
+:root[data-theme=light] :is(footer span:first-child,.bwt-code,.bwt-heading>svg,.bwt-legend){color:var(--low)}
+:root[data-theme=light] .bwt-names>div:nth-child(n+3){color:var(--ink)!important}
+:root[data-theme=light] .bwt-curve:nth-child(1){color:#9d470c!important}
+:root[data-theme=light] .bwt-curve:nth-child(2){color:#006a45!important}
+:root[data-theme=light] .bwt-curve:nth-child(3){color:#174eac!important}
+:root[data-theme=light] .composer textarea::placeholder {color:var(--low)}
+:root[data-theme=light] :is(.cliprow:hover,.pos:hover) {background:var(--wb-glow)}
+:root[data-theme=light] :is(.sender small, .sender small svg){color:#226148}
+:root[data-theme=light] .error{color:#9b2329}
+:root[data-theme=light] :is(.rail:not(:hover),.vline){background:var(--edge)}
+.wb-dialog-head{flex-shrink:0;min-width:0;overflow-wrap:anywhere}
+.settings{min-height:0;max-width:100%;overflow-x:hidden}
+.settings>.row,.settings .tip>.row{flex-wrap:wrap}
+.settings .tip,.settings .stack,.wb-row>div,.wb-group,.wb-actions>*,.wb-path {min-width:0;max-width:100%}
+.settings .stack>*,.settings>.row>*{max-width:100%}
+.wb-settings-pane[role=dialog] {
+  width:min(924px,94vw)!important;height:min(680px,92dvh)!important;
+  padding:16px 20px 18px;gap:12px;color:var(--ink)
+}
+.wb-settings-pane .settings{flex:1;max-height:none;overflow:hidden;padding:0;gap:8px;border-top:1px solid var(--edge)}
+.wb-settings-pane .settings>.error{max-height:20%;overflow:auto}
+.wb-settings{flex:1 1 0!important;min-height:0;display:grid;grid-template-columns:198px minmax(0,1fr);font-size:14px}
+.wb-settings nav{padding:22px 13px 0 0;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--edge);overflow-y:auto;scrollbar-width:thin}
+.wb-settings nav small{font-size:12px;color:var(--low);padding:0 15px 8px;font-weight:550;letter-spacing:.05em}
+.wb-settings button:not(:disabled),.wb-path button{cursor:pointer}
+.wb-nav,.wb-sidefoot,.wb-row,.wb-actions,.wb-external,.wb-path,.swatches,.cap {display:flex;align-items:center;gap:12px}
+.wb-nav{padding:11px 12px;color:var(--low);border:1px solid transparent;border-radius:13px;text-align:left;font-weight:500}
+.wb-nav:hover{background:var(--wb-tint)}
+.wb-nav[aria-current]{background:var(--wb-glow);border-color:color-mix(in srgb,var(--wb-color) 20%,transparent);color:var(--active)}
+.wb-nav:nth-of-type(4){margin-top:16px;position:relative}
+.wb-nav:nth-of-type(4)::before{content:"";position:absolute;top:-11px;inset-inline:8px;border-top:1px solid var(--edge)}
+.wb-nav svg,.wb-row>svg{flex:none}
+.wb-sidefoot{margin-top:auto;padding:14px 12px 5px;color:var(--low);font-size:11px;line-height:1.5}
+.wb-settings section{min-width:0;overflow:auto;padding:24px 28px;scrollbar-width:thin}
+.wb-settings section>h1{font-size:23px;font-weight:630;letter-spacing:-.035em;margin-bottom:8px}
+.wb-settings h2{font-size:24px;font-weight:640;letter-spacing:-.034em}
+.wb-settings section>p,.wb-settings .wb-hero p,.wb-note,.wb-hint{color:var(--low);font-size:13px;line-height:1.65}
+.wb-settings .looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:22px 0}
+.look{min-width:0;text-align:left;border-radius:14px}
+.mac{position:relative;height:102px;border-radius:13px;overflow:hidden;background:#e7ebf2;box-shadow:0 0 0 1px var(--edge)}
+.look[aria-pressed=true] .mac{box-shadow:0 0 0 2px var(--wb-color),0 0 0 5px var(--wb-glow)}
+.look:hover .mac{transform:translateY(-1px)}
+.mac.p0{background:linear-gradient(115deg,#e7ebf2 50%,#292d39 50%)}
+.mac.p2{background:#292d39}
+.mac-bar{position:absolute;inset:0 0 auto;display:flex;gap:4px;align-items:center;height:19%;padding-left:9px}
+.mac-bar u{height:5px;width:5px;border-radius:50%;background:#8f99aa99}
+.mac em,.mac-view,.mac-track{position:absolute;inset:20% auto 5% 3%;border-radius:6px;width:21%;background:#ffffffd9}
+.mac-view{display:grid;place-items:center;inset:20% 3% 25% 26%;width:auto}
+.mac-view img{width:32px}
+.mac-track{inset:79% 3% 5% 26%;width:auto;display:flex;align-items:center;padding-left:5%}
+.mac-track i{background:var(--wb-color);border-radius:4px;height:4px;width:59%}
+.mac.p2 :is(.mac-view,em,.mac-track){background:#141925}
+.mac.p0 .mac-view{background:linear-gradient(115deg,#fff 32%,#141925 32%)}
+.mac.p0 .mac-track{background:linear-gradient(115deg,#fff 20%,#141925 20%)}
+.cap{justify-content:center;font-size:13px;margin-top:10px;gap:6px}
+.tick{display:grid;place-items:center;border-radius:50%;background:var(--wb-color);color:white;width:16px;height:16px}
+.tick svg{width:12px;height:12px;stroke-width:2.5}
+.wb-group{padding:0 18px;border:1px solid var(--edge);background:var(--wb-tint);border-radius:17px;margin:18px 0}
+.wb-row{min-height:62px;padding:14px 0;justify-content:space-between;gap:16px}
+.wb-row>div:first-child{flex:1}
+.wb-row>div[data-theme]{flex:none}
+.wb-row~.wb-row{border-top:1px solid var(--edge)}
+.wb-row b{font-weight:550;line-height:1.5}
+.wb-note{margin-top:3px;font-size:12px}
+.wb-row label[for]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.wb-hint{padding-bottom:12px}
+.swatches button{width:23px;height:23px;border-radius:50%;color:white;display:grid;place-items:center}
+.swatches button[aria-pressed=true]{outline:1.5px solid var(--active);outline-offset:3px}
+.swatches svg{width:14px;stroke-width:2.5}
+.wb-actions{justify-content:space-between;color:var(--low);font-size:12px;margin:14px 0;flex-wrap:wrap}
+.wb-hero{text-align:center;padding:7px 0 8px;background:radial-gradient(ellipse 45% 88% at 50% 43%,var(--wb-glow),transparent)}
+.wb-hero img{margin:auto auto 10px}
+.wb-hero p{margin-top:5px}
+.wb-external{font-size:13px;color:var(--active);gap:6px}
+.wb-frames{width:100%;height:5px;accent-color:var(--wb-color)}
+.wb-path{gap:8px;user-select:text;overflow-wrap:anywhere;white-space:normal}
+.wb-path button{color:var(--active);flex:none;padding:4px;align-self:flex-start}
+.wb-settings :is(details,section>.tip,section>p,.stack){margin-block:12px}
+.wb-settings summary{cursor:pointer}
+.wb-new>.wb-actions{position:sticky;bottom:-4px;padding:8px 0;margin-bottom:0;border-radius:16px;background:var(--surface);z-index:1}
+.wb-new>label input{display:block;width:100%;margin-top:8px}
+.wb-new .wb-row{padding:4px 0}
+@media(max-width:840px) {
+  .wb-settings{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr)}
+  .wb-settings nav{flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid var(--edge);padding:8px 0}
+  .wb-settings nav small,.wb-sidefoot,.wb-nav:nth-of-type(4)::before{display:none}
+  .wb-nav,.wb-nav:nth-of-type(4){padding:7px 10px;font-size:13px;margin:0}
+  .wb-settings section{padding:14px 12px}
+}
+@media(max-width:600px) {
+  .wb-row{flex-wrap:wrap;gap:10px}
+  .wb-row>div:first-child{flex-basis:135px}
+  .wb-settings .looks{gap:10px}
+  .mac{height:73px}
+  .mac-view img{width:23px}
+  .wb-nav svg{display:none}
+  .wb-group{padding:0 11px}
+}
