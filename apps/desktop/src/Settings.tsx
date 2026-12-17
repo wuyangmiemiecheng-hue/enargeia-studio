@@ -6,6 +6,7 @@ import { B, I, type Glyph } from './ui'
 import { appTitle, t, wb, rpc, run } from './core'
 import { accents } from './theme'
 import { Row, Toggle } from './SettingControls'
+import { Connections } from './Connections'
 import type { Prefs } from './types'
 
 function Appearance({language}:{language:ReactNode}) {
@@ -92,12 +93,26 @@ function Playback(){
 }
 
 export function Settings({language,storage,updates}:{language:ReactNode;storage:ReactNode;updates:ReactNode}) {
-  const pages = [t('外观','Appearance'),t('播放','Playback'),t('项目与存储','Projects & storage'),t('关于','About')]
-  const icons:Glyph[]=['dark','play','db','info']
+  const pages = [
+    { id: 'appearance', icon: 'dark', label: t('外观','Appearance') },
+    { id: 'playback', icon: 'play', label: t('播放','Playback') },
+    { id: 'storage', icon: 'db', label: t('项目与存储','Projects & storage') },
+    { id: 'connections', icon: 'setup', label: t('连接设置','Connections') },
+    { id: 'about', icon: 'info', label: t('关于','About') },
+  ] as const satisfies readonly {id:string; icon:Glyph; label:string}[]
+  type Page = typeof pages[number]['id']
   const preview = useRef<HTMLDivElement>(null)
   const [repository, setRepository] = useState<string | null>(null)
   const locked = wb.migration !== 'idle'
-  const [page,select] = useState(0)
+  // Open each panel lazily. Keeping visited panels mounted preserves storage
+  // drafts, scroll offsets and in-flight discovery without rerunning work.
+  const [page, select] = useState<Page>('appearance')
+  const [visited, remember] = useState<Page[]>(['appearance'])
+  const openPage = (id:Page) => {
+    if (locked) return
+    if (!visited.includes(id)) remember(previous => [...previous, id])
+    select(id)
+  }
   const [version,showVersion] = useState('…')
   useEffect(()=>{
     run(getVersion().then(showVersion))
@@ -106,18 +121,22 @@ export function Settings({language,storage,updates}:{language:ReactNode;storage:
   return <div className="wb-settings">
     <nav aria-label={t('设置','Settings')}>
       <small>{t('设置','Settings')}</small>
-      {pages.map((label,i)=><button key={i} className="wb-nav" aria-current={page===i?'page':undefined} disabled={locked} onClick={()=>select(i)}>
-        <I n={icons[i]}/>{label}
+      {pages.map(({id, icon, label})=><button key={id} className="wb-nav" data-page={id}
+        aria-current={page===id?'page':undefined} aria-controls={'wb-settings-'+id}
+        disabled={locked} onClick={()=>openPage(id)}>
+        <I n={icon}/>{label}
       </button>)}
-      <button className="wb-nav" disabled={locked} onClick={()=>wb.dialog('setup')}><I n="setup"/>{t('设置连接', 'Set up connections')}</button>
       <div className="wb-sidefoot"><img width={24} height={24} alt="" src="/workbench.svg"/><span>{appTitle()}<br/><b>{version}</b></span></div>
     </nav>
-    <section key={page} aria-label={pages[page]} tabIndex={0}>
-      <h1>{pages[page]}</h1>
-      {page===0&&<Appearance language={language}/>}
-      {page===1&&<Playback/>}
-      {page===2&&storage}
-      {page===3&&<>
+    {pages.map(({id, label})=><section key={id} id={'wb-settings-'+id} hidden={page!==id}
+      aria-label={label} tabIndex={0}>
+      {visited.includes(id) && <>
+      <h1>{label}</h1>
+      {id==='appearance'&&<Appearance language={language}/>}
+      {id==='playback'&&<Playback/>}
+      {id==='storage'&&storage}
+      {id==='connections'&&<Connections/>}
+      {id==='about'&&<>
         <div className="wb-hero" style={{position:'relative'}}>
           <div className="en-intro-host" aria-hidden="true" ref={preview}/>
           <img width={92} height={92} src="/workbench.svg" alt=""/>
@@ -142,6 +161,7 @@ export function Settings({language,storage,updates}:{language:ReactNode;storage:
         <div className="stack">{updates}</div>
         <p>{wb.webgl ? 'WebGL2' : t('静态回退', 'Static fallback')}</p>
       </>}
-    </section>
+      </>}
+    </section>)}
   </div>
 }

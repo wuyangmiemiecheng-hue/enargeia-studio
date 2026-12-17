@@ -68,11 +68,18 @@ body {background:var(--wall)}
 .wb-nav{padding:11px 12px;color:var(--low);border:1px solid transparent;border-radius:13px;text-align:left;font-weight:500}
 .wb-nav:hover{background:var(--wb-tint)}
 .wb-nav[aria-current]{background:var(--wb-glow);border-color:color-mix(in srgb,var(--wb-color) 20%,transparent);color:var(--active)}
-.wb-nav:nth-of-type(4){margin-top:16px;position:relative}
-.wb-nav:nth-of-type(4)::before{content:"";position:absolute;top:-11px;inset-inline:8px;border-top:1px solid var(--edge)}
+.wb-nav[data-page=about]{margin-top:16px;position:relative}
+.wb-nav[data-page=about]::before{content:"";position:absolute;top:-11px;inset-inline:8px;border-top:1px solid var(--edge)}
 .wb-nav svg,.wb-row>svg{flex:none}
 .wb-sidefoot{margin-top:auto;padding:14px 12px 5px;color:var(--low);font-size:11px;line-height:1.5}
 .wb-settings section{min-width:0;overflow:auto;padding:24px 28px;scrollbar-width:thin}
+.wb-settings section[hidden]{display:none}
+#wb-settings-connections h3{margin:18px 0 8px;font-size:14px}
+#wb-settings-connections .tip{margin:10px 0}
+.wb-tool-status>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-block:6px}
+.wb-tool-status>div+div{border-top:1px solid var(--edge)}
+.wb-tool-status span{min-width:0;max-width:100%;color:var(--low)}
+.wb-tool-status~details p{margin:8px 0}
 .wb-settings section>h1{font-size:23px;font-weight:630;letter-spacing:-.035em;margin-bottom:8px}
 .wb-settings h2{font-size:24px;font-weight:640;letter-spacing:-.034em}
 .wb-settings section>p,.wb-settings .wb-hero p,.wb-note,.wb-hint{color:var(--low);font-size:13px;line-height:1.65}
@@ -124,8 +131,8 @@ body {background:var(--wall)}
 @media(max-width:840px) {
   .wb-settings{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr)}
   .wb-settings nav{flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid var(--edge);padding:8px 0}
-  .wb-settings nav small,.wb-sidefoot,.wb-nav:nth-of-type(4)::before{display:none}
-  .wb-nav,.wb-nav:nth-of-type(4){padding:7px 10px;font-size:13px;margin:0}
+  .wb-settings nav small,.wb-sidefoot,.wb-nav[data-page=about]::before{display:none}
+  .wb-nav,.wb-nav[data-page=about]{padding:7px 10px;font-size:13px;margin:0}
   .wb-settings section{padding:14px 12px}
 }
 @media(max-width:600px) {

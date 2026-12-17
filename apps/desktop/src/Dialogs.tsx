@@ -1,5 +1,4 @@
-import { Updates } from './Updates'
-import { invoke } from '@tauri-apps/api/core'
+import { Connections, ProjectConnection } from './Connections'
 import { AttachmentEditor } from './AttachmentEditor'
 import { ChatDialog } from './Chat'
 import { useState, useEffect } from 'react'
@@ -11,8 +10,9 @@ import {
   GlassDialogTitle as Title,
 } from '@/components/liquid-glass/glass-dialog'
 import { Settings } from './Settings'
+import { Updates } from './Updates'
 import { NewProject, Storage, PathText, size } from './Storage'
-import { B, IB, Drop, slate, blue } from './ui'
+import { B, IB } from './ui'
 import { wb, t, run, rpc, render } from './core'
 import { files, videoPath, preview, goTo, Thumb, comparisonLabel } from './assets'
 import { shade, keys, names } from './Viewport'
@@ -32,25 +32,7 @@ function Language() {
   )
 }
 function Setup() {
-  const s = wb.setup,
-    a = wb.agent
-  const [codecs, setCodecs] = useState<boolean>()
-  useEffect(() => {
-    if (!wb.setup) return
-    run(rpc<boolean>('codecs').then(setCodecs))
-    if (!wb.agent) run(wb.checkAgent())
-  }, [!!s])
-  async function tools(kind: 'mcp' | 'encoder') {
-    if (await invoke<boolean>('choose_tool', { kind })) {
-      await wb.detect()
-      if (kind === 'mcp') await wb.checkAgent()
-      else setCodecs(await rpc<boolean>('codecs'))
-    }
-  }
-  async function select() {
-    const path = await open({ filters: [{ name: 'Blender', extensions: ['exe'] }] })
-    if (path) wb.preference({ blender: path })
-  }
+  const s = wb.setup
   const [retrying, retry] = useState(false)
   if (!s) return <>
     <p>{t('显境启动失败，请检查资料库位置后重试。','Enargeia startup failed. Check the library location and try again.')}</p>
@@ -62,70 +44,7 @@ function Setup() {
   return (
     <>
       <Language />
-      <h3>01　Blender</h3>
-      <div className="tip">
-        {wb.prefs.blender ||
-          s?.blender ||
-          t('未检测到，请安装或手选 blender.exe', 'Choose an installed blender.exe')}
-      </div>
-      <div className="row flex-wrap gap-2">
-        {s && s.blenders?.length > 1 && (
-          <Drop
-            label={t('安装列表', 'Installations')}
-            items={s.blenders}
-            choose={(i) => wb.preference({ blender: s.blenders[i] })}
-          />
-        )}
-        <B small click={() => run(select())}>
-          {t('手动选择', 'Browse')}
-        </B>
-        <B small click={() => run(wb.detect())}>
-          {t('重新检测', 'Detect again')}
-        </B>
-        <span className="sub">FFmpeg · H.264 {codecs == null ? '…' : codecs ? '✓' : '—'}</span>
-      </div>
-      <h3>02　{t('本机 Agent 与 MCP', 'Local agent & MCP')}</h3>
-      <div className="tip">
-        {a ? (
-          <>
-            {a.version || 'Codex'} ·{' '}
-            {a.loggedIn
-              ? t('已登录', 'Signed in')
-              : a.installed
-                ? t('请在原客户端登录', 'Sign in to Codex')
-                : t('未安装', 'Not installed')}
-            <br />
-            MCP ·{' '}
-            {a.mcp
-              ? t('连接成功', 'Connected')
-              : a.mcpInstalled
-                ? t('已安装', 'Installed')
-                : t('未连接', 'Offline')}{' '}
-            {a.error} {a.mcpError}
-          </>
-        ) : (
-          t(
-            '仅检测客户端与登录状态。发送消息后才使用模型额度。',
-            'Check local installation and authentication. Sending a message uses model quota.',
-          )
-        )}
-      </div>
-      <div>
-        <B small disabled={wb.checking} click={() => run(wb.checkAgent())}>
-          {wb.checking ? t('检测中…', 'Checking…') : t('检查连接', 'Check connections')}
-        </B>
-      </div>
-      <details className="tip" open={codecs === false || (!!a && (!a.loggedIn || !a.mcpInstalled))}>
-        <summary>{t('配置与修复', 'Setup and repair')}</summary>
-        <p>{t('请先保存并关闭项目，再选择可信的本机程序。更改仅保存在显境。', 'Save and close the project before selecting trusted local tools. Changes apply to Enargeia only.')}</p>
-        {a && !a.loggedIn && <p>{t('安装官方 Codex，使用 ChatGPT 登录后重新检查。','Install Codex, sign in with ChatGPT and check again.')}</p>}
-        <p>{t('在独立 Python 环境安装 mcp-for-blender 2.2.7，选择其中的 Scripts/python.exe。配套插件将自动校验。', 'Install mcp-for-blender 2.2.7 in a venv and choose Scripts/python.exe. The bundled add-on is verified automatically.')}</p>
-        <p>{t('编码需同目录的 ffmpeg.exe、ffprobe.exe 与 libx264 支持。', 'Select FFmpeg with libx264 and ffprobe in the same folder.')}</p>
-        <div className="row gap-2">
-          <B small disabled={!!wb.project} click={() => run(tools('mcp'))}>{t('选择 MCP 环境', 'MCP environment')}</B>
-          <B small disabled={!!wb.project} click={() => run(tools('encoder'))}>{t('选择 FFmpeg', 'Choose FFmpeg')}</B>
-        </div>
-      </details>
+      <Connections wizard />
       <h3>03　{t('选择工程', 'Choose project')}</h3>
       {!wb.project && (s?.unclean || s?.project?.unclean) ? (
         <p className="error">
@@ -140,17 +59,7 @@ function Setup() {
         <B click={() => wb.dialog('recent')}>{t('最近项目', 'Recent')}</B>
         <B click={() => run(wb.open({ sample: true }))}>{t('验证样例', 'Try sample')}</B>
       </div>
-      {wb.project && (
-        <div className="tip">
-          {wb.project.path}
-          <br />
-          {wb.error || wb.scene?.instance}
-          <br />
-          <B small click={() => run(wb.refresh())}>
-            {t('重试连接', 'Retry')}
-          </B>
-        </div>
-      )}
+      <ProjectConnection />
     </>
   )
 }
