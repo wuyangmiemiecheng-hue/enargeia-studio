@@ -38,6 +38,15 @@ Use a separate test library and disposable project copies. Keep local account ac
 | Interface | English and Simplified Chinese, light and dark, keyboard access, long paths, reduced motion and Windows scaling. |
 | Dependencies | Update the matching lockfile, review source and distribution terms, regenerate notices and verify the installed resources. |
 
+## Naming and review
+
+Group each change around a behavior. For example, `fix(settings): preserve the selected tool path across tabs` tells a reviewer what to test. Keep behavioral changes separate from a version bump. Preserve the names of published installers, platform manifests and the sample project files.
+
+- Use descriptive names for components, for example `WindowControls.tsx`. Pair behavior tests with their domain, such as `window-controls.test.tsx`.
+- Give each new figure a subject, such as `frame-pacing.svg`. Document the units, scene, build and source data. Keep MP4 files in release assets.
+- After editing the guides, run `python tools/check_guides.py`. It checks local paths, the nine entry pages and both generated charts. Check external links and visual layout separately.
+- For [agent support](docs/agent-compatibility.md), describe sign-in, feature differences and installed-client evidence. Include a scoped change and resume test before labeling an integration verified.
+
 ## Code and review
 
 Keep each pull request focused. Follow the surrounding TypeScript, Rust and Python conventions. Avoid hand-editing the vendored Liquid Glass sources. Update their upstream provenance and integrity checks together if a change is essential. Keep tests deterministic and give every failure a useful message. Never remove a stale-result check to make playback appear faster.
