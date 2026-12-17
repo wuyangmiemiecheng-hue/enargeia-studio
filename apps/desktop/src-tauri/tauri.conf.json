@@ -14,7 +14,10 @@
     "windows": [
       {
         "title": "Enargeia",
-        "backgroundColor": "#101928",
+        "decorations": false,
+        "shadow": false,
+        "resizable": true,
+        "transparent": true,
         "width": 1540,
         "height": 880,
         "minWidth": 1050,

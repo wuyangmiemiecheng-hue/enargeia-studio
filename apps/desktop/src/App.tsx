@@ -1,4 +1,5 @@
 import { startWindow } from './startup'
+import { WindowControls } from './WindowControls'
 import { applyAppearance } from './theme'
 import { useState, useEffect, useLayoutEffect, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -17,6 +18,7 @@ import type { Page } from './types'
 import './app.css'
 import './desktop.css'
 import './settings.css'
+import './window-frame.css'
 function divider(e: PointerEvent<HTMLDivElement>, main = false) {
   const rail = e.currentTarget
   rail.setPointerCapture(e.pointerId)
@@ -64,9 +66,9 @@ function Header() {
     ['render', t('渲染', 'Render'), 'output'],
   ].map(([value, label, n]) => ({ value, label, icon: <I n={n as Glyph} /> }))
   return (
-    <header className="nav">
-      <div className="brand">
-        <img src="/workbench.svg" width={30} height={30} alt="" />
+    <header className="nav" data-tauri-drag-region="">
+      <div className="brand" data-tauri-drag-region="">
+        <img src="/workbench.svg" width={30} height={30} alt="" draggable={false} />
         <span className="wordmark">{appTitle()}</span>
         <span className="project">
           <ProjectMenu />
@@ -80,10 +82,12 @@ function Header() {
         highlightClassName="bg-blue-600"
         size="lg"
       />
-      <div className="row gap-3 justify-end">
+      <div className="row gap-3 justify-end nav-tools" data-tauri-drag-region="">
         {wb.project && (
-          <B click={() => run(wb.show())}>
-            {wb.visible ? t('隐藏 Blender', 'Hide Blender') : t('在 Blender 中打开', 'Show Blender')}
+          <B title={wb.visible ? t('隐藏 Blender', 'Hide Blender') : t('在 Blender 中打开', 'Show Blender')}
+            click={() => run(wb.show())}>
+            <span className="blender-label">{wb.visible ? t('隐藏 Blender', 'Hide Blender') : t('在 Blender 中打开', 'Show Blender')}</span>
+            <span className="blender-short" aria-hidden="true"><I n="eye" /> Blender</span>
           </B>
         )}
         <IB n="setup" label={t('显示与操作', 'Display & controls')} onClick={() => wb.dialog('settings')} />
@@ -290,7 +294,7 @@ function App() {
       clearInterval(monitor)
     }
   }, [])
-  return (
+  const workspace = (
     <div className="app" inert={!introDone || starting}>
       <Header />
       <div className="bodyrow">
@@ -369,5 +373,6 @@ function App() {
       {introDone && !starting && <Dialogs />}
     </div>
   )
+  return <>{workspace}{introDone && <WindowControls />}</>
 }
 createRoot(document.getElementById('root')!).render(<App />)
