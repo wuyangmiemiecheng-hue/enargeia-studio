@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="54" viewBox="0 0 460 54" role="img" aria-labelledby="name desc">
+<title id="name">Enargeia agent clients</title><desc id="desc">Codex is verified on Windows. Claude Code is an optional client adapter.</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:16px;font-weight:600;fill:#202934}.tag{font-size:12px;font-weight:500;fill:#445268}.frame{fill:#f6f8fb;stroke:#d1dae5}@media(prefers-color-scheme:dark){text{fill:#f2f5fb}.frame{fill:#191f27;stroke:#414b59}.tag{fill:#c2cede}}</style>
+<rect class="frame" x="1" y="5" width="201" height="44" rx="10"/>
+<rect x="13" y="14" width="26" height="26" rx="7" fill="#15253a"/>
+<path d="M20 22l5 5-5 5m7-1h6" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="48" y="32">Codex</text><circle cx="119" cy="27" r="3.5" fill="#1baf79"/><text class="tag" x="129" y="31.5">Verified</text>
+<rect class="frame" x="212" y="5" width="247" height="44" rx="10"/>
+<rect x="224" y="14" width="26" height="26" rx="7" fill="#b75233"/>
+<path d="M230 21h14v10h-7l-4 3v-3h-3z" stroke="white" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+<path d="M234 26h6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+<text x="259" y="32">Claude Code</text><circle cx="375" cy="27" r="3.5" fill="#428bff"/><text class="tag" x="385" y="31.5">Optional</text>
+</svg>

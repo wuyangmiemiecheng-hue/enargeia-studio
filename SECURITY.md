@@ -18,7 +18,8 @@ The maintainer will review the report privately, try to reproduce it with an iso
 ## Trust boundaries
 
 - Open projects, add-ons and external tools only from sources you trust. Start from a copy and keep the application and linked assets backed up together.
-- The desktop app coordinates local processes. Codex requests can include selected images, text, object data and camera context. Discussion mode can still send data to the service. See [data handling](docs/data-handling.md).
+- The desktop app coordinates local processes. Agent requests can include selected images, text, object data and camera context. The Codex discussion mode can still send data to the service. See [data handling](docs/data-handling.md).
 - Review the requested scope before accepting edits. A stop request may arrive after an existing write completes. Check the scene before retrying.
+- The [default update channel](docs/windows-updates.md) checks metadata on request. Report unexpected redirects, unsolicited downloads or commands through the private channel above.
 - Verify installer files against their release checksums and inspect the Windows signature status. A digest alone does not authenticate the publisher. Do not disable operating-system protections.
 - If a credential was shared accidentally, revoke it using the provider's controls, then report the exposure privately without repeating the secret.

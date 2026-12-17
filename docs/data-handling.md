@@ -7,10 +7,11 @@ The scene runs in a local Blender process. A model request has a separate data p
 | Action | What to expect | What to check |
 |---|---|---|
 | Open a working copy | Enargeia uses local files, a project identity and an index. Linked textures can still refer to external locations. | Keep the original file and linked assets backed up. |
-| Send a message | The local Codex client may send text, attachments, bounded object summaries and shot context to the service under the signed-in account. | Inspect the confirmation, object names, scope and selected files. Your account limits and provider rules apply. |
-| Discuss a shot | Discussion can use scene context. It does not authorize applying a proposal. | Remove sensitive references before asking even a read-only question. |
-| Resume a chat | The Enargeia library preserves local history, drafts and thread mappings. Codex maintains separate client state. | A library move does not relocate the provider's credentials or history. |
+| Send a message | The selected [agent client](agent-compatibility.md) may send text, attachments, bounded object summaries and shot context to the service under the signed-in account. | Inspect the confirmation, object names, scope and selected files. Your account limits and provider rules apply. |
+| Discuss a shot in Codex | Discussion can use scene context. It does not authorize applying a proposal. | Remove sensitive references before asking even a read-only question. |
+| Resume a chat | The Enargeia library preserves local history, drafts and thread mappings. Each client maintains separate state. | A library move does not relocate the provider's credentials or history. |
 | Queue a render | A snapshot and resumable frames can occupy a different volume from the final output. | Removing a queue entry can leave files on disk. Verify the contents before cleanup. |
+| Check for updates | In 1.1 the default channel sends a manual HTTPS request to the public GitHub Releases API. GitHub receives network information and an application user agent. | This request omits project and chat content. Opening a release page uses your browser. [Source and controls](windows-updates.md) |
 | Report a problem | Logs, screenshots, exported diagnostics and scene files may contain identifying details. | Use a synthetic project, review every attachment and follow the security policy. |
 
 ## Moving work

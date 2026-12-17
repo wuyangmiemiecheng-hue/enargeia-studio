@@ -10,7 +10,7 @@
 | Dependency code, generated assets and packaging components | The applicable upstream terms remain in force. See the [inventory and notices](THIRD-PARTY.md). |
 | Media, sample scenes, artwork and marks | A code license does not grant permission to use third-party marks or to redistribute third-party media. Check [media provenance](media/README.md) before reuse. |
 
-Blender, the Codex client, [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) and FFmpeg are installed separately. They retain their respective licenses and terms. A working local integration does not confer the right to redistribute those tools or credentials.
+Blender, local agent clients, [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) and FFmpeg are installed separately. They retain their respective licenses and terms. A working local integration does not confer the right to redistribute those tools or credentials.
 
 Enargeia is an independent community project. Blender is a trademark of the Blender Foundation. No sponsorship, endorsement or affiliation with the Blender Foundation or OpenAI is implied.
 
