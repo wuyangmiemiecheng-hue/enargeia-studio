@@ -1,7 +1,7 @@
 <h1 align="center"><img src="docs/media/workbench.svg" width="64" height="64" align="absmiddle" alt=""> Enargeia</h1>
 
 <p align="center">
-  <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=356be2"></a>
+  <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio"><img alt="Stars" src="https://img.shields.io/github/stars/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=356be2"></a>
   <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/wuyangmiemiecheng-hue/enargeia-studio/total?style=flat&amp;color=168765"></a>
   <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=6e54cb"></a>
   <a href="docs/quickstart.md"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0969da"></a>
@@ -59,9 +59,9 @@ Test frames 1, 60 and 120 of the five-second shot. Check the door color, camera 
 
 Choose a local client when you start a conversation. Keep a thread for materials and another for the camera move. Open the sample and render it without making a model request.
 
-<p align="center"><a href="docs/agent-compatibility.md"><img src="docs/media/agent-clients.svg" width="460" alt="Codex · verified on Windows. Claude Code · optional adapter."></a></p>
+<p align="center"><a href="docs/agent-compatibility.md"><img src="docs/media/agent-clients.svg" width="460" alt="Codex · Windows 1.0 verification. Claude Code · optional adapter."></a></p>
 
-- **Codex** supports project conversations, discussion mode and scoped edit proposals. Windows testing covered a material change and reopening two conversations.
+- **Codex** supports project conversations, discussion mode and scoped edit proposals. The [1.0.0 Windows test](docs/agent-compatibility.md) covered a material change and reopening two conversations. The 1.1 run checked local drafts without sending model requests.
 - **Claude Code** has an optional adapter. Check the local client, sign in and confirm the billing route before sending. Full Windows verification is pending.
 
 [Compare client capabilities](docs/agent-compatibility.md) · [What leaves your computer](docs/data-handling.md)

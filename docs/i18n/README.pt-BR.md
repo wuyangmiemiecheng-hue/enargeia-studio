@@ -1,7 +1,7 @@
 <h1 align="center"><img src="../media/workbench.svg" width="64" height="64" align="absmiddle" alt=""> Enargeia</h1>
 
 <p align="center">
-  <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=356be2"></a>
+  <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio"><img alt="Stars" src="https://img.shields.io/github/stars/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=356be2"></a>
   <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/wuyangmiemiecheng-hue/enargeia-studio/total?style=flat&amp;color=168765"></a>
   <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=6e54cb"></a>
   <a href="../quickstart.md"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0969da"></a>
@@ -63,7 +63,7 @@ Confira os quadros de teste antes de colocar uma cópia do estado atual da cena 
 
 <p align="center"><a href="../agent-compatibility.md"><img src="../media/agent-clients.svg" width="460" alt="Codex · Claude Code"></a></p>
 
-- **Codex** — As conversas por projeto, a edição de um objeto selecionado e a retomada de uma conversa foram testadas no Windows. A organização automática na barra lateral do cliente oficial ainda precisa ser verificada.
+- **Codex** · [1.0.0](../agent-compatibility.md) — As conversas por projeto, a edição de um objeto selecionado e a retomada de uma conversa foram testadas no Windows. A organização automática na barra lateral do cliente oficial ainda precisa ser verificada.
 - **Claude Code** — Adaptador integrado. Entre no cliente local, verifique a conexão e abra uma sessão do Claude Code no histórico. Confirme a conta e a forma de cobrança antes de enviar. A validação do fluxo completo no Windows continua pendente.
 
 [Recursos e limites de cada cliente](../agent-compatibility.md)

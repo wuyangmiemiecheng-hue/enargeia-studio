@@ -1,7 +1,7 @@
 <h1 align="center"><img src="../media/workbench.svg" width="64" height="64" align="absmiddle" alt=""> Enargeia · 显境</h1>
 
 <p align="center">
-  <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=356be2"></a>
+  <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio"><img alt="Stars" src="https://img.shields.io/github/stars/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=356be2"></a>
   <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/wuyangmiemiecheng-hue/enargeia-studio/total?style=flat&amp;color=168765"></a>
   <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=6e54cb"></a>
   <a href="../quickstart.md"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0969da"></a>
@@ -63,7 +63,7 @@
 
 <p align="center"><a href="../agent-compatibility.md"><img src="../media/agent-clients.svg" width="460" alt="Codex · Claude Code"></a></p>
 
-- **Codex** — 已在 Windows 上測試專案對話、修改所選物件與接續對話。官方用戶端側邊欄能否自動分組仍待確認。
+- **Codex** · [1.0.0](../agent-compatibility.md) — 已在 Windows 上測試專案對話、修改所選物件與接續對話。官方用戶端側邊欄能否自動分組仍待確認。
 - **Claude Code** — 內建介接程式。先登入本機用戶端，檢查連線後在對話清單新增 Claude Code 對話。傳送前須確認使用目前帳號及其計費方式。完整實機流程仍待驗證。
 
 [查看各用戶端支援的操作與限制](../agent-compatibility.md)

@@ -2,7 +2,7 @@
 
 [Project home](../README.md) · [Connect the tools](quickstart.md) · [Data handling](data-handling.md) · [How edits reach Blender](architecture.md)
 
-![Codex verified on Windows and Claude Code optional](media/agent-clients.svg)
+![Codex tested on Windows in 1.0.0 and Claude Code optional](media/agent-clients.svg)
 
 Enargeia connects to an agent client on your computer. You choose the client when you start a conversation. For example, keep the lighting discussion in one thread and the camera move in another. Inspect the same Blender project as you work. Only one agent task can run at a time.
 
@@ -16,9 +16,9 @@ Enargeia connects to an agent client on your computer. You choose the client whe
 | Review edits | Checks the selected object, scene revision and proposed operations. | Returns a structured proposal for Enargeia to validate. A live end-to-end edit still needs confirmation on Windows. |
 | Discuss without proposing a write | Use the dedicated discussion mode. | This client has no dedicated discussion mode in Enargeia. |
 | Resume | Project-bound thread, client account and working directory checks. | The adapter validates the local session marker before requesting CLI resume. |
-| Evidence | The [published Windows test record](https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases) documents a material change and reopening two conversations. | Built-in integration. No equivalent installed-client verification has been published. |
+| Evidence | The [published 1.0.0 Windows test record](https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases/download/v1.0.0/verification-windows.md) documents a material change and reopening two conversations. | Built-in integration. No equivalent installed-client verification has been published. |
 
-**Verified** identifies the published Windows workflow above. **Optional** identifies another implemented adapter. A detected executable alone cannot demonstrate that sign-in, a model request, an edit and a restart all work. Check the [release notes](https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases) for the exact versions tested.
+**1.0 tested** refers to that specific release. The 1.1 candidate retained unsent drafts across an isolated upgrade. Session resumption with a live model and grouping in the official client sidebar remain unverified in 1.1. **Optional** identifies another implemented adapter. A detected executable alone cannot demonstrate that sign-in, a model request, an edit and a restart all work. Check the [release notes](https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases) for the exact versions tested.
 
 ## A safe first request
 

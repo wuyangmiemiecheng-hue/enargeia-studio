@@ -1,7 +1,7 @@
 <h1 align="center"><img src="../media/workbench.svg" width="64" height="64" align="absmiddle" alt=""> Enargeia</h1>
 
 <p align="center">
-  <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=356be2"></a>
+  <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio"><img alt="Stars" src="https://img.shields.io/github/stars/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=356be2"></a>
   <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/wuyangmiemiecheng-hue/enargeia-studio/total?style=flat&amp;color=168765"></a>
   <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=6e54cb"></a>
   <a href="../quickstart.md"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0969da"></a>
@@ -63,7 +63,7 @@ Prüfe die Testbilder, bevor du eine Momentaufnahme der Szene in die Renderwarte
 
 <p align="center"><a href="../agent-compatibility.md"><img src="../media/agent-clients.svg" width="460" alt="Codex · Claude Code"></a></p>
 
-- **Codex** — Projektbezogene Chats, Änderungen am ausgewählten Objekt und das Fortsetzen eines Chats wurden unter Windows getestet. Die automatische Gruppierung in der Seitenleiste des offiziellen Clients ist noch ungeprüft.
+- **Codex** · [1.0.0](../agent-compatibility.md) — Projektbezogene Chats, Änderungen am ausgewählten Objekt und das Fortsetzen eines Chats wurden unter Windows getestet. Die automatische Gruppierung in der Seitenleiste des offiziellen Clients ist noch ungeprüft.
 - **Claude Code** — Integrierter Adapter. Melde dich im lokalen Client an, prüfe die Verbindung und starte im Chatverlauf eine Claude-Code-Sitzung. Bestätige vor dem Senden das Konto und den Abrechnungsweg. Der vollständige Ablauf unter Windows ist noch zu prüfen.
 
 [Funktionen und Grenzen der einzelnen Clients](../agent-compatibility.md)

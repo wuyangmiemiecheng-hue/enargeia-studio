@@ -1,7 +1,7 @@
 <h1 align="center"><img src="../media/workbench.svg" width="64" height="64" align="absmiddle" alt=""> Enargeia</h1>
 
 <p align="center">
-  <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=356be2"></a>
+  <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio"><img alt="Stars" src="https://img.shields.io/github/stars/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=356be2"></a>
   <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/wuyangmiemiecheng-hue/enargeia-studio/total?style=flat&amp;color=168765"></a>
   <a href="https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/wuyangmiemiecheng-hue/enargeia-studio?style=flat&amp;color=6e54cb"></a>
   <a href="../quickstart.md"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0969da"></a>
@@ -63,7 +63,7 @@
 
 <p align="center"><a href="../agent-compatibility.md"><img src="../media/agent-clients.svg" width="460" alt="Codex · Claude Code"></a></p>
 
-- **Codex** — プロジェクトごとの会話、選択したオブジェクトの修正、会話の再開を Windows 実機で検証済みです。公式クライアントのサイドバーへの自動振り分けは未確認です。
+- **Codex** · [1.0.0](../agent-compatibility.md) — プロジェクトごとの会話、選択したオブジェクトの修正、会話の再開を Windows 実機で検証済みです。公式クライアントのサイドバーへの自動振り分けは未確認です。
 - **Claude Code** — 専用アダプターを内蔵。ローカルのクライアントにログインし、接続を確認してから、履歴で Claude Code の新規セッションを作成します。送信前に使用するアカウントと課金方法を確認してください。実機での一連の動作は未検証です。
 
 [クライアント別の対応機能と制限](../agent-compatibility.md)
