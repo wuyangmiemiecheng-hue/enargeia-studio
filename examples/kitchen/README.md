@@ -1,4 +1,14 @@
-# 厨房返工联调样例
+# Kitchen studies · A single door at frame 60
+
+[Watch the comparison](../../docs/media/README.md) · [First shot](../../docs/quickstart.md) · [Project home](../../README.md)
+
+1. Open a copy of [Kitchen-A.blend](Kitchen-A.blend). Choose **Shot.01** and set frame **60**. The camera is at 31 mm.
+2. Select `Tall_03`, the third tall door from the left. Try “Change only this door to olive green. Keep the thickness, reveals, lighting and camera unchanged.” Compare from the same frame, then undo.
+3. Open the prepared comparison [Kitchen-B.blend](Kitchen-B.blend). The door is named `Tall_03_Renamed` to test identity across a rename. The original part ID remains intact. You can compare these files without a model request.
+
+Both projects contain 47 meshes. Their transforms and geometry agree. The finish changes from Oak to Olive. The 120-frame camera paths match at 24 fps and 960 × 540. These scenes have no external texture dependency. The [license notes](../../docs/licensing.md) cover sample use.
+
+## 厨房返工联调样例
 
 复制 [Kitchen-A.blend](Kitchen-A.blend) 后打开工作副本，切到摄影机 Shot.01 的第 60 帧。选中左侧高柜从左数第三扇门 Tall_03，发送“只把这扇门的饰面换成灰绿色，保留厚度、门缝、灯光和机位”。在同帧检查结果，再撤销并复核。
 
