@@ -1,17 +1,35 @@
 # How evenly can you preview a camera move?
 
 **Historical baseline · 0.1.11 RC6H2 · 16 December 2026**<br>
-These measurements describe one installed Windows build during development of v1.0. No v1.0 binary was measured in this study.
+These measurements describe one installed Windows build during development of v1.0. The results refer only to that historical build. Public 1.0 and 1.1 performance must be measured separately.
 
 For a five-second kitchen shot, the two views stayed aligned through **58 observed loop boundaries**. The first dual-view pass averaged **23.900 changes/s** without window capture. While recording, its opening five seconds averaged **12.4 changes/s**. If the opening move looks uneven, preview it once with capture off. Use frame inspection to check framing at a specific point.
 
-[Playback summary](playback.csv) · [One-second counts](per-second.csv) · [Reproduction script](reproduce.py)
+[Playback summary](playback.csv) · [One-second counts](per-second.csv) · [Reproduction script](reproduce.py) · [Figure source](plot_playback.py)
 
 ## What the first five seconds reveal
 
 ![First and repeat dual-view passes. The first five seconds averaged 23.4 changes per second without capture and 12.4 with capture. On repeat those rates were 23.8 and 20.0.](playback.svg)
 
 The first pass with capture rose from 62 changes over the first five seconds to 556 over the next 25 seconds, or **22.24/s**. Its 30-second average of 20.600/s hides the slow opening. On the repeat pass the first five seconds reached 100 changes. The two trials per condition cannot isolate a cache effect from other system activity.
+
+## Should I record one view or both?
+
+![The opening and full-run rates for first and repeat passes with one or two views. During capture, the first five seconds averaged 23.6 changes per second with only the camera and 12.4 with both views.](opening-window.svg)
+
+During the first five seconds of window capture, the camera-only run showed **118 changes** and the dual-view run showed **62**. Over the full 30 seconds the corresponding rates were **23.833/s** and **20.600/s**. For a short recording intended to show the camera move, try the camera alone. Keep the second view open when you need to judge the camera path against scene geometry.
+
+Each bar represents a measurement on the same kitchen scene. The left panel uses seconds 0–4 of the runs in the right panel. These are overlapping windows. The slightly higher first-pass result for a single view with capture comes from one pair of trials and does not establish a performance benefit.
+
+## Can two views agree and still stutter?
+
+![First dual-view pass. Without capture, P95 and maximum camera gaps were 43.3 and 72.2 ms. With recording they were 81.2 and 153.3 ms. With rendering and UI activity they were 141.7 and 199.9 ms.](frame-pacing.svg)
+
+The three runs above logged **1,487 paired updates** and **zero mismatched pairs**. A correct pair tells you both views show the same moment. To judge smoothness, look at how long the previous image stayed on screen.
+
+At 24 fps, one frame spans about **41.7 ms**. Under mixed load the 95th percentile of the gaps between changed camera paints reached **141.7 ms**, about **3.4 frame periods**. The longest gap approached a fifth of a second. Try reviewing the camera move before starting a render.
+
+The mixed run lasted 12 seconds and also included UI automation. The other two ran for 30 seconds each. Longer trials have more opportunities to record an extreme value. The chart uses the published gap values from the summary CSV. The one-second counts alone cannot recover individual paint times.
 
 ## Test setup
 
@@ -77,7 +95,10 @@ Use Python 3.10 or newer. The script uses the standard library and runs offline.
 
 ```sh
 python reproduce.py
+python -B plot_playback.py --check
 ```
+
+The second command checks that the two comparison figures match the CSV files. Run `python -B plot_playback.py` to regenerate [opening-window.svg](opening-window.svg) and [frame-pacing.svg](frame-pacing.svg). Keep the original historical tables together. Store a later build’s measurements separately.
 
 The public tables contain only aggregate measurements. They do not contain enough information to independently reconstruct paint intervals or verify individual frame identities. Maintainers who have the private R11 archive can supply its extracted `source` directory and a **new** output directory.
 

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="444" viewBox="0 0 960 444" role="img" aria-labelledby="title desc">
+<title id="title">How long does the camera image hold?</title>
+<desc id="desc">Gaps between changes in the camera image on the first dual-view pass. The 95th percentile rose from 43.3 ms without capture to 81.2 ms while recording and 141.7 ms under mixed load. The longest gap was 199.9 ms.</desc>
+<rect width="960" height="444" rx="18" fill="#101c2c"/>
+<g font-family="Segoe UI, Inter, DejaVu Sans, sans-serif">
+<text x="32.00" y="43" text-anchor="start" font-size="25" font-weight="600" fill="#f3f8ff">How long does the camera image hold?</text>
+<text x="32.00" y="71" text-anchor="start" font-size="15" font-weight="400" fill="#b7cade">Kitchen-A   /   Dual view, first pass   /   Time between visible camera changes in milliseconds</text>
+<text x="928.00" y="41" text-anchor="end" font-size="14" font-weight="400" fill="#b7cade">R11  /  0.1.11 RC6H2</text>
+<path d="M32.00 94 L928.00 94" stroke="#31465f" stroke-width="1"/>
+<circle cx="39.00" cy="122" r="7" fill="#63dddf"/>
+<text x="56.00" y="127" text-anchor="start" font-size="15" font-weight="400" fill="#f3f8ff">95th percentile</text>
+<path d="M217.00 114l8 8-8 8-8-8z" fill="#ffb273"/>
+<text x="234.00" y="127" text-anchor="start" font-size="15" font-weight="400" fill="#f3f8ff">Longest gap</text>
+<path d="M506.00 121 L540.00 121" stroke="#b7cade" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="550.00" y="127" text-anchor="start" font-size="15" font-weight="400" fill="#b7cade">One frame at 24 fps  ·  41.7 ms</text>
+<text x="252.00" y="167" text-anchor="middle" font-size="14" font-weight="400" fill="#b7cade">0</text>
+<path d="M252.00 180 L252.00 363" stroke="#31465f" stroke-width="1"/>
+<text x="411.00" y="167" text-anchor="middle" font-size="14" font-weight="400" fill="#b7cade">50</text>
+<path d="M411.00 180 L411.00 363" stroke="#31465f" stroke-width="1"/>
+<text x="570.00" y="167" text-anchor="middle" font-size="14" font-weight="400" fill="#b7cade">100</text>
+<path d="M570.00 180 L570.00 363" stroke="#31465f" stroke-width="1"/>
+<text x="729.00" y="167" text-anchor="middle" font-size="14" font-weight="400" fill="#b7cade">150</text>
+<path d="M729.00 180 L729.00 363" stroke="#31465f" stroke-width="1"/>
+<text x="888.00" y="167" text-anchor="middle" font-size="14" font-weight="400" fill="#b7cade">200</text>
+<path d="M888.00 180 L888.00 363" stroke="#31465f" stroke-width="1"/>
+<path d="M384.50 204 L384.50 363" stroke="#b7cade" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="32.00" y="209" text-anchor="start" font-size="16" font-weight="600" fill="#f3f8ff">No capture</text>
+<text x="32.00" y="230" text-anchor="start" font-size="14" font-weight="400" fill="#b7cade">30 s trial</text>
+<path d="M252.00 213 L888.00 213" stroke="#31465f" stroke-width="1"/>
+<path d="M389.69 213 L481.60 213" stroke="#6989a9" stroke-width="4"/>
+<circle cx="389.69" cy="213" r="7" fill="#63dddf"/>
+<text x="389.69" y="199" text-anchor="middle" font-size="16" font-weight="600" fill="#63dddf">43.3</text>
+<path d="M481.60 205l8 8-8 8-8-8z" fill="#ffb273"/>
+<text x="481.60" y="199" text-anchor="middle" font-size="16" font-weight="600" fill="#ffb273">72.2</text>
+<text x="32.00" y="277" text-anchor="start" font-size="16" font-weight="600" fill="#f3f8ff">Window capture</text>
+<text x="32.00" y="298" text-anchor="start" font-size="14" font-weight="400" fill="#b7cade">30 s trial</text>
+<path d="M252.00 281 L888.00 281" stroke="#31465f" stroke-width="1"/>
+<path d="M510.22 281 L739.49 281" stroke="#6989a9" stroke-width="4"/>
+<circle cx="510.22" cy="281" r="7" fill="#63dddf"/>
+<text x="510.22" y="267" text-anchor="middle" font-size="16" font-weight="600" fill="#63dddf">81.2</text>
+<path d="M739.49 273l8 8-8 8-8-8z" fill="#ffb273"/>
+<text x="739.49" y="267" text-anchor="middle" font-size="16" font-weight="600" fill="#ffb273">153.3</text>
+<text x="32.00" y="345" text-anchor="start" font-size="16" font-weight="600" fill="#f3f8ff">Render + UI activity</text>
+<text x="32.00" y="366" text-anchor="start" font-size="14" font-weight="400" fill="#b7cade">12 s trial</text>
+<path d="M252.00 349 L888.00 349" stroke="#31465f" stroke-width="1"/>
+<path d="M702.61 349 L887.68 349" stroke="#6989a9" stroke-width="4"/>
+<circle cx="702.61" cy="349" r="7" fill="#63dddf"/>
+<text x="702.61" y="335" text-anchor="middle" font-size="16" font-weight="600" fill="#63dddf">141.7</text>
+<path d="M887.68 341l8 8-8 8-8-8z" fill="#ffb273"/>
+<text x="887.68" y="335" text-anchor="middle" font-size="16" font-weight="600" fill="#ffb273">199.9</text>
+<path d="M32.00 385 L928.00 385" stroke="#31465f" stroke-width="1"/>
+<text x="32.00" y="420" text-anchor="start" font-size="16" font-weight="600" fill="#f3f8ff">1,487 paired updates</text>
+<text x="263.00" y="420" text-anchor="start" font-size="16" font-weight="600" fill="#63dddf">0 mismatched pairs</text>
+<text x="928.00" y="420" text-anchor="end" font-size="15" font-weight="400" fill="#b7cade">Matching frames can still arrive late.</text>
+</g>
+</svg>

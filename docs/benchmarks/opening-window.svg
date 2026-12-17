@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="504" viewBox="0 0 960 504" role="img" aria-labelledby="title desc">
+<title id="title">The opening five seconds vs. the full run</title>
+<desc id="desc">Camera-only and dual-view trials, first and repeat passes. With capture enabled, the first dual-view trial averaged 12.4 visible camera changes per second over the first five seconds and 20.600 over the full thirty seconds.</desc>
+<rect width="960" height="504" rx="18" fill="#101c2c"/>
+<g font-family="Segoe UI, Inter, DejaVu Sans, sans-serif">
+<text x="32.00" y="43" text-anchor="start" font-size="25" font-weight="600" fill="#f3f8ff">The opening five seconds vs. the full run</text>
+<text x="32.00" y="71" text-anchor="start" font-size="15" font-weight="400" fill="#b7cade">Kitchen-A   /   Visible camera changes per second   /   First pass and repeat</text>
+<text x="928.00" y="41" text-anchor="end" font-size="14" font-weight="400" fill="#b7cade">R11  /  0.1.11 RC6H2</text>
+<path d="M32.00 94 L928.00 94" stroke="#31465f" stroke-width="1"/>
+<rect x="32" y="115" width="24.00" height="11" rx="3" fill="#63dddf"/>
+<text x="65.00" y="126" text-anchor="start" font-size="15" font-weight="400" fill="#f3f8ff">No capture</text>
+<rect x="186" y="115" width="24.00" height="11" rx="3" fill="#ffb273"/>
+<text x="219.00" y="126" text-anchor="start" font-size="15" font-weight="400" fill="#f3f8ff">Window capture</text>
+<text x="928.00" y="126" text-anchor="end" font-size="14" font-weight="400" fill="#b7cade">24 fps project  ·  960 × 540 per view</text>
+<text x="192.00" y="166" text-anchor="start" font-size="17" font-weight="600" fill="#f3f8ff">First 5 seconds</text>
+<text x="192.00" y="191" text-anchor="middle" font-size="13" font-weight="400" fill="#b7cade">0</text>
+<path d="M192.00 198 L192.00 425" stroke="#31465f" stroke-width="1"/>
+<text x="261.00" y="191" text-anchor="middle" font-size="13" font-weight="400" fill="#b7cade">6</text>
+<path d="M261.00 198 L261.00 425" stroke="#31465f" stroke-width="1"/>
+<text x="330.00" y="191" text-anchor="middle" font-size="13" font-weight="400" fill="#b7cade">12</text>
+<path d="M330.00 198 L330.00 425" stroke="#31465f" stroke-width="1"/>
+<text x="399.00" y="191" text-anchor="middle" font-size="13" font-weight="400" fill="#b7cade">18</text>
+<path d="M399.00 198 L399.00 425" stroke="#31465f" stroke-width="1"/>
+<text x="468.00" y="191" text-anchor="middle" font-size="13" font-weight="400" fill="#b7cade">24</text>
+<path d="M468.00 198 L468.00 425" stroke="#31465f" stroke-width="1"/>
+<text x="578.00" y="166" text-anchor="start" font-size="17" font-weight="600" fill="#f3f8ff">Full 30 seconds</text>
+<text x="578.00" y="191" text-anchor="middle" font-size="13" font-weight="400" fill="#b7cade">0</text>
+<path d="M578.00 198 L578.00 425" stroke="#31465f" stroke-width="1"/>
+<text x="647.00" y="191" text-anchor="middle" font-size="13" font-weight="400" fill="#b7cade">6</text>
+<path d="M647.00 198 L647.00 425" stroke="#31465f" stroke-width="1"/>
+<text x="716.00" y="191" text-anchor="middle" font-size="13" font-weight="400" fill="#b7cade">12</text>
+<path d="M716.00 198 L716.00 425" stroke="#31465f" stroke-width="1"/>
+<text x="785.00" y="191" text-anchor="middle" font-size="13" font-weight="400" fill="#b7cade">18</text>
+<path d="M785.00 198 L785.00 425" stroke="#31465f" stroke-width="1"/>
+<text x="854.00" y="191" text-anchor="middle" font-size="13" font-weight="400" fill="#b7cade">24</text>
+<path d="M854.00 198 L854.00 425" stroke="#31465f" stroke-width="1"/>
+<text x="32.00" y="217" text-anchor="start" font-size="16" font-weight="600" fill="#f3f8ff">Dual view</text>
+<text x="32.00" y="236" text-anchor="start" font-size="14" font-weight="400" fill="#b7cade">First pass</text>
+<rect x="192" y="204" width="269.10" height="11" rx="3" fill="#63dddf"/>
+<text x="541.00" y="215" text-anchor="end" font-size="16" font-weight="600" fill="#63dddf">23.4</text>
+<rect x="192" y="224" width="142.60" height="11" rx="3" fill="#ffb273"/>
+<text x="541.00" y="235" text-anchor="end" font-size="16" font-weight="600" fill="#ffb273">12.4</text>
+<rect x="578" y="204" width="274.85" height="11" rx="3" fill="#63dddf"/>
+<text x="927.00" y="215" text-anchor="end" font-size="16" font-weight="600" fill="#63dddf">23.900</text>
+<rect x="578" y="224" width="236.90" height="11" rx="3" fill="#ffb273"/>
+<text x="927.00" y="235" text-anchor="end" font-size="16" font-weight="600" fill="#ffb273">20.600</text>
+<text x="32.00" y="278" text-anchor="start" font-size="16" font-weight="600" fill="#f3f8ff">Dual view</text>
+<text x="32.00" y="297" text-anchor="start" font-size="14" font-weight="400" fill="#b7cade">Repeat</text>
+<rect x="192" y="265" width="273.70" height="11" rx="3" fill="#63dddf"/>
+<text x="541.00" y="276" text-anchor="end" font-size="16" font-weight="600" fill="#63dddf">23.8</text>
+<rect x="192" y="285" width="230.00" height="11" rx="3" fill="#ffb273"/>
+<text x="541.00" y="296" text-anchor="end" font-size="16" font-weight="600" fill="#ffb273">20.0</text>
+<rect x="578" y="265" width="275.62" height="11" rx="3" fill="#63dddf"/>
+<text x="927.00" y="276" text-anchor="end" font-size="16" font-weight="600" fill="#63dddf">23.967</text>
+<rect x="578" y="285" width="266.03" height="11" rx="3" fill="#ffb273"/>
+<text x="927.00" y="296" text-anchor="end" font-size="16" font-weight="600" fill="#ffb273">23.133</text>
+<text x="32.00" y="339" text-anchor="start" font-size="16" font-weight="600" fill="#f3f8ff">Camera only</text>
+<text x="32.00" y="358" text-anchor="start" font-size="14" font-weight="400" fill="#b7cade">First pass</text>
+<rect x="192" y="326" width="253.00" height="11" rx="3" fill="#63dddf"/>
+<text x="541.00" y="337" text-anchor="end" font-size="16" font-weight="600" fill="#63dddf">22.0</text>
+<rect x="192" y="346" width="271.40" height="11" rx="3" fill="#ffb273"/>
+<text x="541.00" y="357" text-anchor="end" font-size="16" font-weight="600" fill="#ffb273">23.6</text>
+<rect x="578" y="326" width="272.17" height="11" rx="3" fill="#63dddf"/>
+<text x="927.00" y="337" text-anchor="end" font-size="16" font-weight="600" fill="#63dddf">23.667</text>
+<rect x="578" y="346" width="274.08" height="11" rx="3" fill="#ffb273"/>
+<text x="927.00" y="357" text-anchor="end" font-size="16" font-weight="600" fill="#ffb273">23.833</text>
+<text x="32.00" y="400" text-anchor="start" font-size="16" font-weight="600" fill="#f3f8ff">Camera only</text>
+<text x="32.00" y="419" text-anchor="start" font-size="14" font-weight="400" fill="#b7cade">Repeat</text>
+<rect x="192" y="387" width="276.00" height="11" rx="3" fill="#63dddf"/>
+<text x="541.00" y="398" text-anchor="end" font-size="16" font-weight="600" fill="#63dddf">24.0</text>
+<rect x="192" y="407" width="273.70" height="11" rx="3" fill="#ffb273"/>
+<text x="541.00" y="418" text-anchor="end" font-size="16" font-weight="600" fill="#ffb273">23.8</text>
+<rect x="578" y="387" width="276.00" height="11" rx="3" fill="#63dddf"/>
+<text x="927.00" y="398" text-anchor="end" font-size="16" font-weight="600" fill="#63dddf">24.000</text>
+<rect x="578" y="407" width="275.23" height="11" rx="3" fill="#ffb273"/>
+<text x="927.00" y="418" text-anchor="end" font-size="16" font-weight="600" fill="#ffb273">23.933</text>
+<path d="M32.00 312 L928.00 312" stroke="#31465f" stroke-width="1"/>
+<path d="M32.00 444 L928.00 444" stroke="#31465f" stroke-width="1"/>
+<text x="32.00" y="479" text-anchor="start" font-size="15" font-weight="400" fill="#b7cade">The first 5 seconds are part of each 30-second trial. Each row pairs two separate runs.</text>
+</g>
+</svg>
