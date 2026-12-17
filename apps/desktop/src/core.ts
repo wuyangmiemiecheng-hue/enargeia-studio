@@ -370,19 +370,30 @@ class Workbench {
       this.identityCheck = false
     }
   }
-  async checkAgent() {
-    if (this.checking) return
-    this.checking = true
-    render()
-    try {
-      this.agent = await rpc<Status>('agent_status')
-    } catch (error) {
+  // A probe includes a Blender-instance-specific MCP receipt. A late reply from
+  // the wizard or a previous project must never become the current status.
+  private agentProbe?: { project?: Project; work: Promise<void> }
+  checkAgent() {
+    const project = this.project
+    if (this.agentProbe && this.agentProbe.project === project) return this.agentProbe.work
+    const current = () => this.agentProbe?.work === work && this.project === project
+    const work: Promise<void> = rpc<Status>('agent_status').then(status => {
+      if (current()) this.agent = status
+    }).catch(error => {
+      if (!current()) return
       this.agent = undefined
       throw error
-    } finally {
-      this.checking = false
-      render()
-    }
+    }).finally(() => {
+      if (this.agentProbe?.work === work) {
+        this.agentProbe = undefined
+        this.checking = false
+        render()
+      }
+    })
+    this.agentProbe = { project, work }
+    this.checking = true
+    render()
+    return work
   }
   async choose() {
     const path = await open({ filters: [{ name: 'Blender', extensions: ['blend'] }] })
@@ -459,6 +470,7 @@ class Workbench {
     this.scene = undefined
     this.curve = undefined
     this.project = undefined
+    this.agent = undefined
     this.error = ''
     this.doc = this.scratch?.doc ?? blank()
     this.comparison = undefined

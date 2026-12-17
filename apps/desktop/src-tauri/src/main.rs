@@ -583,6 +583,10 @@ impl App {
             "codecs" => return Ok(tools::codecs()),
             "bootstrap" => {
                 let blenders = native::choices();
+                let prefs = db.get("prefs")?;
+                // A manually chosen portable installation may be outside our search roots.
+                let selected = s(&prefs, "blender");
+                let blender_missing = !selected.is_empty() && !Path::new(selected).is_file();
                 let recent = db.get("recent")?;
                 let mut all = db.list("project:")?;
                 for project in &mut all {
@@ -590,7 +594,7 @@ impl App {
                 }
                 let project = recent.as_str().and_then(|id| db.project(id).ok());
                 return Ok(
-                    json!({"testRun":self.storage.test_run(),"blenders":blenders,"blender":blenders.first().cloned().unwrap_or_default(),"ffmpeg":native::find("ffmpeg.exe").is_some()&&native::find("ffprobe.exe").is_some(),"projects":all,"unlisted":db.list("unlisted:")?,"project":project,"prefs":db.get("prefs")?,"visible":self.link.lock().unwrap().as_ref().is_some_and(|l|l.visible),"unclean":db.get("unclean")?==true}),
+                    json!({"testRun":self.storage.test_run(),"blenders":blenders,"blender":blenders.first().cloned().unwrap_or_default(),"ffmpeg":native::find("ffmpeg.exe").is_some()&&native::find("ffprobe.exe").is_some(),"projects":all,"unlisted":db.list("unlisted:")?,"project":project,"prefs":prefs,"blenderMissing":blender_missing,"visible":self.link.lock().unwrap().as_ref().is_some_and(|l|l.visible),"unclean":db.get("unclean")?==true}),
                 );
             }
             "prefs" => {

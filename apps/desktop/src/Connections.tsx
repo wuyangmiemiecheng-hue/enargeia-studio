@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { invoke } from '@tauri-apps/api/core'
 import { open } from '@tauri-apps/plugin-dialog'
 import { wb, rpc, run, t } from './core'
@@ -21,56 +21,96 @@ export function Connections({ wizard = false }: { wizard?: boolean }) {
   const checking = busy || wb.checking
   const available = !!setup
 
+  const probing = useRef(false)
+  const [probeFailed, setProbeFailed] = useState(false)
+  const [detectFailed, setDetectFailed] = useState(false)
+  const [toolFailed, setToolFailed] = useState(false)
+  const [invalidBlender, setInvalidBlender] = useState(false)
+
   useEffect(() => {
-    if (!available) return
-    let current = true
-    setBusy(true)
-    run(rpc<boolean>('codecs').then(ok => {
-      if (current) setCodecs(ok)
-    }).finally(() => { if (current) setBusy(false) }))
-    if (!wb.agent) run(wb.checkAgent())
-    return () => { current = false }
+    if (available) run(check('initial'))
   }, [available])
 
-  async function check(tool?: 'mcp' | 'encoder') {
-    if (checking || wb.migration !== 'idle' || (tool && toolsLocked)) return
+  async function check(mode: 'initial' | 'blender' | 'all' | 'mcp' | 'encoder') {
+    const tool = mode === 'mcp' || mode === 'encoder'
+    if (probing.current || wb.migration !== 'idle' || (tool && toolsLocked)) return
+    probing.current = true
     setBusy(true)
     try {
-      if (tool && !(await invoke<boolean>('choose_tool', { kind: tool }))) return
-      await wb.detect()
-      setCodecs(undefined)
-      await Promise.all([
-        rpc<boolean>('codecs').then(setCodecs),
-        wb.checkAgent(),
+      if (tool) {
+        setToolFailed(false)
+        try {
+          if (!(await invoke<boolean>('choose_tool', { kind: mode }))) return
+        } catch {
+          setToolFailed(true)
+          return
+        }
+      }
+      // Keep errors inside Connections even when its panel is hidden. Wait
+      // for all probes so a failed check cannot overlap a retry.
+      if (mode !== 'initial') {
+        try {
+          await wb.detect()
+          setDetectFailed(false)
+        } catch {
+          setDetectFailed(true)
+        }
+      }
+      if (mode === 'blender' || wb.migration !== 'idle') return
+      const [codec, status] = await Promise.allSettled([
+        rpc<boolean>('codecs'),
+        mode === 'initial' && wb.agent ? undefined : wb.checkAgent(),
       ])
+      setCodecs(codec.status === 'fulfilled' ? codec.value : undefined)
+      setProbeFailed(codec.status === 'rejected' || status.status === 'rejected')
     } finally {
+      probing.current = false
       setBusy(false)
     }
   }
 
   async function select() {
     const path = await open({ filters: [{ name: 'Blender', extensions: ['exe'] }] })
-    if (path) wb.preference({ blender: path })
+    if (!path) return
+    if (!/(?:^|[\\/])blender\.exe$/i.test(path)) {
+      setInvalidBlender(true)
+      return
+    }
+    setInvalidBlender(false)
+    wb.preference({ blender: path })
   }
 
   if (!setup) return <p className="error">{t('请先重新载入显境。', 'Reload Enargeia before checking connections.')}</p>
   const blender = wb.prefs.blender || setup.blender
-  const repair = expanded ?? (codecs === false || !!agent && ((!agent.loggedIn && !agent.claudeLoggedIn) || !agent.mcpInstalled))
+  const missing = wb.prefs.blender && wb.prefs.blender === setup.prefs?.blender && setup.blenderMissing
+  const repair = expanded ?? (codecs === false || !!agent && ((!agent.loggedIn && !agent.claudeLoggedIn) || !agent.mcpInstalled || !!agent.error || !!agent.mcpError))
   return (
     <>
       <h3>{wizard && '01　'}Blender</h3>
       <div className="tip">{blender || t('未检测到，请安装或手选 blender.exe', 'Choose an installed blender.exe')}</div>
+      {missing && <p role="alert" className="error">
+        {t('所选 Blender 程序不存在，请重新选择。', 'The selected Blender executable is missing. Choose another installation.')}
+      </p>}
+      {invalidBlender && <p role="alert" className="error">
+        {t('请从已安装的 Blender 文件夹中选择 blender.exe。', 'Select blender.exe from your Blender installation folder.')}
+      </p>}
+      {detectFailed && <p role="alert" className="error">
+        {t('未能检测本机安装，请重新检测。', 'Could not scan local installations. Try detecting again.')}
+      </p>}
       <div className="row flex-wrap gap-2">
         {setup.blenders?.length > 1 && (
           <Drop
             label={t('安装列表', 'Installations')}
             items={setup.blenders}
-            choose={(i) => wb.preference({ blender: setup.blenders[i] })}
+            choose={(i) => { setInvalidBlender(false); wb.preference({ blender: setup.blenders[i] }) }}
             value={setup.blenders.indexOf(blender)}
           />
         )}
         <B small click={() => run(select())}>{t('手动选择', 'Browse')}</B>
-        <B small disabled={checking} click={() => run(wb.detect())}>{t('重新检测', 'Detect again')}</B>
+        {missing && setup.blender && <B small disabled={checking} click={() => { setInvalidBlender(false); wb.preference({ blender: '' }) }}>
+          {t('使用检测到的 Blender', 'Use detected Blender')}
+        </B>}
+        <B small disabled={checking} click={() => run(check('blender'))}>{t('重新检测', 'Detect again')}</B>
         {wb.project && <small>{t('更改将在下次打开项目时生效。', 'Changes apply the next time you open a project.')}</small>}
       </div>
       <h3>{wizard && '02　'}{t('本机 Agent 与工具', 'Local agents and tools')}</h3>
@@ -80,8 +120,13 @@ export function Connections({ wizard = false }: { wizard?: boolean }) {
           <div><b>Claude Code</b><span>{agentState(agent.claude, agent.claudeLoggedIn)}</span></div>
           <div><b>MCP</b><span>{agent.mcpVersion} {agent.mcp ? t('已连接', 'Connected') :
             agent.mcpInstalled ? t('已安装', 'Installed') : t('未连接', 'Offline')}</span></div>
-          {agent.error && <p className="error">Codex · {agent.error}</p>}
-          {agent.mcpError && <p className="error">MCP · {agent.mcpError}</p>}
+          {/* CLI failures can include local paths or credentials. Keep the suggested action here. */}
+          {agent.error && <p className="error">
+            {t('请检查 Codex 客户端和 ChatGPT 登录，再重试。', 'Check the Codex client and ChatGPT sign-in, then retry.')}
+          </p>}
+          {agent.mcpError && <p className="error">
+            {t('请检查 MCP 环境和 Blender 连接，再重试。', 'Check the MCP environment and Blender connection, then retry.')}
+          </p>}
         </>}
         {!agent && <p>{wb.checking ? t('正在检测本机 Agent…', 'Checking local agents…') :
           t('暂未获取 Agent 状态，请重新检查。', 'Agent status unavailable. Check connections again.')}</p>}
@@ -89,15 +134,21 @@ export function Connections({ wizard = false }: { wizard?: boolean }) {
           codecs ? t('可用', 'Available') : t('不可用', 'Unavailable')}</span></div>
       </div>
       <div className="row flex-wrap gap-2">
-        <B small disabled={checking} click={() => run(check())}>
+        <B small disabled={checking} click={() => run(check('all'))}>
           {checking ? t('检测中…', 'Checking…') : t('检查连接', 'Check connections')}
         </B>
         <small>{t('检测不会调用模型。', 'Checking does not run a model.')}</small>
       </div>
+      {probeFailed && <p role="alert" className="error">
+        {t('部分工具检测失败，请重新检查连接。', 'Some tools could not be checked. Check connections again.')}
+      </p>}
       <details className="tip" open={repair}>
         <summary onClick={event => { event.preventDefault(); setExpanded(!repair) }}>
           {t('配置与修复', 'Setup and repair')}
         </summary>
+        {toolFailed && <p role="alert" className="error">
+          {t('无法使用所选程序，请按下方说明检查环境后重试。', 'Cannot use the selected executable. Check the requirements below and try again.')}
+        </p>}
         {toolsLocked && <p>{t('更换本机工具前，请保存并关闭项目，等待任务结束。', 'Save and close the project and finish active tasks before changing tools.')}</p>}
         <p>{t('按需登录 Codex（ChatGPT 账号）或 Claude Code，再检查连接。', 'Sign in to Codex with ChatGPT or to Claude Code, then check connections again.')}</p>
         <p>{t('在独立 Python 环境安装 mcp-for-blender 2.2.7，选择其中的 Scripts/python.exe。配套插件将自动校验。', 'Install mcp-for-blender 2.2.7 in a venv and choose Scripts/python.exe. The bundled add-on is verified automatically.')}</p>

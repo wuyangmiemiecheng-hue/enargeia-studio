@@ -103,3 +103,82 @@ it('keeps an in-flight connection check alive and blocks tool changes in an open
   ui.rerender(<Preferences/>)
   expect((ui.getByRole('button',{name:'About'}) as HTMLButtonElement).disabled).toBe(true)
 })
+
+it('joins pending checks and ignores responses belonging to a previous project', async () => {
+  let finish!: (result: unknown) => void
+  const first = new Promise(resolve => { finish = resolve })
+  call.mockReturnValueOnce(first).mockResolvedValueOnce({ mcp: true, version: 'current' })
+  const initial = wb.checkAgent()
+  const joined = wb.checkAgent()
+  expect(call).toHaveBeenCalledTimes(1)
+  wb.project = { id:'new', path:'D:/Work/Shot.blend', name:'Shot', doc:blank() }
+  await wb.checkAgent()
+  finish({ mcp: false, version: 'previous' })
+  await Promise.all([initial, joined])
+  expect(call).toHaveBeenCalledTimes(2)
+  expect(wb.agent?.version).toBe('current')
+  expect(wb.agent?.mcp).toBe(true)
+  expect(wb.checking).toBe(false)
+})
+
+it('reports missing configured Blender paths without silently switching installations', async () => {
+  const blender = 'D:/Removed/blender.exe'
+  wb.prefs.blender = blender
+  Object.assign(wb.setup!, { blenderMissing: true })
+  const ui = render(<Preferences/>)
+  fireEvent.click(ui.getByRole('button', {name: 'Connections'}))
+  expect(await ui.findByText(/selected Blender executable is missing/i)).toBeTruthy()
+  expect(wb.prefs.blender).toBe(blender)
+  fireEvent.click(ui.getByRole('button', {name: 'Use detected Blender'}))
+  await waitFor(() => expect(wb.prefs.blender).toBeFalsy())
+  expect(ui.queryByText(/selected Blender executable is missing/i)).toBeNull()
+})
+
+it('keeps failed discovery local and prevents concurrent retries while changing tabs', async () => {
+  let retry = false
+  let finish!: (result: unknown) => void
+  const attempt = new Promise(resolve => { finish = resolve })
+  call.mockImplementation(async (_cmd, args) => {
+    switch ((args as {action:string}).action) {
+      case 'agent_status': return {installed: true, loggedIn: false}
+      case 'bootstrap': return attempt
+      case 'codecs': {
+        if (!retry) throw Error('private diagnostic')
+        return true
+      }
+      default: return null
+    }
+  })
+  const ui = render(<Preferences/>)
+  const choose = (name: string) => fireEvent.click(ui.getByRole('button', {name}))
+  choose('Connections')
+  const panel = ui.getByRole('region', {name:'Connections'})
+  expect(await within(panel).findByRole('alert')).toBeTruthy()
+  expect(wb.notice).not.toContain('private diagnostic')
+  retry = true
+  choose('Detect again')
+  choose('About')
+  expect(ui.queryByRole('alert')).toBeNull()
+  choose('Connections')
+  expect((ui.getByRole('button', {name:'Detect again'}) as HTMLButtonElement).disabled).toBe(true)
+  await act(async () => finish(wb.setup))
+  choose('Check connections')
+  await waitFor(() => expect(within(panel).queryByRole('alert')).toBeNull())
+  expect(within(panel).getByText('Available')).toBeTruthy()
+  expect(call.mock.calls.filter(([,args]) => (args as {action:string}).action === 'bootstrap')).toHaveLength(2)
+})
+
+it('keeps external tool diagnostics private while showing recovery steps', async () => {
+  call.mockImplementation(async (_cmd, args) => {
+    if ((args as {action:string}).action === 'agent_status') return {
+      installed: true, loggedIn: false, error: 'private login diagnostic',
+      mcpInstalled: true, mcpError: 'private bridge diagnostic',
+    }
+    return null
+  })
+  const ui = render(<Preferences/>)
+  fireEvent.click(ui.getByRole('button', {name: 'Connections'}))
+  expect(await ui.findByText(/Check the Codex client/)).toBeTruthy()
+  expect(ui.getByText(/Check the MCP environment/)).toBeTruthy()
+  expect(ui.container.textContent).not.toContain('private')
+})

@@ -155,6 +155,7 @@ export type Setup = {
   testRun?: string
   blender: string
   blenders: string[]
+  blenderMissing?: boolean
   ffmpeg: boolean
   projects: Project[]
   unlisted?: Project[]
