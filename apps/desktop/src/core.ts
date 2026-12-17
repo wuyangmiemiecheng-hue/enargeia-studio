@@ -86,12 +86,14 @@ class Workbench {
   }
   prefs: Prefs = { language: navigator.language.startsWith('zh') ? 'zh-CN' : 'en', permission: 'ask' }
   setup?: Setup
-  release?: { configured: boolean; available: boolean; version?: string; notes?: string }
+  release?: { channel: 'github' | 'signed'; available: boolean; version?: string; ahead?: boolean; notes?: string }
   updateError = ''
   looking = false
   async checkUpdate() {
     if (this.looking) return
     this.looking = true
+    this.updateError = ''
+    this.release = undefined
     render()
     try {
       this.release = await invoke('check_update')
@@ -110,7 +112,8 @@ class Workbench {
       this.pending ||
       this.streaming ||
       this.activeJobs.length ||
-      !this.release?.available ||
+      this.release?.channel !== 'signed' ||
+      !this.release.available ||
       !this.release.version ||
       this.looking
     )

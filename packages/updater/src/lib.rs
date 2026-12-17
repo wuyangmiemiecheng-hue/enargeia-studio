@@ -1,5 +1,9 @@
-//! Signed Windows updates; only the native host may call this API.
+//! Metadata checks for public GitHub releases, or an explicitly configured
+//! signed source. Only the latter may download and install updates.
 //! The signed endpoint and key are fixed at build time. No JS capabilities required.
+mod github;
+pub use github::release_page;
+
 use base64::{engine::general_purpose::STANDARD, Engine};
 use minisign_verify::{PublicKey, Signature};
 use reqwest::{redirect::Policy, Url};
@@ -146,21 +150,25 @@ fn verify(key: &str, signature: &str, bytes: &[u8], version: &str) -> Result<(),
 
 pub async fn check<R: Runtime>(app: &AppHandle<R>) -> Result<Value, String> {
     let Some(src) = source(ENDPOINT, PUBLIC_KEY)? else {
-        return Ok(json!({"configured":false,"available":false}));
+        let installed = &app.package_info().version;
+        return github::check(
+            [installed.major, installed.minor, installed.patch],
+            !installed.pre.is_empty(),
+        ).await;
     };
     match src.query(app).await? {
         Some(update) => Ok(
-            json!({"configured":true,"available":true,"version":update.version,
+            json!({"channel":"signed","configured":true,"available":true,"version":update.version,
             "notes": update.body.unwrap_or_default().chars().take(8192).collect::<String>()}),
         ),
-        None => Ok(json!({"configured":true,"available":false})),
+        None => Ok(json!({"channel":"signed","configured":true,"available":false})),
     }
 }
 
 /// Invoke only for a confirmed version. The host must recheck idle state after download.
 pub async fn download<R: Runtime>(app: &AppHandle<R>, version: &str) -> Result<Pending, String> {
     source(ENDPOINT, PUBLIC_KEY)?
-        .ok_or("No update source configured")?
+        .ok_or("In-app installation requires a configured signed update source")?
         .fetch(app, version)
         .await
 }

@@ -573,6 +573,10 @@ impl App {
                 let url = repository().context("No GitHub repository configured")?;
                 native::command("explorer.exe").arg(url).spawn()?;
             }
+            "open_release" => {
+                let url = wb_updater::release_page(s(&a, "version")).context("Invalid release version")?;
+                native::command("explorer.exe").arg(url).spawn()?;
+            }
             "open_contact" => {
                 native::command("explorer.exe").arg("https://orcid.org/0009-0007-7914-0207").spawn()?;
             }

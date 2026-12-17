@@ -1,3 +1,4 @@
+import { Updates } from './Updates'
 import { invoke } from '@tauri-apps/api/core'
 import { AttachmentEditor } from './AttachmentEditor'
 import { ChatDialog } from './Chat'
@@ -229,50 +230,6 @@ async function relocate(id: string) {
   await rpc('relocate', { id, folder })
   await wb.detect()
   wb.note(t('已核对并复制回原位置', 'Verified and copied back to original location'))
-}
-function Updates() {
-  return (
-    <>
-      <h3>{t('显境更新', 'Enargeia updates')}</h3>
-      <div className="tip">
-        {wb.updateError ||
-          (wb.looking
-            ? t('正在检查…', 'Checking…')
-            : !wb.release?.configured
-              ? t('未配置发布源', 'No update source configured')
-              : wb.release.available
-                ? wb.release.version
-                : t('已是最新版本', 'Up to date'))}
-        {wb.release?.available && (
-          <>
-            <p>{wb.release.notes}</p>
-            <div className="row gap-2 mt-2">
-              <B small click={() => wb.dialog()}>
-                {t('延后', 'Later')}
-              </B>
-              {wb.project ? (
-                <B small click={() => run(wb.requestExit({ closeOnly: true }))}>
-                  {t('先关闭工程', 'Close project first')}
-                </B>
-              ) : (
-                <B
-                  primary
-                  small
-                  disabled={wb.looking || wb.streaming || !!wb.activeJobs.length}
-                  click={() => run(wb.install())}
-                >
-                  {t('下载安装', 'Download & install')}
-                </B>
-              )}
-            </div>
-          </>
-        )}
-      </div>
-      <B disabled={wb.looking || (!wb.release?.configured && !wb.updateError)} click={() => run(wb.checkUpdate())}>
-        {t('检查更新', 'Check for updates')}
-      </B>
-    </>
-  )
 }
 function Exit() {
   const busy = wb.streaming || (wb.exiting && wb.activeJobs.length > 0)

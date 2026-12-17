@@ -257,7 +257,6 @@ function App() {
   }, [wb.prefs.theme, wb.prefs.accent, wb.prefs.glass])
   useEffect(() => {
     const clearIntro = startWindow(() => setIntroDone(true))
-    run(wb.checkUpdate())
     run(
       wb.bootstrap().catch((e) => {
         wb.dialog('setup')
