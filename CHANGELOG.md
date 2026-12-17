@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 · Unreleased
+
+- Check the latest stable Windows release from **Settings → About**. The default channel opens GitHub for manual download. Upgrade existing 1.0 installations manually.
+- Move minimize, maximize or restore and close into the workspace bar. Use the current light, dark or system appearance.
+- Switch between Connections and the other four settings pages in place. First-time setup still follows the opening sequence.
+- Compare supported agent clients, inspect the sample cabinet and lens studies and reproduce two additional playback charts from the historical CSVs. Updated the English guide and eight translations.
+
 ## [1.0.0](https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases/tag/v1.0.0) · 2026-12-16
 
 The first public Windows x64 edition of **Enargeia · 显境**. The linked release records the publication date, source revision, Windows checks and downloadable files.

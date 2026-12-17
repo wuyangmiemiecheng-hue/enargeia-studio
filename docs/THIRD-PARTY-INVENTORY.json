@@ -1,7 +1,7 @@
 {
   "lockfiles": {
-    "package-lock.json": "03c261f64f5386e9bcb54e57abba495506fd545e46a562b8e50acf0de7e394e9",
-    "apps/desktop/src-tauri/Cargo.lock": "831e0c1f89b6b91b95715e50181f0a25838df93e1a2558cd74d55299853e39b7",
+    "package-lock.json": "aaac9d1209eb614c2b54c02c856501084f56781d9cc45744f61d3972d5172a83",
+    "apps/desktop/src-tauri/Cargo.lock": "c4aff0d60319b9151ae54da36f88c96419188c357a49d076bc94fa1fac1ea315",
     "packages/agents/Cargo.lock": "5de072ace82e9be055ec3db2218003a5d815e52a97684dbdd518696d43b1c2ec",
     "packages/updater/Cargo.lock": "c79cad896b19fb80bd1ca91e6603adb679a20ce4f29fcef1088b056c2e91f58e"
   },

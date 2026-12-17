@@ -10,7 +10,7 @@ import { NewProject, size } from './Storage'
 import { startWindow } from './startup'
 import { Settings } from './Settings'
 
-vi.mock('@tauri-apps/api/app', () => ({ getVersion: async () => '1.0.0' }))
+vi.mock('@tauri-apps/api/app', () => ({ getVersion: async () => '1.1.0' }))
 
 const { show } = vi.hoisted(() => ({ show: vi.fn() }))
 vi.mock('@tauri-apps/api/core', () => ({ invoke: vi.fn() }))
@@ -176,7 +176,7 @@ it.each(['en', 'zh-CN'] as const)('shows the approved brand and only a configure
   call.mockResolvedValue(zh ? url : null)
   const ui = render(<Settings language={null} storage={null} updates={null}/>)
   fireEvent.click(ui.getByRole('button', { name: zh ? '关于' : 'About' }))
-  expect(await ui.findByText(zh ? '版本 1.0.0' : 'Version 1.0.0')).toBeTruthy()
+  expect(await ui.findByText(zh ? '版本 1.1.0' : 'Version 1.1.0')).toBeTruthy()
   expect(ui.getByRole('heading', { name: zh ? 'Enargeia · 显境' : 'Enargeia' })).toBeTruthy()
   expect(ui.getByText('Let words become visible.')).toBeTruthy()
   expect(ui.getByText('五羊咩咩成')).toBeTruthy()
