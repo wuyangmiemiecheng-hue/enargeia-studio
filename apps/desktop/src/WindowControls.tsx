@@ -2,13 +2,24 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { bindPersistentLayer } from '@ui-sdk/core'
 import { GlassButton } from '@/components/liquid-glass'
-import { run, t } from './core'
+import { run, t, wb } from './core'
 
 const glyphs = {
   minimize: 'M3 8h10',
   maximize: 'M4.3 3.25h7.4q1 0 1 1v7.5q0 1-1 1H4.3q-1 0-1-1v-7.5q0-1 1-1Z',
   restore: 'M5.5 3h6.7q.8 0 .8.8v6.7 M3 5.5h7.5V13H3z',
   close: 'M3.6 3.6l8.8 8.8m0-8.8-8.8 8.8',
+}
+
+// Both Alt+F4 and the caption button come through the native close event.
+// Opening an exit dialog over a review would otherwise cancel it implicitly.
+export function requestWindowClose() {
+  if (wb.modal === 'exit') return
+  if (wb.modal === 'approve' || wb.modal === 'send') {
+    wb.note(t('请先完成或取消当前确认。', 'Finish or cancel this review before closing.'))
+    return
+  }
+  run(wb.requestExit())
 }
 
 export function WindowControls() {
@@ -62,7 +73,16 @@ export function WindowControls() {
     ['close', t('关闭窗口', 'Close window'), () => getCurrentWindow().close()],
   ] as const
   return (
-    <div ref={host} className="window-controls" role="group" aria-label={t('窗口控制', 'Window controls')}>
+    <div
+      ref={host}
+      className="window-controls"
+      role="group"
+      aria-label={t('窗口控制', 'Window controls')}
+      onMouseDown={(event) => {
+        // A mouse command should not steal the insertion point from a dialog.
+        if (event.button === 0 && document.activeElement?.closest('[role=dialog]')) event.preventDefault()
+      }}
+    >
       {actions.map(([action, label, invoke]) => (
         <GlassButton
           key={action === 'restore' ? 'maximize' : action}

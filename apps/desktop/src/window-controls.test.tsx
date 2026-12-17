@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react'
-import { WindowControls } from './WindowControls'
+import { requestWindowClose, WindowControls } from './WindowControls'
 import { wb } from './core'
 
 const win = vi.hoisted(() => ({
@@ -24,9 +24,42 @@ beforeEach(() => {
 })
 afterEach(() => {
   cleanup()
+  wb.modal = ''
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
   vi.resetAllMocks()
+})
+
+it('keeps focus in the open dialog when using a caption command with the mouse', () => {
+  const view = render(
+    <>
+      <div role="dialog"><input aria-label="Draft" /></div>
+      <WindowControls />
+    </>,
+  )
+  const minimize = view.getByRole('button', { name: 'Minimize' })
+  expect(fireEvent.mouseDown(minimize)).toBe(true)
+  const draft = view.getByRole('textbox')
+  draft.focus()
+  expect(fireEvent.mouseDown(minimize)).toBe(false)
+  fireEvent.click(minimize)
+  expect(win.minimize).toHaveBeenCalledOnce()
+  expect(document.activeElement).toBe(draft)
+})
+
+it('leaves pending approvals and exit decisions intact and delegates normal closing', () => {
+  const note = vi.spyOn(wb, 'note').mockImplementation(() => {})
+  const exit = vi.spyOn(wb, 'requestExit').mockResolvedValue(undefined)
+  for (const modal of ['send', 'approve', 'exit'] as const) {
+    wb.modal = modal
+    requestWindowClose()
+    expect(wb.modal).toBe(modal)
+  }
+  expect(note).toHaveBeenCalledTimes(2)
+  expect(exit).not.toHaveBeenCalled()
+  wb.modal = ''
+  requestWindowClose()
+  expect(exit).toHaveBeenCalledOnce()
 })
 
 it('routes close through the native close request and keeps the save guard in charge', () => {

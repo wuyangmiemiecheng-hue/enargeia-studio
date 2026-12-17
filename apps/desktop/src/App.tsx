@@ -1,5 +1,5 @@
 import { startWindow } from './startup'
-import { WindowControls } from './WindowControls'
+import { requestWindowClose, WindowControls } from './WindowControls'
 import { applyAppearance } from './theme'
 import { useState, useEffect, useLayoutEffect, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -276,7 +276,7 @@ function App() {
     run(
       windowHandle.onCloseRequested((e) => {
         e.preventDefault()
-        run(wb.requestExit())
+        requestWindowClose()
       }),
     )
     const timer = setInterval(() => {

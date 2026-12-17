@@ -56,6 +56,13 @@ html:root[data-theme], html:root body {background:transparent}
 .window-controls .window-button:hover {background:color-mix(in srgb,var(--surface),var(--ink) 18%)}
 .window-controls .window-close:hover {color:white;background:#c02b43}
 .window-controls .window-button:focus-visible {outline:2px solid var(--active);outline-offset:2px}
+/* GlassLayer normally clears the host background once its canvas is ready. */
+:root[data-glass=solid] .window-button > canvas {display:none}
+:root[data-glass=solid] .window-button {background:var(--edge)!important}
+:root[data-glass=solid] .window-button:hover {
+  background:color-mix(in srgb,var(--surface),var(--ink) 25%)!important
+}
+:root[data-glass=solid] .window-close:hover {background:#c02b43!important;color:white}
 @media(max-height:820px){:root{--caption-height:60px}}
 @media(max-width:1300px){
   :root{--caption-width:108px;--caption-inset:12px}
@@ -88,7 +95,14 @@ html:root[data-theme], html:root body {background:transparent}
   .nav-tools {padding-right:calc(var(--caption-width) + var(--caption-inset) + 22px)}
 }
 @media(forced-colors:active){
-  .window-controls .window-button {background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+  .window-controls .window-button > canvas {display:none}
+  :root[data-theme] .window-controls .window-button {
+    background:ButtonFace!important;color:ButtonText;border:1px solid ButtonText!important
+  }
+  :root[data-theme] .window-controls .window-button:hover {
+    color:HighlightText;background:Highlight!important
+  }
+  .window-controls .window-button:focus-visible {outline:2px solid Highlight!important}
 }
 @media(prefers-reduced-motion:reduce){
   .window-controls .window-button {transition:none}
