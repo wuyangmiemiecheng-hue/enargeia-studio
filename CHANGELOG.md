@@ -1,11 +1,11 @@
 # Changelog
 
-## 1.1.0 · Unreleased
+## [1.1.0](https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases/tag/v1.1.0) · 2026-12-17
 
 - Check the latest stable Windows release from **Settings → About**. The default channel opens GitHub for manual download. Upgrade existing 1.0 installations manually.
 - Move minimize, maximize or restore and close into the workspace bar. Use the current light, dark or system appearance.
 - Switch between Connections and the other four settings pages in place. First-time setup still follows the opening sequence.
-- Compare supported agent clients, inspect the sample cabinet and lens studies and reproduce two additional playback charts from the historical CSVs. Updated the English guide and eight translations.
+- Compare supported agent clients, inspect the sample cabinet and lens studies and reproduce the historical charts. The [Windows study](docs/benchmarks/1.1.0/README.md) compares 1.0 and 1.1 with and without screen capture and during a background render. The English guide and eight translations include installed Windows captures.
 
 ## [1.0.0](https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases/tag/v1.0.0) · 2026-12-16
 
