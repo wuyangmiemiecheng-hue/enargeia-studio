@@ -16,7 +16,7 @@ const glyphs = {
 export function requestWindowClose() {
   if (wb.modal === 'exit') return
   if (wb.modal === 'approve' || wb.modal === 'send') {
-    wb.note(t('请先完成或取消当前确认。', 'Finish or cancel this review before closing.'))
+    wb.note(t('请先完成或取消当前确认。', 'Finish or cancel this review before closing.'), 'dialog')
     return
   }
   run(wb.requestExit())

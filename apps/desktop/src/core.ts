@@ -177,6 +177,7 @@ class Workbench {
   curve?: Curve
   error = ''
   notice = ''
+  private noticeDialog?: Dialog
   webgl = false
   pending = false
   writing = false
@@ -239,17 +240,24 @@ class Workbench {
       this.prefs.permission !== 'read'
     )
   }
-  note(v: unknown) {
+  note(v: unknown, scope: 'global' | 'dialog' = 'global') {
     this.notice = String(v)
+    this.noticeDialog = scope === 'dialog' ? this.modal : undefined
     window.clearTimeout(this.toast)
     this.toast = window.setTimeout(() => {
       this.notice = ''
+      this.noticeDialog = undefined
       render()
     }, 6000)
     render()
   }
   dialog(which: Dialog = '') {
     if (this.migration !== 'idle') return
+    if (this.noticeDialog && this.noticeDialog !== which) {
+      window.clearTimeout(this.toast)
+      this.notice = ''
+      this.noticeDialog = undefined
+    }
     if (which) this.pause()
     if (this.modal === 'approve' && this.approval) {
       const a = this.approval

@@ -25,9 +25,33 @@ beforeEach(() => {
 afterEach(() => {
   cleanup()
   wb.modal = ''
+  wb.notice = ''
+  vi.useRealTimers()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
   vi.resetAllMocks()
+})
+
+it.each(['approve', 'send'] as const)('clears a close warning when the %s review ends', (modal) => {
+  vi.useFakeTimers()
+  wb.modal = modal
+  requestWindowClose()
+  expect(wb.notice).toBe('Finish or cancel this review before closing.')
+  wb.dialog()
+  expect(wb.notice).toBe('')
+  wb.dialog('exit')
+  expect(wb.notice).toBe('')
+})
+
+it('keeps a newer workbench notification when the review ends', () => {
+  vi.useFakeTimers()
+  wb.modal = 'approve'
+  requestWindowClose()
+  wb.note('Saved')
+  wb.dialog()
+  expect(wb.notice).toBe('Saved')
+  vi.advanceTimersByTime(6000)
+  expect(wb.notice).toBe('')
 })
 
 it('keeps focus in the open dialog when using a caption command with the mouse', () => {
