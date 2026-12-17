@@ -93,6 +93,16 @@ Die Oberfläche basiert auf React 19 und TypeScript in Tauri 2. Rust prüft das 
 
 ## Benchmarks
 
+### Wiedergabe unter Windows · 1.0.0 → 1.1.0
+
+Auf demselben PC zeigte die Doppelansicht ohne Aufnahme 23,756 Bildänderungen pro Sekunde in 1.0.0 und 23,733 in 1.1.0. Bei laufender Bildschirmaufnahme waren es 23,200 in 1.1.0.
+
+![Wiedergabe unter Windows](../benchmarks/1.1.0/dual-view.svg)
+
+[Wiedergabe unter Windows](../benchmarks/1.1.0/README.md) · [CSV](../benchmarks/1.1.0/summary.csv) · [P95](../benchmarks/1.1.0/frame-gaps.svg)
+
+### Frühere Messungen
+
 Frühere Messung unter Windows mit einer RTX 3060, zwei Ansichten mit je 960 × 540 Pixeln und einer Zeitleiste mit 24 fps. Build 0.1.11 RC6H2 erreichte 23,900 und 23,967 aktualisierte Bildpaare pro Sekunde. Bei mehreren gleichzeitigen Aufgaben sank der Wert auf 12,667. Die Werte gelten für den Testrechner und die Beispielszene von R11.
 
 In den ersten fünf Sekunden der ersten Wiedergabe mit zwei Ansichten wurden ohne Bildschirmaufnahme 23,4 Bildpaare pro Sekunde aktualisiert, mit Aufnahme 12,4. Für eine fünfsekündige Kamerafahrt beschreibt dieses Zeitfenster den ersten Eindruck besser als der Mittelwert über 30 Sekunden.

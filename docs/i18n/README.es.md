@@ -93,6 +93,16 @@ La interfaz usa React 19 y TypeScript en Tauri 2. El código en Rust valida el d
 
 ## Pruebas de rendimiento
 
+### Reproducción en Windows · 1.0.0 → 1.1.0
+
+En el mismo equipo, con dos vistas y sin grabación, se observaron 23,756 cambios de imagen por segundo en 1.0.0 y 23,733 en 1.1.0. Al grabar la pantalla, la cifra en 1.1.0 fue de 23,200.
+
+![Reproducción en Windows](../benchmarks/1.1.0/dual-view.svg)
+
+[Reproducción en Windows](../benchmarks/1.1.0/README.md) · [CSV](../benchmarks/1.1.0/summary.csv) · [P95](../benchmarks/1.1.0/frame-gaps.svg)
+
+### Mediciones anteriores
+
 Prueba anterior en Windows con una RTX 3060, dos vistas de 960 × 540 y una línea de tiempo de 24 fps. En la compilación 0.1.11 RC6H2 se actualizaron 23,900 y 23,967 pares de fotogramas por segundo. Con varias tareas simultáneas, la cifra bajó a 12,667. Los datos corresponden al entorno de pruebas y a la escena de R11.
 
 En los primeros cinco segundos de reproducción con dos vistas, la actualización pasó de 23,4 pares de fotogramas por segundo sin grabación a 12,4 al grabar la pantalla. En un plano de cinco segundos, este intervalo refleja la primera impresión mejor que el promedio de 30 segundos.

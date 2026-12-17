@@ -8,6 +8,12 @@
 - Test the unified title bar on your Windows version and scaling settings. Use Win + Arrow for keyboard snapping. Window behavior can vary by OS and WebView2 version.
 - The [two agents](agent-compatibility.md) have different feature and test coverage. Keep the original client for an existing conversation.
 
+### Candidate checks on Windows 10
+
+The 1.1.0 candidate ran on Windows 10 build 19045 with two displays at 125% scaling. Native pointer input moved the window. The three controls, double-click on empty space, dialog focus and the unsaved-project guard were exercised. The higher scale checks used WebView overrides. Mixed system DPI, physical resizing after Snap, Windows 11 Snap Layouts and the system IME candidate window still need coverage.
+
+The installer payload was exercised under separate NSIS test registrations, including an upgrade from a 1.0.0 test installation. Clean-account testing with the untouched installer and a full removal cycle remain outstanding. The local builds are unsigned. Keep a restorable backup. See the [playback and pause measurements](benchmarks/1.1.0/README.md) for capture overhead and delayed frame alignment.
+
 ## Historical engineering baseline
 
 **0.1.11 RC6H2, 16 December 2026.** The internal review covered builds and harnesses at different stages. The checklist is a record of evidence coverage. It is not a probability of success, a regression-free guarantee or a v1.0 test report.

@@ -93,6 +93,16 @@ L’interface utilise React 19 et TypeScript dans Tauri 2. Le code Rust vérifie
 
 ## Mesures de performances
 
+### Lecture sous Windows · 1.0.0 → 1.1.0
+
+Sur le même PC, sans enregistrement en double vue, on observe 23,756 changements d’image par seconde en 1.0.0 et 23,733 en 1.1.0. Pendant la capture vidéo, la version 1.1.0 en affiche 23,200.
+
+![Lecture sous Windows](../benchmarks/1.1.0/dual-view.svg)
+
+[Lecture sous Windows](../benchmarks/1.1.0/README.md) · [CSV](../benchmarks/1.1.0/summary.csv) · [P95](../benchmarks/1.1.0/frame-gaps.svg)
+
+### Mesures antérieures
+
 Essai antérieur sous Windows avec une RTX 3060, deux vues de 960 × 540 et une chronologie à 24 i/s. La version 0.1.11 RC6H2 a affiché 23,900 puis 23,967 paires d’images actualisées par seconde. Avec plusieurs tâches simultanées, ce débit est tombé à 12,667. Ces résultats concernent la machine et la scène utilisées pour les essais de R11.
 
 Pendant les cinq premières secondes de lecture à deux vues, le nombre de paires d’images actualisées par seconde était de 23,4 sans enregistrement et de 12,4 avec capture vidéo. Pour un plan de cinq secondes, cet intervalle reflète mieux la première impression que la moyenne sur 30 secondes.

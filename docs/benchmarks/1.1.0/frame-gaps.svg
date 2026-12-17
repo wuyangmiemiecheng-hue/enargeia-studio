@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 770" role="img" aria-labelledby="label desc">
+<title id="label">95th percentile of camera change intervals</title>
+<desc id="desc">Kitchen-A dual view on a Windows 10 machine. See summary.csv for exact results.</desc>
+<style>text{font:15px system-ui,sans-serif;fill:#d4dfed}.title{font-size:23px;font-weight:bold}.small{font-size:13px;fill:#a8bacf}</style>
+<rect width="100%" height="100%" rx="16" fill="#101927"/>
+<text class="title" x="26" y="37">95th percentile of camera change intervals</text>
+<text x="26" y="64" class="small">Kitchen-A  /  Shot.01  /  2 × 960 × 540  /  24 fps timeline</text>
+<circle cx="644" cy="55" r="6" fill="#98b1d3"/><text x="659" y="60">1.0.0</text>
+<circle cx="749" cy="55" r="6" fill="#56d5c5"/><text x="764" y="60">1.1.0</text>
+<path d="M212 99 V726" stroke="#2c3c50"/><text x="212" y="92" class="small" text-anchor="middle">0</text>
+<path d="M345 99 V726" stroke="#2c3c50"/><text x="345" y="92" class="small" text-anchor="middle">45</text>
+<path d="M478 99 V726" stroke="#2c3c50"/><text x="478" y="92" class="small" text-anchor="middle">90</text>
+<path d="M611 99 V726" stroke="#2c3c50"/><text x="611" y="92" class="small" text-anchor="middle">135</text>
+<path d="M744 99 V726" stroke="#2c3c50"/><text x="744" y="92" class="small" text-anchor="middle">180</text>
+<text x="26" y="132">Capture off · 1</text>
+<rect x="212" y="113" width="141.0" height="13" rx="3" fill="#98b1d3"/>
+<text x="363.0" y="125" class="small">47.7 ms</text>
+<rect x="212" y="134" width="141.6" height="13" rx="3" fill="#56d5c5"/>
+<text x="363.6" y="146" class="small">47.9 ms</text>
+<text x="26" y="194">Capture off · 2</text>
+<rect x="212" y="175" width="130.0" height="13" rx="3" fill="#98b1d3"/>
+<text x="352.0" y="187" class="small">44 ms</text>
+<rect x="212" y="196" width="130.0" height="13" rx="3" fill="#56d5c5"/>
+<text x="352.0" y="208" class="small">44 ms</text>
+<text x="26" y="256">Capture off · 3</text>
+<rect x="212" y="237" width="129.7" height="13" rx="3" fill="#98b1d3"/>
+<text x="351.7" y="249" class="small">43.9 ms</text>
+<rect x="212" y="258" width="130.3" height="13" rx="3" fill="#56d5c5"/>
+<text x="352.3" y="270" class="small">44.1 ms</text>
+<text x="26" y="318">Capture on · 1</text>
+<rect x="212" y="299" width="159.9" height="13" rx="3" fill="#98b1d3"/>
+<text x="381.9" y="311" class="small">54.1 ms</text>
+<rect x="212" y="320" width="167.3" height="13" rx="3" fill="#56d5c5"/>
+<text x="389.3" y="332" class="small">56.6 ms</text>
+<text x="26" y="380">Capture on · 2</text>
+<rect x="212" y="361" width="142.8" height="13" rx="3" fill="#98b1d3"/>
+<text x="364.8" y="373" class="small">48.3 ms</text>
+<rect x="212" y="382" width="164.9" height="13" rx="3" fill="#56d5c5"/>
+<text x="386.9" y="394" class="small">55.8 ms</text>
+<text x="26" y="442">Capture on · 3</text>
+<rect x="212" y="423" width="140.4" height="13" rx="3" fill="#98b1d3"/>
+<text x="362.4" y="435" class="small">47.5 ms</text>
+<rect x="212" y="444" width="156.6" height="13" rx="3" fill="#56d5c5"/>
+<text x="378.6" y="456" class="small">53 ms</text>
+<text x="26" y="504">Rendering · 1</text>
+<rect x="212" y="485" width="526.7" height="13" rx="3" fill="#98b1d3"/>
+<text x="748.7" y="497" class="small">178.2 ms</text>
+<rect x="212" y="506" width="238.5" height="13" rx="3" fill="#56d5c5"/>
+<text x="460.5" y="518" class="small">80.7 ms</text>
+<text x="26" y="566">Rendering · 2</text>
+<rect x="212" y="547" width="140.7" height="13" rx="3" fill="#98b1d3"/>
+<text x="362.7" y="559" class="small">47.6 ms</text>
+<rect x="212" y="568" width="141.3" height="13" rx="3" fill="#56d5c5"/>
+<text x="363.3" y="580" class="small">47.8 ms</text>
+<text x="26" y="628">Rendering · 3</text>
+<rect x="212" y="609" width="137.7" height="13" rx="3" fill="#98b1d3"/>
+<text x="359.7" y="621" class="small">46.6 ms</text>
+<rect x="212" y="630" width="218.7" height="13" rx="3" fill="#56d5c5"/>
+<text x="440.7" y="642" class="small">74 ms</text>
+<text x="26" y="690">Long run · 1</text>
+<rect x="212" y="692" width="139.8" height="13" rx="3" fill="#56d5c5"/>
+<text x="361.8" y="704" class="small">47.3 ms</text>
+<text x="26" y="750" class="small">Windows 10 · RTX 3060 · capture passes shared a session per build and mode · no cross-pass averaging of percentiles</text>
+</svg>

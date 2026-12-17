@@ -114,6 +114,16 @@ An engineer debugging a wrong edit needs to know which **object**, **frame** and
 
 ## Benchmarks
 
+### Windows playback study · 1.0.0 → 1.1.0
+
+In dual view with recording off, 1.0.0 showed 23.756 camera changes/s and 1.1.0 showed 23.733. With screen capture enabled, 1.1.0 showed 23.200/s. Each rate describes one machine.
+
+![Windows playback study](docs/benchmarks/1.1.0/dual-view.svg)
+
+[Windows playback study](docs/benchmarks/1.1.0/README.md) · [CSV](docs/benchmarks/1.1.0/summary.csv) · [P95](docs/benchmarks/1.1.0/frame-gaps.svg)
+
+### Historical measurements
+
 On the historical 0.1.11 RC6H2 build, two 960 × 540 views ran on an RTX 3060 with a 24 fps timeline. These results describe that specific configuration and build.
 
 | Playback window | Visible changes/s | p95 frame gap | Confirmed wraps |

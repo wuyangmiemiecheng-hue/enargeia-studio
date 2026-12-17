@@ -1,7 +1,9 @@
 # How evenly can you preview a camera move?
 
+[Compare installed 1.0.0 and 1.1.0 builds on Windows](1.1.0/README.md)
+
 **Historical baseline · 0.1.11 RC6H2 · 16 December 2026**<br>
-These measurements describe one installed Windows build during development of v1.0. The results refer only to that historical build. Public 1.0 and 1.1 performance must be measured separately.
+These measurements describe one installed Windows build during development of v1.0. The results refer only to that historical build. The newer study uses separate measurements for both releases.
 
 For a five-second kitchen shot, the two views stayed aligned through **58 observed loop boundaries**. The first dual-view pass averaged **23.900 changes/s** without window capture. While recording, its opening five seconds averaged **12.4 changes/s**. If the opening move looks uneven, preview it once with capture off. Use frame inspection to check framing at a specific point.
 
