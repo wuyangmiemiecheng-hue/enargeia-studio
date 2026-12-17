@@ -4,6 +4,8 @@ use super::*;
 fn defaults_and_endpoint_policy() {
     assert!(source(None, None).unwrap().is_none());
     assert!(source(Some("https://example.invalid/manifest"), None).is_err());
+    assert!(source(None, Some("invalid-key")).is_err());
+    assert!(source(Some("https://example.invalid/manifest"), Some("invalid-key")).is_err());
     for uri in [
         "http://example.invalid/",
         "https://user@example.invalid/update",

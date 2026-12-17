@@ -69,6 +69,23 @@ fn evaluate(
     }))
 }
 
+fn validate_status(status: StatusCode) -> Result<(), &'static str> {
+    match status {
+        StatusCode::OK => Ok(()),
+        StatusCode::NOT_FOUND => Err("release-missing"),
+        StatusCode::TOO_MANY_REQUESTS | StatusCode::FORBIDDEN => Err("release-limit"),
+        _ => Err("release-network"),
+    }
+}
+
+fn append_chunk(body: &mut Vec<u8>, chunk: &[u8]) -> Result<(), &'static str> {
+    if chunk.len() > MAX_BYTES.saturating_sub(body.len()) {
+        return Err("release-invalid");
+    }
+    body.extend_from_slice(chunk);
+    Ok(())
+}
+
 pub(super) async fn check(installed: [u64; 3], is_preview: bool) -> Result<Value, String> {
     let mut response = Client::builder()
         .https_only(true)
@@ -85,18 +102,13 @@ pub(super) async fn check(installed: [u64; 3], is_preview: bool) -> Result<Value
         .send()
         .await
         .map_err(|_| "release-network")?;
-    match response.status() {
-        StatusCode::OK => {}
-        StatusCode::NOT_FOUND => return Err("release-missing".into()),
-        StatusCode::TOO_MANY_REQUESTS | StatusCode::FORBIDDEN => return Err("release-limit".into()),
-        _ => return Err("release-network".into()),
+    validate_status(response.status())?;
+    if response.content_length().is_some_and(|n| n > MAX_BYTES as u64) {
+        return Err("release-invalid".into());
     }
     let mut body = Vec::new();
     while let Some(chunk) = response.chunk().await.map_err(|_| "release-network")? {
-        if chunk.len() > MAX_BYTES - body.len() {
-            return Err("release-invalid".into());
-        }
-        body.extend_from_slice(&chunk);
+        append_chunk(&mut body, &chunk)?;
     }
     let metadata: Value = serde_json::from_slice(&body).map_err(|_| "release-invalid")?;
     evaluate(&metadata, installed, is_preview).map_err(String::from)
@@ -161,6 +173,41 @@ mod tests {
         let mut f = fixture();
         f["assets"].as_array_mut().unwrap().pop();
         assert_eq!(evaluate(&f, [1, 0, 0], false), Err("release-assets"));
+    }
+
+    #[test]
+    fn distinguishes_service_errors_and_rejects_oversized_streams() {
+        for (code, reason) in [
+            (403, "release-limit"), (429, "release-limit"), (404, "release-missing"),
+            (301, "release-network"), (502, "release-network"), (204, "release-network"),
+        ] {
+            assert_eq!(validate_status(StatusCode::from_u16(code).unwrap()), Err(reason));
+        }
+        validate_status(StatusCode::OK).unwrap();
+        let mut body = vec![0; MAX_BYTES - 1];
+        append_chunk(&mut body, &[1]).unwrap();
+        assert_eq!(append_chunk(&mut body, &[2]), Err("release-invalid"));
+        assert_eq!(body.len(), MAX_BYTES);
+    }
+
+    #[test]
+    fn requires_both_uploaded_files_and_a_canonical_numeric_tag() {
+        for index in 0..2 {
+            for (field, value) in [
+                ("size", json!(0)), ("size", json!(-2)), ("size", json!("11")),
+                ("state", json!("starter")), ("name", json!("other.exe")),
+            ] {
+                let mut f = fixture();
+                f["assets"][index][field] = value;
+                assert_eq!(evaluate(&f, [1, 9, 0], false), Err("release-assets"));
+            }
+        }
+        for tag in ["v18446744073709551616.0.0", "1.10.0", " v1.10.0", "V1.10.0"] {
+            let mut f = fixture();
+            f["tag_name"] = json!(tag);
+            assert_eq!(evaluate(&f, [1, 9, 0], false), Err("release-invalid"));
+        }
+        assert_eq!(evaluate(&fixture(), [1, 9, 0], false).unwrap()["available"], true);
     }
 
     #[test]
