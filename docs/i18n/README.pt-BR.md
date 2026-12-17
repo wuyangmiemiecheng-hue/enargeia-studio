@@ -74,6 +74,9 @@ Instale o WebView2 e o Blender no Windows x64. Para editar com IA, entre no clie
 
 Na versão 1.1, a barra de título e os botões da janela acompanham o tema claro ou escuro. Abra Connections nas configurações e alterne entre as seções sem fechar o painel. Em About, consulte a versão estável mais recente no GitHub.
 
+![Controles da janela no tema escuro](../media/titlebar-dark.png)
+![Controles da janela no tema claro](../media/titlebar-light.png)
+
 <p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Captura do Enargeia 1.1 no Windows · Alternância entre Conexões e outros ajustes"></a><br><sub>Captura do Enargeia 1.1 no Windows · Alternância entre Conexões e outros ajustes</sub></p>
 
 A cena é salva localmente. Uma solicitação ao agente, mesmo no modo de conversa, pode enviar instruções, arquivos selecionados e informações da cena ao provedor. Confira os anexos e mantenha uma cópia de segurança.
@@ -112,4 +115,4 @@ Das 109 verificações da versão anterior, 70 passaram, 27 estavam em andamento
 
 O código original independente usa a licença MIT. Os componentes Python do Blender incluídos no projeto usam a GPL-3.0-or-later. Os componentes de terceiros mantêm suas próprias condições. [Licenças e créditos](../licensing.md)
 
-Projeto independente de [五羊咩咩成](https://orcid.org/0009-0007-7914-0207), sem vínculo com a Blender Foundation ou a OpenAI.
+Projeto independente de [五羊咩咩成](https://orcid.org/0009-0007-7914-0207), sem vínculo com a Blender Foundation, a OpenAI ou a Anthropic.

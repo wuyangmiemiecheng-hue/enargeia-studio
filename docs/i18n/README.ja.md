@@ -74,6 +74,9 @@ Windows x64 に WebView2 と Blender をインストールします。AI に修�
 
 1.1 では、タイトルバーとウィンドウボタンがテーマに合わせて切り替わります。設定の「Connections」で接続を確認し、サイドバーから外観、再生、保存先の設定に戻れます。「About」では GitHub の最新正式版を手動で確認できます。
 
+![ダークテーマのウィンドウ操作ボタン](../media/titlebar-dark.png)
+![ライトテーマのウィンドウ操作ボタン](../media/titlebar-light.png)
+
 <p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Windows 版 Enargeia 1.1 の実機画面 · 接続設定と他の項目の切り替え"></a><br><sub>Windows 版 Enargeia 1.1 の実機画面 · 接続設定と他の項目の切り替え</sub></p>
 
 シーンはローカルに保存されます。相談モードを含め、AI へのリクエストでは指示、選択した素材、シーン情報が利用先のサービスへ送信される場合があります。添付内容を確認し、プロジェクトをバックアップしてください。
@@ -112,4 +115,4 @@ Tauri 2 上で React 19 と TypeScript の UI が動作します。Rust 側で�
 
 独自に開発したスタンドアロンのコードには MIT、Blender 側の Python コンポーネントには GPL-3.0-or-later が適用されます。第三者のコンポーネントには各提供元の条件が適用されます。 [ライセンスと謝辞](../licensing.md)
 
-[五羊咩咩成](https://orcid.org/0009-0007-7914-0207) による独立プロジェクトです。Blender Foundation および OpenAI との提携関係はありません。
+[五羊咩咩成](https://orcid.org/0009-0007-7914-0207) による独立プロジェクトです。Blender Foundation、OpenAI、Anthropic との提携関係はありません。

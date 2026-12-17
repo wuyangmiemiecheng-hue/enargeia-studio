@@ -74,6 +74,9 @@ Installiere WebView2 und Blender unter Windows x64. Melde dich für KI-gestützt
 
 In Version 1.1 folgen Titelleiste und Fenstertasten dem hellen oder dunklen Design. In den Einstellungen kannst du von Connections aus direkt zu den anderen Bereichen wechseln. Unter About lässt sich die neueste stabile Version auf GitHub abrufen.
 
+![Fenstersteuerung im dunklen Design](../media/titlebar-dark.png)
+![Fenstersteuerung im hellen Design](../media/titlebar-light.png)
+
 <p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Aufnahme unter Windows mit Enargeia 1.1 · Zwischen „Verbindungen“ und anderen Einstellungen wechseln"></a><br><sub>Aufnahme unter Windows mit Enargeia 1.1 · Zwischen „Verbindungen“ und anderen Einstellungen wechseln</sub></p>
 
 Die Szene wird lokal gespeichert. Bei Anfragen an den Agenten können auch im Diskussionsmodus Anweisungen, ausgewählte Dateien und Szenendaten an den Anbieter übermittelt werden. Prüfe die Anhänge und lege eine Sicherungskopie an.
@@ -112,4 +115,4 @@ Von 109 Prüfungen des früheren Builds waren 70 bestanden, 27 liefen noch, 6 mu
 
 Für den eigenständigen Originalcode gilt die MIT-Lizenz. Die Blender-seitigen Python-Komponenten stehen unter GPL-3.0-or-later. Für Komponenten Dritter gelten deren eigene Bedingungen. [Lizenzen und Danksagung](../licensing.md)
 
-Ein unabhängiges Projekt von [五羊咩咩成](https://orcid.org/0009-0007-7914-0207). Es besteht keine Verbindung zur Blender Foundation oder zu OpenAI.
+Ein unabhängiges Projekt von [五羊咩咩成](https://orcid.org/0009-0007-7914-0207). Es besteht keine Verbindung zur Blender Foundation, zu OpenAI oder zu Anthropic.

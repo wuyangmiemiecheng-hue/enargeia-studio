@@ -74,6 +74,9 @@
 
 1.1 的标题栏与窗口按钮跟随深浅主题。打开「设置 → 连接设置」即可检查工具，左侧仍能切回外观、播放和存储。在「关于」中可手动检查 GitHub 正式版。
 
+![深色窗口控制按钮](../media/titlebar-dark.png)
+![浅色窗口控制按钮](../media/titlebar-light.png)
+
 <p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Enargeia 1.1 Windows 安装版实录 · 在连接设置与其他页面间切换"></a><br><sub>Enargeia 1.1 Windows 安装版实录 · 在连接设置与其他页面间切换</sub></p>
 
 场景保存在本机。请求 AI 时，提示词、所选素材和场景上下文可能通过你的账号发往服务端，包括讨论模式。发送前检查附件，重要工程请先备份。
@@ -112,4 +115,4 @@
 
 独立自研的桌面端代码采用 MIT，Blender 端的 Python 组件采用 GPL-3.0-or-later。第三方组件保留各自许可。 [许可与致谢](../licensing.md)
 
-[五羊咩咩成](https://orcid.org/0009-0007-7914-0207)独立开发，与 Blender 基金会和 OpenAI 无隶属关系。
+[五羊咩咩成](https://orcid.org/0009-0007-7914-0207)独立开发，与 Blender 基金会、OpenAI 或 Anthropic 无隶属关系。

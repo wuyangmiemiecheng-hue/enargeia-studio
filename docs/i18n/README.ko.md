@@ -74,6 +74,9 @@ Windows x64에 WebView2와 Blender를 설치하세요. AI 수정 기능을 쓰�
 
 1.1에서는 제목 표시줄과 창 버튼이 밝은 테마와 어두운 테마에 맞춰 바뀝니다. 설정의 Connections에서 연결 상태를 확인한 뒤 사이드바로 돌아가 화면, 재생, 저장 위치를 조정하세요. About에서 GitHub의 최신 정식 버전을 직접 확인할 수 있습니다.
 
+![어두운 테마의 창 제어 버튼](../media/titlebar-dark.png)
+![밝은 테마의 창 제어 버튼](../media/titlebar-light.png)
+
 <p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Windows에 설치한 Enargeia 1.1 화면 · 연결 설정과 다른 항목 간 전환"></a><br><sub>Windows에 설치한 Enargeia 1.1 화면 · 연결 설정과 다른 항목 간 전환</sub></p>
 
 장면은 로컬에 저장됩니다. 토론 모드를 포함해 AI 요청 시 프롬프트, 선택한 자료, 장면 정보가 해당 서비스로 전송될 수 있습니다. 첨부 파일을 확인하고 프로젝트를 백업하세요.
@@ -112,4 +115,4 @@ Tauri 2 환경에서 React 19와 TypeScript로 만든 인터페이스가 실행�
 
 자체 개발한 독립 실행 코드에는 MIT, Blender 측 Python 구성 요소에는 GPL-3.0-or-later가 적용됩니다. 타사 구성 요소에는 각각의 이용 조건이 적용됩니다. [라이선스 및 감사의 말](../licensing.md)
 
-[五羊咩咩成](https://orcid.org/0009-0007-7914-0207)의 독립 프로젝트입니다. Blender Foundation 및 OpenAI와 제휴 관계가 없습니다.
+[五羊咩咩成](https://orcid.org/0009-0007-7914-0207)의 독립 프로젝트입니다. Blender Foundation, OpenAI 및 Anthropic과 제휴 관계가 없습니다.

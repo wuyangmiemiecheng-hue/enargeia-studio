@@ -74,6 +74,9 @@
 
 1.1 的標題列和視窗按鈕會配合深淺主題。前往「設定 → 連線設定」檢查工具，仍可從側邊欄切回外觀、播放與儲存設定。在「關於」中可手動查詢 GitHub 正式版本。
 
+![深色視窗控制按鈕](../media/titlebar-dark.png)
+![淺色視窗控制按鈕](../media/titlebar-light.png)
+
 <p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Enargeia 1.1 Windows 安裝版實錄 · 在連線設定與其他頁面間切換"></a><br><sub>Enargeia 1.1 Windows 安裝版實錄 · 在連線設定與其他頁面間切換</sub></p>
 
 場景儲存在本機。提出 AI 請求時，提示詞、所選素材與場景內容可能透過你的帳號傳送至服務端，討論模式也一樣。傳送前核對附件，重要專案請先備份。
@@ -112,4 +115,4 @@
 
 獨立開發的桌面端程式碼採用 MIT，Blender 端的 Python 元件採用 GPL-3.0-or-later。第三方元件保留各自授權。 [授權與致謝](../licensing.md)
 
-由[五羊咩咩成](https://orcid.org/0009-0007-7914-0207)獨立開發，與 Blender 基金會及 OpenAI 無隸屬關係。
+由[五羊咩咩成](https://orcid.org/0009-0007-7914-0207)獨立開發，與 Blender 基金會、OpenAI 或 Anthropic 無隸屬關係。
