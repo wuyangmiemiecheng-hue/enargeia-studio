@@ -8,13 +8,13 @@
 | Blender-side Python integration, including `packages/blender-addon`, `packages/render/worker.py` and scripts that use the Blender Python API | Distributed under [GPL-3.0-or-later](../LICENSES/GPL-3.0-or-later.txt). Keep the corresponding source and license with distributed copies. Check individual file headers and upstream notices. |
 | Liquid Glass | [Upstream project](https://github.com/bilalgursen/liquid-glass) by Bilal Abdullah Gürşen. [Original MIT notice](../LICENSES/Liquid-Glass.txt) retained. |
 | Dependency code, generated assets and packaging components | The applicable upstream terms remain in force. See the [inventory and notices](THIRD-PARTY.md). |
-| Media, sample scenes, artwork and marks | A code license does not grant permission to use third-party marks or to redistribute third-party media. Check [media provenance](media/README.md) before reuse. |
+| Media, sample scenes, artwork and marks | The Enargeia name and logo, sample .blend files and demonstration media are outside the MIT code license. Check [media provenance](media/README.md) and third-party terms before reuse. |
 
 Blender, local agent clients, [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) and FFmpeg are installed separately. They retain their respective licenses and terms. A working local integration does not confer the right to redistribute those tools or credentials.
 
-Enargeia is an independent community project. Blender is a trademark of the Blender Foundation. No sponsorship, endorsement or affiliation with the Blender Foundation or OpenAI is implied.
+Enargeia is an independent community project. Blender is a trademark of the Blender Foundation. No sponsorship, endorsement or affiliation with the Blender Foundation, OpenAI or Anthropic is implied.
 
-See the [Blender licensing FAQ](https://www.blender.org/support/faq/), [Blender trademark policy](https://www.blender.org/about/trademark-policy/) and [MIT license reference](https://opensource.org/license/mit). Direct licensing questions to the project maintainer through a public issue without attaching private materials.
+See the [Blender manual on the GPL](https://docs.blender.org/manual/en/latest/getting_started/about/license.html), [Blender licensing FAQ](https://www.blender.org/support/faq/), [Blender trademark policy](https://www.blender.org/about/trademark-policy/) and [MIT license reference](https://opensource.org/license/mit). Direct licensing questions to the project maintainer through a public issue without attaching private materials.
 
 ## Embedded Blender code
 

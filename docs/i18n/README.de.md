@@ -25,7 +25,7 @@ In der antiken griechischen Rhetorik bezeichnete [ἐνάργεια](https://ass
 
 ## Vom Referenzbild zum fertigen Render
 
-<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Vorschau der Oberfläche von 1.1"></a><br><sub>Vorschau der Oberfläche von 1.1</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Aufnahme unter Windows mit Enargeia 1.1 · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Aufnahme unter Windows mit Enargeia 1.1 · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
 ### 01 · Raum grob modellieren
 
@@ -74,7 +74,7 @@ Installiere WebView2 und Blender unter Windows x64. Melde dich für KI-gestützt
 
 In Version 1.1 folgen Titelleiste und Fenstertasten dem hellen oder dunklen Design. In den Einstellungen kannst du von Connections aus direkt zu den anderen Bereichen wechseln. Unter About lässt sich die neueste stabile Version auf GitHub abrufen.
 
-<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Oberfläche von 1.1 · Wechsel zwischen Verbindungen und anderen Einstellungen"></a><br><sub>Oberfläche von 1.1 · Wechsel zwischen Verbindungen und anderen Einstellungen</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Aufnahme unter Windows mit Enargeia 1.1 · Zwischen „Verbindungen“ und anderen Einstellungen wechseln"></a><br><sub>Aufnahme unter Windows mit Enargeia 1.1 · Zwischen „Verbindungen“ und anderen Einstellungen wechseln</sub></p>
 
 Die Szene wird lokal gespeichert. Bei Anfragen an den Agenten können auch im Diskussionsmodus Anweisungen, ausgewählte Dateien und Szenendaten an den Anbieter übermittelt werden. Prüfe die Anhänge und lege eine Sicherungskopie an.
 

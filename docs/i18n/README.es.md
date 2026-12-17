@@ -25,7 +25,7 @@ En la retórica de la antigua Grecia, [ἐνάργεια](https://assets.cambrid
 
 ## De la imagen de referencia al renderizado
 
-<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Vista previa de la interfaz de 1.1"></a><br><sub>Vista previa de la interfaz de 1.1</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Captura de Enargeia 1.1 en Windows · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Captura de Enargeia 1.1 en Windows · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
 ### 01 · Traza los volúmenes de la habitación
 
@@ -74,7 +74,7 @@ Instala WebView2 y Blender en Windows x64. Para editar con IA, inicia sesión en
 
 En la versión 1.1, la barra de título y los botones de ventana siguen el tema claro u oscuro. En los ajustes, abre Connections y pasa a otra sección sin cerrar el panel. Desde About puedes consultar la última versión estable en GitHub.
 
-<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Vista previa de la interfaz 1.1 · Cambio entre conexiones y otros ajustes"></a><br><sub>Vista previa de la interfaz 1.1 · Cambio entre conexiones y otros ajustes</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Captura de Enargeia 1.1 en Windows · Cambio entre Conexiones y otros ajustes"></a><br><sub>Captura de Enargeia 1.1 en Windows · Cambio entre Conexiones y otros ajustes</sub></p>
 
 La escena se guarda localmente. Las consultas al agente, incluso en modo de conversación, pueden enviar instrucciones, recursos seleccionados y datos de la escena al proveedor. Revisa los adjuntos y conserva una copia de seguridad.
 

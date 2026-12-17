@@ -25,7 +25,7 @@ Na retórica da Grécia antiga, [ἐνάργεια](https://assets.cambridge.org
 
 ## Da referência à renderização
 
-<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Prévia da interface 1.1"></a><br><sub>Prévia da interface 1.1</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Captura do Enargeia 1.1 no Windows · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Captura do Enargeia 1.1 no Windows · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
 ### 01 · Esboce os volumes do ambiente
 
@@ -74,7 +74,7 @@ Instale o WebView2 e o Blender no Windows x64. Para editar com IA, entre no clie
 
 Na versão 1.1, a barra de título e os botões da janela acompanham o tema claro ou escuro. Abra Connections nas configurações e alterne entre as seções sem fechar o painel. Em About, consulte a versão estável mais recente no GitHub.
 
-<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Prévia da interface 1.1 · Alternância entre conexões e outros ajustes"></a><br><sub>Prévia da interface 1.1 · Alternância entre conexões e outros ajustes</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Captura do Enargeia 1.1 no Windows · Alternância entre Conexões e outros ajustes"></a><br><sub>Captura do Enargeia 1.1 no Windows · Alternância entre Conexões e outros ajustes</sub></p>
 
 A cena é salva localmente. Uma solicitação ao agente, mesmo no modo de conversa, pode enviar instruções, arquivos selecionados e informações da cena ao provedor. Confira os anexos e mantenha uma cópia de segurança.
 

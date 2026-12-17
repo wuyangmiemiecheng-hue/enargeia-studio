@@ -25,7 +25,7 @@ In ancient Greek rhetoric, [ἐνάργεια](https://assets.cambridge.org/9780
 
 ## From reference to render
 
-<p align="center"><a href="docs/media/README.md"><img width="940" src="docs/media/workspace-overview.png" alt="In the free view the camera travels along the counter. The adjacent view shows its framing at frame 60."></a><br><sub>Kitchen-A · Shot.01 · Frame 60 · 31 mm · 1.1 interface preview with sample data</sub></p>
+<p align="center"><a href="docs/media/README.md"><img width="940" src="docs/media/workspace-overview.png" alt="In the free view the camera travels along the counter. The adjacent view shows its framing at frame 60."></a><br><sub>Kitchen-A · Shot.01 · Frame 60 · 31 mm · Enargeia 1.1 on Windows</sub></p>
 
 [Explore the sample files](examples/kitchen/README.md) · [View the demos](docs/media/README.md)
 
@@ -100,7 +100,7 @@ Choose Light, Dark or System in **Settings → Appearance**. The window controls
 
 Check Blender, MCP and FFmpeg in **Connections**, then return to **Projects & storage** without closing Settings. Under **About**, you can [check the official releases](docs/windows-updates.md) when you choose.
 
-<p align="center"><img src="docs/media/settings-navigation.gif" width="730" alt="Switching between Appearance, Connections, About and Playback without closing Settings"><br><sub>1.1 component preview · simulated device responses · <a href="docs/media/README.md">How the demos were made</a></sub></p>
+<p align="center"><img src="docs/media/settings-navigation.gif" width="730" alt="Switching between Appearance, Connections, About and Playback without closing Settings"><br><sub>Recorded in Enargeia 1.1 on Windows · local details masked · <a href="docs/media/README.md">How the demos were made</a></sub></p>
 
 [Data handling](docs/data-handling.md) · [Keyboard and workflow guide](docs/quickstart.md) · [Build on Windows](docs/build.md)
 

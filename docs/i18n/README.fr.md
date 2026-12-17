@@ -25,7 +25,7 @@ Dans la rhétorique grecque antique, [ἐνάργεια](https://assets.cambridg
 
 ## De l’image de référence au rendu
 
-<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Aperçu de l’interface 1.1"></a><br><sub>Aperçu de l’interface 1.1</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Capture d’Enargeia 1.1 sous Windows · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Capture d’Enargeia 1.1 sous Windows · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
 ### 01 · Ébauchez les volumes de la pièce
 
@@ -74,7 +74,7 @@ Installez WebView2 et Blender sous Windows x64. Pour les retouches par IA, conne
 
 Dans la version 1.1, la barre de titre et les boutons de la fenêtre suivent le thème clair ou sombre. Ouvrez Connections dans les réglages et changez de rubrique sans fermer le panneau. Depuis About, consultez la dernière version stable sur GitHub.
 
-<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Aperçu de l’interface 1.1 · Passage de la rubrique Connexions aux autres réglages"></a><br><sub>Aperçu de l’interface 1.1 · Passage de la rubrique Connexions aux autres réglages</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Capture d’Enargeia 1.1 sous Windows · Passage de la rubrique Connexions aux autres réglages"></a><br><sub>Capture d’Enargeia 1.1 sous Windows · Passage de la rubrique Connexions aux autres réglages</sub></p>
 
 La scène reste sur votre ordinateur. Les requêtes à l’agent, y compris en mode discussion, peuvent transmettre au fournisseur les consignes, les ressources choisies et le contexte de la scène. Contrôlez les pièces jointes et conservez une sauvegarde.
 

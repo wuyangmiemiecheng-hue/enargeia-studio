@@ -25,7 +25,7 @@
 
 ## 참고 이미지에서 렌더링까지
 
-<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="1.1 인터페이스 미리 보기"></a><br><sub>1.1 인터페이스 미리 보기</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Windows에 설치한 Enargeia 1.1 화면 · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Windows에 설치한 Enargeia 1.1 화면 · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
 ### 01 · 공간의 기본 형태 잡기
 
@@ -74,7 +74,7 @@ Windows x64에 WebView2와 Blender를 설치하세요. AI 수정 기능을 쓰�
 
 1.1에서는 제목 표시줄과 창 버튼이 밝은 테마와 어두운 테마에 맞춰 바뀝니다. 설정의 Connections에서 연결 상태를 확인한 뒤 사이드바로 돌아가 화면, 재생, 저장 위치를 조정하세요. About에서 GitHub의 최신 정식 버전을 직접 확인할 수 있습니다.
 
-<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="1.1 인터페이스 미리 보기 · 연결 설정과 다른 항목 간 전환"></a><br><sub>1.1 인터페이스 미리 보기 · 연결 설정과 다른 항목 간 전환</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Windows에 설치한 Enargeia 1.1 화면 · 연결 설정과 다른 항목 간 전환"></a><br><sub>Windows에 설치한 Enargeia 1.1 화면 · 연결 설정과 다른 항목 간 전환</sub></p>
 
 장면은 로컬에 저장됩니다. 토론 모드를 포함해 AI 요청 시 프롬프트, 선택한 자료, 장면 정보가 해당 서비스로 전송될 수 있습니다. 첨부 파일을 확인하고 프로젝트를 백업하세요.
 

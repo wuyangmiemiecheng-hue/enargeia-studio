@@ -25,7 +25,7 @@
 
 ## 参考画像からレンダリングまで
 
-<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="1.1 の画面プレビュー"></a><br><sub>1.1 の画面プレビュー</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Windows 版 Enargeia 1.1 の実機画面 · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Windows 版 Enargeia 1.1 の実機画面 · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
 ### 01 · 部屋の大まかな形を作る
 
@@ -74,7 +74,7 @@ Windows x64 に WebView2 と Blender をインストールします。AI に修�
 
 1.1 では、タイトルバーとウィンドウボタンがテーマに合わせて切り替わります。設定の「Connections」で接続を確認し、サイドバーから外観、再生、保存先の設定に戻れます。「About」では GitHub の最新正式版を手動で確認できます。
 
-<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="1.1 の画面プレビュー · 接続設定と他の項目の切り替え"></a><br><sub>1.1 の画面プレビュー · 接続設定と他の項目の切り替え</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Windows 版 Enargeia 1.1 の実機画面 · 接続設定と他の項目の切り替え"></a><br><sub>Windows 版 Enargeia 1.1 の実機画面 · 接続設定と他の項目の切り替え</sub></p>
 
 シーンはローカルに保存されます。相談モードを含め、AI へのリクエストでは指示、選択した素材、シーン情報が利用先のサービスへ送信される場合があります。添付内容を確認し、プロジェクトをバックアップしてください。
 

@@ -25,7 +25,7 @@
 
 ## 从参考图到成片
 
-<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="1.1 界面预览"></a><br><sub>1.1 界面预览</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Enargeia 1.1 Windows 安装版实录 · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Enargeia 1.1 Windows 安装版实录 · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
 ### 01 · 搭建空间
 
@@ -74,7 +74,7 @@
 
 1.1 的标题栏与窗口按钮跟随深浅主题。打开「设置 → 连接设置」即可检查工具，左侧仍能切回外观、播放和存储。在「关于」中可手动检查 GitHub 正式版。
 
-<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="1.1 界面预览 · 在连接设置与其他选项间切换"></a><br><sub>1.1 界面预览 · 在连接设置与其他选项间切换</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Enargeia 1.1 Windows 安装版实录 · 在连接设置与其他页面间切换"></a><br><sub>Enargeia 1.1 Windows 安装版实录 · 在连接设置与其他页面间切换</sub></p>
 
 场景保存在本机。请求 AI 时，提示词、所选素材和场景上下文可能通过你的账号发往服务端，包括讨论模式。发送前检查附件，重要工程请先备份。
 

@@ -25,7 +25,7 @@
 
 ## 從參考圖到成片
 
-<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="1.1 介面預覽"></a><br><sub>1.1 介面預覽</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Enargeia 1.1 Windows 安裝版實錄 · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Enargeia 1.1 Windows 安裝版實錄 · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
 ### 01 · 搭建空間
 
@@ -74,7 +74,7 @@
 
 1.1 的標題列和視窗按鈕會配合深淺主題。前往「設定 → 連線設定」檢查工具，仍可從側邊欄切回外觀、播放與儲存設定。在「關於」中可手動查詢 GitHub 正式版本。
 
-<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="1.1 介面預覽 · 在連線設定與其他選項之間切換"></a><br><sub>1.1 介面預覽 · 在連線設定與其他選項之間切換</sub></p>
+<p align="center"><a href="../media/README.md"><img src="../media/settings-navigation.gif" width="760" alt="Enargeia 1.1 Windows 安裝版實錄 · 在連線設定與其他頁面間切換"></a><br><sub>Enargeia 1.1 Windows 安裝版實錄 · 在連線設定與其他頁面間切換</sub></p>
 
 場景儲存在本機。提出 AI 請求時，提示詞、所選素材與場景內容可能透過你的帳號傳送至服務端，討論模式也一樣。傳送前核對附件，重要專案請先備份。
 
