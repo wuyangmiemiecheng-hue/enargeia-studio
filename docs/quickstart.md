@@ -8,12 +8,12 @@ If you used the R11 preview, keep the existing installation and back up its libr
 
 ## 1. Prepare a Windows workstation
 
-Use Windows x64 with Microsoft Edge WebView2 Runtime. The historical **0.1.11 RC6H2** setup used Blender 5.2.4 LTS and FFmpeg 8.0.1. These versions identify a tested combination. Check the **v1.0.0** release notes for the actual installer, compatibility, signing status and outstanding issues.
+Use Windows x64 with Microsoft Edge WebView2 Runtime. The historical **0.1.11 RC6H2** setup used Blender 5.2.4 LTS and FFmpeg 8.0.1. These versions identify a tested combination. Check the [release notes for your version](https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases) for the actual installer, compatibility, signing status and outstanding issues.
 
 | What you want to do | What to prepare |
 |---|---|
 | Explore a scene | Install Blender separately. Locate its `blender.exe`. |
-| Ask questions or propose edits | Install the official local Codex client, sign in with your own ChatGPT account and check that Enargeia detects `codex.exe`. Choose an image-capable model for photos. |
+| Ask questions or propose edits | Install and sign in to a [supported local agent](agent-compatibility.md). The two adapters have different account and discussion options. Choose an image-capable model for photos. |
 | Apply approved proposals | Use a dedicated Python environment with `mcp-for-blender==2.2.7`. Enargeia checks for the matching add-on 1.8 and protocol 15. |
 | Extract video frames or deliver H.264 | Put `ffmpeg.exe` and `ffprobe.exe` in the same folder. The encoder build needs `libx264` for video output. |
 
@@ -32,6 +32,8 @@ $actual
 
 A matching digest checks the download against the published file. Confirm publisher identity and signing status separately. Stop if the source is unclear or the results disagree with the release notes. Save existing projects, quit the application and keep a complete backup before upgrading. Install under your usual Windows account.
 
+Use **Settings → About → Check for updates** to look up the latest stable version. [How updates work](windows-updates.md)
+
 ## 2. Connect the tools
 
 For a new MCP environment, run the following in PowerShell with Python available on your path. Keep the environment in a permanent location. This example uses your local application data folder. You can set `$venv` to another unused local path.
@@ -47,12 +49,12 @@ if ($LASTEXITCODE -ne 0) { throw 'MCP installation failed' }
 $python
 ```
 
-1. Open **Set up connections** at launch, or return through **Display & controls**. Save and close any open project before changing tool paths.
+1. Open the connection guide at launch. In 1.1, choose **Settings → Connections** to check again without leaving Settings. Save and close any open project before changing tool paths.
 2. Select **Browse** to locate Blender. Use **Detect again** if you installed it while Enargeia was open.
 3. Expand **Setup and repair**. Choose **MCP environment** and select the `Scripts\python.exe` printed above. Select **Choose FFmpeg** and select `ffmpeg.exe`. Check the H.264 indicator.
-4. Select **Check connections**. Check Codex sign-in and MCP separately. MCP can show **Installed** until a project is open. Choose **Try sample**, wait for Blender, then check again for **Connected**. Enargeia starts its own Blender session and handles the bridge.
+4. Select **Check connections**. Check your chosen agent and MCP separately. MCP can show **Installed** until a project is open. Choose **Try sample**, wait for Blender, then check again for **Connected**. Enargeia starts its own Blender session and handles the bridge.
 
-**Before sending a message**, review the attachments, scene summary and target in the confirmation window. Codex requests use your account allowance and can send project context to the model service. Discussion also sends context. Use materials you have permission to share.
+**Before sending a message**, review the attachments, scene summary and target in the confirmation window. Agent requests use your account allowance and can send project context to the model service. Discussion also sends context. Use materials you have permission to share.
 
 ## 3. Build or open a scene
 
@@ -60,7 +62,7 @@ $python
 
 **From a photo.** Choose **New project**, select a writable local parent folder and check the path shown under **New working copy**. To keep projects off your system drive, select a different drive here. Choose **Use as default folder** only if future projects should use it too.
 
-Open **Display & controls → Appearance** and keep **Ask before edits** selected. In chat, use **Add files** to attach a room photo. Replace the example dimension with a real measurement from your scene.
+Open **Settings → Appearance** and keep **Ask before edits** selected. In chat, use **Add files** to attach a room photo. Replace the example dimension with a real measurement from your scene.
 
 > Build a first-pass kitchen from this photo. The island is 2.0 m wide. Use separate, named objects for the walls, cabinet fronts, worktop and island. Add a camera matching the photo. Tell me which dimensions you estimated.
 
@@ -78,7 +80,7 @@ Select a single door. Send a second message in the same conversation.
 
 > Change only the selected cabinet front to a deeper walnut brown. Keep its roughness, dimensions and position unchanged.
 
-Check the selected name and ID before confirming. This request changes a color. A wood-grain texture needs its own material work. Use **Switch to discussion** for a read-only question. **Chat history → New Codex session** starts a separate thread. Enargeia keeps its own history. The official client's sidebar can organize conversations differently.
+Check the selected name and ID before confirming. This request changes a color. A wood-grain texture needs its own material work. With Codex, choose **Switch to discussion** for a read-only question. To change agents or start another thread, open **Chat history** and [choose a client](agent-compatibility.md). Enargeia keeps its own history. The official client's sidebar can organize conversations differently.
 
 ## 4. Frame the move
 
@@ -104,7 +106,7 @@ Use **Open folder** to review the file. Open the menu named after your project a
 
 | Symptom | Next step |
 |---|---|
-| Enargeia finds Codex but MCP stays offline | Check the Python environment and add-on version, open the sample and repeat the connection check. |
+| Enargeia finds the agent but MCP stays offline | Check the Python environment and add-on version, open the sample and repeat the connection check. |
 | A previous conversation cannot resume | Verify the original account and working directory. Finish any active turn in the other client. Preserve local history and start a new thread if needed. |
 | A scene change has an uncertain result | Inspect the object in Blender and review **Recovery points** before retrying. A stop request may arrive after a write starts. |
 | A linked texture blocks rendering | Pack the external resource in Blender, save the working copy and queue a fresh job. Retain the original asset. |
@@ -115,7 +117,7 @@ Use **Open folder** to review the file. Open the menu named after your project a
 
 **Projects & storage** separates the current project, Enargeia library, render frame cache and final output. Changing defaults affects future projects or jobs. To move existing work, save it, hide the paired Blender window, finish active work and back up all locations together. Use **Preview move** for each project or library, check the paths retained in place, then confirm. Restart after moving the library.
 
-Keep the original profile, working directories, external textures and backups until you have checked the scene, drafts, old conversations and paused renders. Enargeia leaves official Codex credentials and history under Codex control. A library move does not relocate every project or merge older databases.
+Keep the original profile, working directories, external textures and backups until you have checked the scene, drafts, old conversations and paused renders. Each client manages its own credentials and provider history. A library move does not relocate every project or merge older databases.
 
 
 ### Replay the opening

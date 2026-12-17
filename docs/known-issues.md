@@ -2,6 +2,12 @@
 
 [Home](../README.md) · [Performance study](benchmarks/README.md) · [Roadmap](roadmap.md)
 
+## 1.1 compatibility notes
+
+- The standard update checker looks up metadata and opens the [official release page](windows-updates.md) on request.
+- Test the unified title bar on your Windows version and scaling settings. Use Win + Arrow for keyboard snapping. Window behavior can vary by OS and WebView2 version.
+- The [two agents](agent-compatibility.md) have different feature and test coverage. Keep the original client for an existing conversation.
+
 ## Historical engineering baseline
 
 **0.1.11 RC6H2, 16 December 2026.** The internal review covered builds and harnesses at different stages. The checklist is a record of evidence coverage. It is not a probability of success, a regression-free guarantee or a v1.0 test report.

@@ -2,7 +2,7 @@
 
 [Project home](../README.md) · [Install a release](quickstart.md) · [Architecture](architecture.md) · [Benchmark method](benchmarks/README.md)
 
-Run these commands in **PowerShell 7** from the repository root in a clean, trusted checkout. Use a dedicated Windows test account for interactive work. A development build can open the current user's Enargeia library. The versions below describe the **0.1.11 RC6H2** baseline. For v1.0.0, use the lockfiles and release notes from the exact revision being built.
+Run these commands in **PowerShell 7** from the repository root in a clean, trusted checkout. Use a dedicated Windows test account for interactive work. A development build can open the current user's Enargeia library. The versions below describe the **0.1.11 RC6H2** baseline. For current releases, use the lockfiles and release notes from the exact revision being built.
 
 ## Toolchain
 
@@ -13,7 +13,7 @@ Run these commands in **PowerShell 7** from the repository root in a clean, trus
 | Native host | Rust 1.94.0, `x86_64-pc-windows-msvc` | Tauri 2, account adapter, updater and SQLite |
 | Python | Python 3.13.12 on the host | Source checks and test harnesses. Blender has its own embedded Python. |
 | Application runtime | Microsoft Edge WebView2, Blender 5.2.4 LTS | GUI and scene tests |
-| Media and agent tests | FFmpeg and ffprobe 8.0.1, Codex, dedicated MCP environment | Optional integration tests. See [tool setup](quickstart.md). |
+| Media and agent tests | FFmpeg and ffprobe 8.0.1, the selected agent client, dedicated MCP environment | Optional integration tests. See [tool setup](quickstart.md). |
 
 Use Git with the repository's line-ending rules. The Liquid Glass verification script checks raw file content against Git object hashes. If it fails, inspect local modifications and line endings before changing files.
 
@@ -91,6 +91,8 @@ Get-AuthenticodeSignature -FilePath $file | Select-Object Status, SignerCertific
 
 For release artifacts, generate the checksum file **after** any signing step. A fresh build can differ from an earlier binary even at the same application version. Verify the installer and the individual installed resources. In the R11 baseline, RC6 and RC6H2 used the same desktop executable with different Blender bridge code.
 
+The standard 1.1 build uses [GitHub Releases](windows-updates.md). Keep `WB_UPDATE_ENDPOINT` and `WB_UPDATE_PUBKEY` unset for that build. Confirm the stable tag, exact installer name and companion checksum before distribution.
+
 ## 4. Verify the installed application
 
 Use an isolated library and sample copies. Record the Git revision, build identifiers, installer and installed component hashes, Windows build, scale, GPU, driver, WebView2 and Blender versions. Keep the original failure if a rerun succeeds.
@@ -98,6 +100,8 @@ Use an isolated library and sample copies. Record the Git revision, build identi
 | Exercise | Observable result |
 |---|---|
 | Identity | Check the title, original icon, installer, About links and both languages. Replay the opening without leaving About. |
+| Window and theme | Change system appearance, maximize, restore, resize and close during a test edit. Check the exit guard and verify both DPI scales. |
+| Settings | Switch between Connections, About and Projects & storage. Verify path drafts survive. Test manual update checks online and offline. |
 | Empty library and restart | Setup waits for the startup transition. Skipping it leaves the next dialog usable. |
 | Sample and camera | Both views show the same frame. Check manual steps, pause, non-looping playback and the exact end-to-start ordering. |
 | Object edit | Send a scoped request, change the live selection while waiting and approve the edit. Inspect the original object, then verify undo. |
