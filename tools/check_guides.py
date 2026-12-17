@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("zh-CN", "zh-TW", "ja", "ko", "es", "fr", "pt-BR", "de")
 LINK = re.compile(r'''(?:\]\(\s*<?|(?:href|src)=["'])([^>\s"')]+)''')
 REQUIRED = ("agent-clients.svg", "workspace-overview.png", "lens-preview.gif",
-            "finish-comparison.gif", "frame-pacing.svg")
+            "finish-comparison.gif", "frame-pacing.svg", "dual-view.svg",
+            "settings-navigation.gif", "titlebar-dark.png", "titlebar-light.png")
 
 
 def main():
@@ -56,6 +57,8 @@ def main():
     if errors:
         raise SystemExit("\n".join(errors))
     print(f"Verified {len(paths)} documents, {len(guides)} guides, {checked} local references", flush=True)
+    subprocess.run([sys.executable, "-B", str(ROOT / "docs/benchmarks/1.1.0/rebuild.py"), "--check"],
+                   check=True, cwd=ROOT)
     subprocess.run([sys.executable, "-B", str(ROOT / "docs/benchmarks/plot_playback.py"), "--check"],
                    check=True, cwd=ROOT)
 
