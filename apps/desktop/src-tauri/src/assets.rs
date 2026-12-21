@@ -14,7 +14,8 @@ pub fn preview(file: &Path, limit: u32) -> Result<String> {
 pub fn owned(dir: &Path, path: &str) -> Result<PathBuf> {
     let f = PathBuf::from(path);
     ensure!(
-        f.is_file() && f.canonicalize()?.starts_with(dir.canonicalize()?),
+        f.is_file() && f.canonicalize()?.starts_with(dir.canonicalize()?)
+            && !f.canonicalize()?.extension().is_some_and(|ext|ext.eq_ignore_ascii_case("refdata")),
         "Missing or inaccessible project asset"
     );
     Ok(f)

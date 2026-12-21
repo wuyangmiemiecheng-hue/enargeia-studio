@@ -1,5 +1,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod assets;
+mod decode;
+mod reference_bridge;
+mod references;
 mod conversation;
 mod db;
 mod focus;
@@ -442,7 +445,7 @@ impl App {
             let chat_only = a["chatOnly"]==true;
             let discussion = a["discussion"]==true;
             let expanded = !chat_only && a["scene"]["expandSelection"]==true;
-            ensure!(!discussion || (a["agent"]=="codex" && !expanded), "Invalid discussion scope");
+            ensure!(!discussion || (matches!(a["agent"].as_str(),Some("codex"|"claude")) && !expanded), "Invalid discussion scope");
             let (st, targets) = if chat_only {
                 ensure!(a["scene"]["refs"].as_array().is_none_or(|refs|refs.iter().all(|r|
                     r["frame"].is_null() && r["selected"].is_null())), "Remove stale scene references first");
@@ -487,7 +490,8 @@ impl App {
                 Some(self.conversation(&project,&mut a)?)
             } else {None};
             let bound=session.is_some();
-            let result = self.agent.call_bound(act, a,session).map_err(anyhow::Error::msg)?;
+            let scope=reference_bridge::bind(self.db.clone(),&a)?;
+            let result = self.agent.start_scoped(act, a,session,scope).map_err(anyhow::Error::msg)?;
             *slot = Some(
                 json!({"id":project,"instance":st["instance"],"version":st["version"],"running":true,
                     "chatOnly":chat_only || discussion,"bound":bound,"expanded":expanded,"cameraId":st["cameraId"],
@@ -563,6 +567,8 @@ impl App {
         let db = &self.db;
         let id = s(&a, "id");
         match act {
+            "ref_clipboard" => return reference_bridge::clipboard(),
+            "ref_import"|"ref_status"|"ref_cancel"|"ref_select"|"ref_revoke"|"ref_list"|"ref_read"|"ref_clone" => return self.reference_call(act,&a),
             "launch_prefs" => return Ok(json!({"prefs":db.get("prefs")?,"testRun":self.storage.test_run()})),
             "storage_info" => return db.storage_info(id),
             "project_preview" => return db.project_preview(&a),
