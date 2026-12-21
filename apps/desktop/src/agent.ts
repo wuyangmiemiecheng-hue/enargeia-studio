@@ -1,6 +1,8 @@
 import { rpc, wb, render, t, id, run } from './core'
 import type { Attachment, Task, Message, Chat, Reply, Scene, Sample, MaterialReadback } from './types'
+import { previous, ready } from './references'
 export function safeReference(a: Attachment) {
+  if (a.reference) return { name: a.name, refId: a.reference.refId }
   const { path, original, image, ...info } = a
   return info
 }
@@ -72,6 +74,17 @@ export function validate(task: Task, s?: Scene | null) {
       throw t('目标材质已变化，请重新核对', 'The target material changed. Review again.')
   }
   for (const a of task.assets) {
+    const ref = a.reference
+    if (ref) {
+      if (ref.session !== task.session || ref.project !== task.project || !ref.refId)
+        throw t('附件不属于当前会话', 'Attachment belongs to another session')
+      if (ref.state !== 'ready')
+        throw a.name + ' · ' + (['queued','importing','changing'].includes(ref.state)
+          ? t('附件处理中，请完成后再发送', 'Wait for attachments to finish before sending')
+          : t('请重试、重新定位或移除附件', 'Retry, locate or remove this attachment'))
+      if (!ready(ref)) throw a.name + ' · ' + t('请勾选要发送的内容，或移除附件', 'Choose items to send or remove this attachment')
+      continue
+    }
     if (!a.image && !a.text)
       throw (
         t('无法发送该文件，请移除或转换为图片', 'Unsupported attachment. Remove or convert to an image.') +
@@ -128,8 +141,9 @@ export function prepare(chat: Chat, s: Scene | null, project: string, path?: Sam
     scene,
     objectCount: s?.objects?.length,
     cameraCount: s?.cameras?.length,
-    discussion: !!scene && chat.agent === 'codex' &&
-      /(?:只回答|只回复|只读(?:检查|回答|问答)|仅(?:作)?问答|不要(?:修改|操作)(?:工程|场景)(?:。|$)|不做任何操作|\b(?:answer only|read[- ]only|do not (?:edit|change|modify))\b)/i.test(chat.text),
+    discussion: !!scene && ((chat.assets.some(a => a.reference) &&
+      !/(?:修改|调整|制作|生成|建模|添加|移除|创建|设置|移动|替换|删除|绘制|还原|复刻|\b(?:edit|set|apply|model|build|add|move|modify|update|delete|replace|create|make|recreate)\b)/i.test(chat.text)) ||
+      /(?:只回答|只回复|只读(?:检查|回答|问答)|仅(?:作)?问答|不要(?:修改|操作)(?:工程|场景)(?:。|$)|不做任何操作|\b(?:answer only|read[- ]only|do not (?:edit|change|modify))\b)/i.test(chat.text)),
     motion: summarizeMotion(path),
     model: chat.model,
     effort: chat.effort,
@@ -192,7 +206,7 @@ export function confirmation(task: Task) {
   return { data, bytes, overLimit: bytes > 2 * 1024 * 1024 - 256 }
 }
 export function toggleDiscussion() {
-  if (!pending?.scene || pending.agent !== 'codex') return
+  if (!pending?.scene) return
   pending.discussion = !pending.discussion
   pending.expandSelection = false
   render()
@@ -202,9 +216,26 @@ export function toggleExpansion() {
   pending.expandSelection = !pending.expandSelection
   render()
 }
+// Follow-ups can explicitly reuse the most recent set. Never apply an
+// implicit file grant outside the visible confirmation step.
+export function requestsPrevious(text: string) {
+  return /(?:刚才|上[次轮一]|之前|前面|继续|第[一二三四五六七八九十\d]+(?:个)?(?:文件|张|份|幅)|图\s*\d+|\b(?:previous|earlier|continue|last (?:file|image|folder|attachment)|(?:image|file|figure) #?\d+)\b)/i.test(text)
+}
+
+export let reused: Attachment[] = []
+export function toggleReuse() {
+  if (!pending || !reused.length) return
+  if (pending.assets.some(a => a.reference)) pending.assets = pending.assets.filter(a => !a.reference)
+  else pending.assets.push(...structuredClone(reused))
+  render()
+}
 export function request() {
   if (!wb.chatProject || wb.pending) throw t('请等待项目就绪', 'Wait for the workspace')
-  const task = prepare(wb.chat, wb.error ? null : (wb.scene ?? null), wb.chatProject, wb.curve?.samples)
+  reused = wb.chat.assets.some(a => a.reference) ? [] : previous(wb.chat)
+  const draft = reused.length && requestsPrevious(wb.chat.text)
+    ? { ...wb.chat, assets: [...wb.chat.assets, ...reused] }
+    : wb.chat
+  const task = prepare(draft, wb.error ? null : (wb.scene ?? null), wb.chatProject, wb.curve?.samples)
   if (!wb.agent) run(wb.checkAgent())
   else run(wb.refreshIdentity())
   pending = task
@@ -535,10 +566,12 @@ async function perform(msg: Message, c: Chat) {
     throw t('仅支持登录 ChatGPT 的本机 Codex', 'Sign in to Codex via ChatGPT')
   if (c.agent === 'codex' && (!task.accountKey || task.accountKey !== wb.agent?.accountKey))
     throw t('账号已改变，请重新确认后发送', 'Account changed. Review before sending.')
-  const images = task.assets.filter((a) => a.image).map((a) => a.path)
+  const references = task.assets.flatMap(({ reference }) =>
+    reference ? [{ refId: reference.refId, excluded: reference.excluded }] : [])
+  const images = task.assets.filter((a) => !a.reference && a.image).map((a) => a.path)
   if (
     c.agent === 'codex' &&
-    images.length &&
+    (images.length || task.assets.some(a => a.reference && a.image)) &&
     task.model &&
     wb.agent?.imageModels &&
     !wb.agent.imageModels.includes(task.model)
@@ -563,6 +596,7 @@ async function perform(msg: Message, c: Chat) {
     effort: task.effort || undefined,
     text: task.text || t('请根据附件处理', 'Review the attachments'),
     images,
+    references,
     scene: context(task),
   })
   msg.stage = 'responding'

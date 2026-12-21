@@ -49,7 +49,29 @@ export type Scene = Sample & {
   focusDistance: number
   gizmo: Gizmo | null
 }
+export type ManagedReference = {
+  refId: string
+  project: string
+  session: string
+  state: 'queued' | 'importing' | 'ready' | 'changing' | 'cancelled' | 'failed' | 'revoked'
+  kind?: 'file' | 'folder' | 'archive'
+  size?: number
+  count?: number
+  format?: string
+  sensitive?: boolean
+  warning?: string
+  error?: string
+  excluded: string[]
+}
+export type ReferenceRead = {
+  refId: string
+  member: string
+  name: string
+  status: 'provided' | 'partial' | 'unparsed' | 'error'
+  detail?: string
+}
 export type Attachment = {
+  reference?: ManagedReference
   path: string
   name: string
   hash?: string
@@ -93,6 +115,8 @@ export type Task = Draft & {
   effort?: string
 }
 export type Reply = {
+  reads?: ReferenceRead[]
+  referenceProgress?: { done: number; total: number }
   text: string
   thread?: string
   directory?: string

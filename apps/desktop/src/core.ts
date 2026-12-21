@@ -71,8 +71,17 @@ class Workbench {
   get chatProject() {
     return this.project?.id || this.scratch?.id
   }
+  referenceWrites = 0
+  refMember?: string
   private restoreChats() {
     for (const chat of this.doc.sessions) {
+      for (const a of chat.assets) {
+        const ref = a.reference
+        if (ref && ['queued', 'importing', 'changing'].includes(ref.state)) {
+          ref.state = 'failed'
+          ref.error = t('上次操作中断，请重试或重新定位。', 'Interrupted. Retry or locate the source again.')
+        }
+      }
       for (const msg of chat.history) {
         if (!msg.stage || !['preparing', 'responding', 'applying', 'approval', 'readback'].includes(msg.stage)) continue
         msg.stage = 'uncertain'
@@ -282,7 +291,7 @@ class Workbench {
     }).catch(e => this.note(e))
   }
   async moveStorage(plan: Arguments) {
-    if (this.pending || this.streaming || this.writing || this.lensBusy || this.frozen ||
+    if (this.referenceWrites || this.pending || this.streaming || this.writing || this.lensBusy || this.frozen ||
         this.activeJobs.length || this.visible || this.error || this.migration !== 'idle')
       throw t('等待所有写入结束，并先隐藏 Blender。', 'Finish writes and hide Blender first.')
     const was = this.project
@@ -445,6 +454,7 @@ class Workbench {
     )
       throw t('请先停止任务', 'Stop active jobs first')
     if (!this.error && !discard) await this.align()
+    if (this.referenceWrites) throw t('请先等待或取消附件导入', 'Finish or cancel attachment imports first')
     this.resetClock()
     this.pending = true
     render()
