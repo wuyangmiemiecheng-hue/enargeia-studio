@@ -95,6 +95,14 @@ The standard 1.2 build uses [GitHub Releases](windows-updates.md). Keep `WB_UPDA
 
 ## 4. Verify the installed application
 
+For an opt-in check of an installed Windows build, supply the executable, Tauri driver and matching WebView2 Edge driver. Run from the repository root with Node 24.
+
+~~~powershell
+node tools/check-installed-attachments.mjs "$env:LOCALAPPDATA\Enargeia\enargeia.exe" "$env:USERPROFILE\.cargo\bin\tauri-driver.exe" "C:\tools\msedgedriver.exe"
+~~~
+
+This launches the installed app with a fresh test library, creates random bytes and a two-folder sample under ignored temporary storage, and checks the WebView drop listener, persistence, scoped reads and revocation. It prints the test ID and executable digest. Verify Explorer drag and paste separately. The script never asks a model to interpret the files. Real Agent checks require consent and a separate answer key.
+
 Use an isolated library and sample copies. Record the Git revision, build identifiers, installer and installed component hashes, Windows build, scale, GPU, driver, WebView2 and Blender versions. Keep the original failure if a rerun succeeds.
 
 | Exercise | Observable result |
