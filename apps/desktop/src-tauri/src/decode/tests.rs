@@ -229,3 +229,29 @@ fn local_geometry_and_invalid_binary_scene() {
         assert!(read(&Fixture::new(bad).0, "object", &json!({})).is_err());
     }
 }
+
+#[test]
+fn original_mode_preserves_large_rasters_and_checks_media_type() {
+    let mut buf = Cursor::new(Vec::new());
+    image::DynamicImage::new_rgb8(3100, 100)
+        .write_to(&mut buf, image::ImageFormat::Png)
+        .unwrap();
+    let file = Fixture::new(buf.get_ref());
+    let reduced = file.view(json!({"mode":"auto"}));
+    assert_eq!(reduced["partial"], true);
+    assert_eq!(reduced["originalAvailable"], true);
+    let original = file.view(json!({"mode":"original"}));
+    assert_eq!(original["original"], true);
+    assert_eq!(
+        original["dataUrl"],
+        image_url(buf.get_ref(), "image/png").unwrap()
+    );
+    assert_ne!(original["dataUrl"], reduced["dataUrl"]);
+    assert!(read(
+        &Fixture::new("not an image").0,
+        "fake.png",
+        &json!({"mode":"original"})
+    )
+    .is_err());
+    assert!(ORIGINAL_LIMIT.div_ceil(3) * 4 + "data:image/jpeg;base64,".len() < 27 * MIB);
+}

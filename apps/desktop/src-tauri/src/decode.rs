@@ -21,6 +21,8 @@ mod visuals;
 const MIB: usize = 1024 * 1024;
 const TEXT_LIMIT: usize = 256 * 1024;
 const IMAGE_LIMIT: usize = 12 * MIB;
+// 20 MiB encodes to 27,962,028 base64 bytes, within the adapters' 27 MiB URL limit.
+const ORIGINAL_LIMIT: usize = 20 * MIB;
 const FORMAT_LIMIT: usize = 64 * MIB;
 
 fn number(a: &V, key: &str, default: usize) -> Result<usize> {
@@ -62,12 +64,15 @@ pub(crate) fn read(path: &Path, name: &str, a: &V) -> Result<V> {
     ensure!(a.is_object(), "Expected read options");
     let mode = a["mode"].as_str().unwrap_or("auto");
     ensure!(
-        matches!(mode, "auto" | "preview" | "text" | "search"),
+        matches!(mode, "auto" | "preview" | "text" | "search" | "original"),
         "Unsupported read mode"
     );
     ensure!(number(a, "page", 1)? > 0, "Page numbers start at 1");
     let mut file = File::open(path).context("Cannot read managed file")?;
     let len = file.metadata()?.len();
+    if mode == "original" {
+        ensure!(len>0 && len<=ORIGINAL_LIMIT as u64,"Original image must be non-empty and at most 20 MiB. Use preview or byte ranges instead.");
+    }
     if len == 0 {
         return Ok(json!({"format":"empty","total":0,"text":"Empty file (0 bytes)"}));
     }
@@ -80,6 +85,10 @@ pub(crate) fn read(path: &Path, name: &str, a: &V) -> Result<V> {
     file.read_exact(&mut bytes)?;
     file.rewind()?;
     let head = bytes.as_slice();
+    let raster = visuals::identify(head, &ext);
+    if mode == "original" {
+        ensure!(matches!(raster,Some("png"|"jpeg"|"webp")),"Original image mode accepts only PNG, JPEG or WebP. Use byte ranges for other formats.");
+    }
 
     if head.starts_with(b"PK\x03\x04") {
         return office::read(file, a);
@@ -99,7 +108,7 @@ pub(crate) fn read(path: &Path, name: &str, a: &V) -> Result<V> {
     if head.starts_with(b"Kaydara FBX Binary  \0") {
         return scene::fbx(file, a);
     }
-    if let Some(mime) = visuals::identify(head, &ext) {
+    if let Some(mime) = raster {
         return visuals::read(file, mime, a);
     }
     if media::recognized(head, &ext) {

@@ -55,7 +55,15 @@ fn embedded(raw: &[u8]) -> Result<&[u8]> {
 }
 
 pub(super) fn read(file: File, fmt: &str, a: &V) -> Result<V> {
-    let bytes = read_limit(file, FORMAT_LIMIT)?;
+    let original = a["mode"] == "original";
+    let bytes = read_limit(
+        file,
+        if original {
+            ORIGINAL_LIMIT
+        } else {
+            FORMAT_LIMIT
+        },
+    )?;
     let nested = matches!(fmt, "psd" | "raw");
     let bytes = if nested { embedded(&bytes)? } else { &bytes };
     let mut reader = ImageReader::new(Cursor::new(bytes)).with_guessed_format()?;
@@ -78,11 +86,13 @@ pub(super) fn read(file: File, fmt: &str, a: &V) -> Result<V> {
         .unwrap_or(image::metadata::Orientation::NoTransforms);
     let mut result = json!({"format":fmt,"width":w,"height":h,"orientation":orientation.to_exif(),
         "text":format!("{fmt}, {w} × {h} px")});
+    let native = matches!(fmt, "png" | "jpeg" | "webp");
+    result["originalAvailable"] = json!(native && bytes.len() <= ORIGINAL_LIMIT);
     if nested {
         result["partial"] = json!(true);
         result["warning"] =
             json!("Embedded JPEG preview only. RAW samples and layer contents were not decoded.");
-    } else if matches!(fmt, "gif" | "webp" | "tiff") {
+    } else if matches!(fmt, "gif" | "tiff") {
         result["warning"] = json!("First frame or page. Original retained.");
     }
     if a["mode"] == "text" || a["mode"] == "search" {
@@ -95,16 +105,29 @@ pub(super) fn read(file: File, fmt: &str, a: &V) -> Result<V> {
     } else {
         2560
     };
-    if !nested
-        && matches!(fmt, "png" | "jpeg" | "webp")
-        && bytes.len() <= IMAGE_LIMIT
-        && w.max(h) <= bound
-        && orientation == image::metadata::Orientation::NoTransforms
+    if original
+        || (native
+            && bytes.len() <= IMAGE_LIMIT
+            && w.max(h) <= bound
+            && orientation == image::metadata::Orientation::NoTransforms)
     {
         // Validate the raster before handing the original encoded bytes to the client.
+        // Preserve EXIF and ICC profiles, including for an explicit full-resolution read.
         let _ = image::DynamicImage::from_decoder(decoder).context("Image decoding failed")?;
-        result["dataUrl"] = json!(image_url(bytes, &format!("image/{fmt}"))?);
+        result["dataUrl"] = json!(format!(
+            "data:image/{fmt};base64,{}",
+            STANDARD.encode(bytes)
+        ));
+        result["original"] = json!(true);
         return Ok(result);
+    }
+    if native {
+        result["partial"] = json!(true);
+        result["warning"] = if bytes.len() <= ORIGINAL_LIMIT {
+            json!("Decoded preview. Use mode original for the full source image.")
+        } else {
+            json!("Decoded preview. Original exceeds the 20 MiB image limit. Byte ranges remain available.")
+        };
     }
     let mut image = image::DynamicImage::from_decoder(decoder).context("Image decoding failed")?;
     image.apply_orientation(orientation);
@@ -117,9 +140,12 @@ pub(super) fn read(file: File, fmt: &str, a: &V) -> Result<V> {
     if out.position() > IMAGE_LIMIT as u64 {
         out = Cursor::new(Vec::new());
         image
-            .thumbnail(1400, 1400)
+            .thumbnail(1200, 1200)
             .write_to(&mut out, ImageFormat::Png)?;
         result["resized"] = json!(true);
+    }
+    if result["resized"] == true {
+        result["partial"] = json!(true);
     }
     result["dataUrl"] = json!(image_url(out.get_ref(), "image/png")?);
     Ok(result)
