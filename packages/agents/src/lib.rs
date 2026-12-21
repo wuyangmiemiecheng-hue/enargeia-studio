@@ -5,6 +5,8 @@ mod codex;
 mod mcp;
 mod operations;
 mod process;
+mod references;
+pub use references::References;
 
 pub use codex::{inspect_session, Session};
 pub use mcp::{mcp_addon, mcp_apply, mcp_apply_checked, set_mcp_python, McpWriteError};
@@ -101,6 +103,17 @@ impl Agent {
         args: Value,
         session: Option<Session>,
     ) -> Result<Value, String> {
+        self.start_scoped(action, args, session, None)
+    }
+
+    /// Only native callers can construct a reader. Never deserialize a capability.
+    pub fn start_scoped(
+        &self,
+        action: &str,
+        args: Value,
+        session: Option<Session>,
+        references: Option<References>,
+    ) -> Result<Value, String> {
         match action {
             "agent_identity" => Ok(codex::identity()),
             "agent_status" => {
@@ -137,9 +150,9 @@ impl Agent {
                 *slot = task.clone();
                 thread::spawn(move || {
                     let result = if use_claude {
-                        claude::infer(&task, &args)
+                        claude::infer(&task, &args, references.as_ref())
                     } else {
-                        codex::infer(&task, &args, session)
+                        codex::infer(&task, &args, session, references.as_ref())
                     };
                     task.finish(result)
                 });

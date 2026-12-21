@@ -1,8 +1,9 @@
-//! App Server protocol pinned against local 0.178.0-alpha.5 generated TypeScript.
+//! App Server protocol checked against 0.178 and 0.179. Dynamic reads are optional.
 mod session;
 use crate::{
     editor_input, operations,
     process::{hidden, Process},
+    references::{self, Group, Groups, References},
     Task,
 };
 use serde_json::{json, Value};
@@ -255,6 +256,13 @@ impl Server {
         let mut params = json!({"cwd":self.cwd,"approvalPolicy":"on-request","sandbox":"read-only",
             "config":{"project_doc_max_bytes":0,"mcp_servers":self.servers},
             "developerInstructions":instructions});
+        if args["referenceTurn"] == true {
+            params["developerInstructions"] =
+                json!(format!("{instructions}\n{}", references::POLICY));
+            if previous.is_none() && args["readTool"] == true {
+                params["dynamicTools"] = json!([references::tool()]);
+            }
+        }
         let model = args["model"].as_str().filter(|s| !s.is_empty());
         if let Some(m) = model {
             params["model"] = json!(m);
@@ -477,16 +485,70 @@ pub fn status() -> Value {
     status
 }
 
+// Probe the actual local schema once for this executable version. An older
+// client can still receive the same native images and host-prepared ranges.
+fn supports_reader(exe: &Path) -> bool {
+    let Ok(dir) = workspace().map(|p| p.join(uuid::Uuid::new_v4().to_string())) else {
+        return false;
+    };
+    if fs::create_dir(&dir).is_err() {
+        return false;
+    }
+    let supported = (|| -> Option<bool> {
+        let res = hidden(
+            Command::new(exe)
+                .args([
+                    "app-server",
+                    "generate-json-schema",
+                    "--experimental",
+                    "--out",
+                ])
+                .arg(&dir)
+                .current_dir(&dir),
+        )
+        .output()
+        .ok()?;
+        if !res.status.success() {
+            return None;
+        }
+        let start: Value =
+            serde_json::from_slice(&fs::read(dir.join("v2/ThreadStartParams.json")).ok()?).ok()?;
+        let schema = dir.join("DynamicToolCallParams.json");
+        Some(
+            schema.is_file()
+                && start["properties"]["dynamicTools"].is_object()
+                && start["definitions"]["DynamicToolSpec"]["oneOf"]
+                    .as_array()?
+                    .iter()
+                    .any(|v| v["properties"]["type"]["enum"][0] == "function"),
+        )
+    })()
+    .unwrap_or(false);
+    // Only the private, freshly allocated schema export, never a supplied path.
+    let _ = fs::remove_dir_all(dir);
+    supported
+}
 pub fn infer(
     task: &Task,
     args: &Value,
     binding: Option<Session>,
+    scope: Option<&References>,
 ) -> Result<(String, Value), String> {
-    let mut server = Server::open(&executable().ok_or("Codex unavailable")?)?;
+    let exe = executable().ok_or("Codex unavailable")?;
+    let mut config = args.clone();
+    config["referenceTurn"] = json!(scope.is_some());
+    config["readTool"] = json!(
+        scope.is_some()
+            && args["thread"].as_str().is_none_or(str::is_empty)
+            && supports_reader(&exe)
+    );
+    let mut groups = Groups::new(scope);
+    let mut batch = groups.take(task)?;
+    let mut server = Server::open(&exe)?;
     server.process.graceful_on_drop();
     task.event("initialize");
     task.check()?;
-    let id = server.thread(args, false, binding.as_ref())?;
+    let id = server.thread(&config, false, binding.as_ref())?;
     task.set("thread", json!(id));
     task.set("directory", json!(server.cwd));
     task.event(if args["thread"].as_str().is_some_and(|s| !s.is_empty()) {
@@ -495,8 +557,29 @@ pub fn infer(
         "thread/start"
     });
     task.check()?;
-    let plain = args["chatOnly"] == true || args["discussion"] == true;
-    let mut params = json!({"threadId":id,"input":editor_input(args)?,"environments":[]});
+    loop {
+        let last = batch.last;
+        let result = run_turn(&mut server, task, args, binding.as_ref(), scope, &id, batch)?;
+        if last {
+            return Ok(result);
+        }
+        batch = groups.take(task)?;
+    }
+}
+
+fn run_turn(
+    server: &mut Server,
+    task: &Task,
+    args: &Value,
+    binding: Option<&Session>,
+    scope: Option<&References>,
+    id: &str,
+    batch: Group,
+) -> Result<(String, Value), String> {
+    let plain = !batch.last || args["chatOnly"] == true || args["discussion"] == true;
+    let mut input = editor_input(args)?;
+    input.extend(batch.inputs);
+    let mut params = json!({"threadId":id,"input":input,"environments":[]});
     if !plain {
         params["outputSchema"] = operations::schema();
     }
@@ -511,9 +594,13 @@ pub fn infer(
         )?;
     }
     task.check()?;
+    if let Some(src) = scope {
+        src.verify()?;
+    }
     let result = server.rpc("turn/start", params)?;
     let tid = result["turn"]["id"].as_str().ok_or("Missing turn id")?;
     task.event("turn/start");
+    task.record(&batch.receipts, batch.total);
     let mut interrupt = false;
     let mut deadline = Instant::now() + Duration::from_secs(1800);
     let mut final_text = String::new();
@@ -535,6 +622,13 @@ pub fn infer(
             continue;
         };
         if msg.get("id").is_some() {
+            if method == "item/tool/call" && !interrupt {
+                let result = references::respond(task, scope, &msg["params"], id, tid)?;
+                server
+                    .process
+                    .send(json!({"id":msg["id"],"result":result}))?;
+                continue;
+            }
             task.event("Approval declined");
             server.process.send(json!({"id":msg["id"],"error":{"code":-32601,"message":"No external tools authorized"}}))?;
             return Err("Unexpected tool request declined. No changes made".into());
@@ -553,7 +647,7 @@ pub fn infer(
                 if current.len() > 4 * 1024 * 1024 {
                     return Err("Proposal too large".into());
                 }
-                if current.len() < 16 * 1024 {
+                if batch.last && current.len() < 16 * 1024 {
                     task.set(
                         "text",
                         if plain {
@@ -577,16 +671,21 @@ pub fn infer(
                 task.event("turn/completed");
                 // Best effort after the completed turn. Shutdown closes only
                 // our stdio connection and does not change stored history.
-                server.seq += 1;
-                let _ = server.process.send(
-                    json!({"id":server.seq,"method":"thread/unsubscribe","params":{"threadId":id}}),
-                );
+                if batch.last {
+                    server.seq += 1;
+                    let _ = server.process.send(
+                        json!({"id":server.seq,"method":"thread/unsubscribe","params":{"threadId":id}}),
+                    );
+                }
                 task.check()?;
                 if p["turn"]["status"] != "completed" {
                     let code = p["turn"]["error"]["codexErrorInfo"]
                         .as_str()
                         .unwrap_or("unknown");
                     return Err(format!("Codex turn failed ({code})"));
+                }
+                if !batch.last && final_text.trim().is_empty() && current.trim().is_empty() {
+                    return Err("Empty response to attachment batch".into());
                 }
                 if plain {
                     let text = if final_text.is_empty() {
@@ -692,7 +791,10 @@ mod tests {
     fn discussion_never_displays_or_applies_the_resumed_edit_envelope() {
         let wrapped = r#"{"answer":"Tall_02 没有木纹贴图","operations":[]}"#;
         assert_eq!(discussion_delta(wrapped), "Tall_02 没有木纹贴图");
-        assert_eq!(discussion_result(wrapped.into()).unwrap(), ("Tall_02 没有木纹贴图".into(), json!([])));
+        assert_eq!(
+            discussion_result(wrapped.into()).unwrap(),
+            ("Tall_02 没有木纹贴图".into(), json!([]))
+        );
         assert_eq!(discussion_result("银杏".into()).unwrap().0, "银杏");
         assert!(discussion_result(r#"{"answer":"x","operations":["edit"]}"#.into()).is_err());
     }
@@ -714,6 +816,20 @@ mod tests {
     }
     #[test]
     #[ignore = "Requires signed-in local Codex. Creates only an ephemeral thread; never calls turn/start."]
+    fn live_reference_handshake() {
+        let exe = executable().unwrap();
+        assert!(supports_reader(&exe));
+        Server::open(&exe)
+            .unwrap()
+            .thread(
+                &json!({"referenceTurn":true,"readTool":true,"chatOnly":true}),
+                true,
+                None,
+            )
+            .unwrap();
+    }
+    #[test]
+    #[ignore = "Needs a local account. Does not send any inference request."]
     fn live_codex_handshake() {
         let v = status();
         println!(

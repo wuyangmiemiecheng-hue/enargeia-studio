@@ -1,5 +1,10 @@
 //! Optional unmodified client. User selects their billing channel in the CLI.
-use crate::{editor_input, operations, process::Process, Task};
+use crate::{
+    editor_input, operations,
+    process::Process,
+    references::{self, Group, Groups, References},
+    Task,
+};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use serde_json::{json, Value};
 use std::{
@@ -35,7 +40,39 @@ pub fn status() -> Value {
     json!({"claude":true,"claudeLoggedIn":account["loggedIn"]==true,"claudeAuth":account["authMethod"]})
 }
 
-pub fn infer(task: &Task, args: &Value) -> Result<(String, Value), String> {
+pub fn infer(
+    task: &Task,
+    args: &Value,
+    scope: Option<&References>,
+) -> Result<(String, Value), String> {
+    let mut current = args.clone();
+    let mut groups = Groups::new(scope);
+    loop {
+        let batch = groups.take(task)?;
+        let last = batch.last;
+        let (answer, ops) = run_batch(task, &current, batch, scope)?;
+        if last {
+            return Ok((
+                answer,
+                if args["chatOnly"] == true || args["discussion"] == true {
+                    json!([])
+                } else {
+                    ops
+                },
+            ));
+        }
+        current["thread"] = task.result.lock().unwrap()["thread"].clone();
+        if !current["thread"].is_string() {
+            return Err("Claude did not preserve the attachment conversation".into());
+        }
+    }
+}
+fn run_batch(
+    task: &Task,
+    args: &Value,
+    batch: Group,
+    scope: Option<&References>,
+) -> Result<(String, Value), String> {
     let exe = executable().ok_or("Claude Code unavailable")?;
     if auth(&exe)?["loggedIn"] != true {
         return Err("Sign into Claude Code first".into());
@@ -62,7 +99,7 @@ pub fn infer(task: &Task, args: &Value) -> Result<(String, Value), String> {
         "--permission-mode",
         "dontAsk",
         "--system-prompt",
-        operations::INSTRUCTIONS,
+        &format!("{}\n{}", operations::INSTRUCTIONS, references::POLICY),
         "--json-schema",
         &operations::schema().to_string(),
     ]);
@@ -76,7 +113,7 @@ pub fn infer(task: &Task, args: &Value) -> Result<(String, Value), String> {
         cmd.args(["--resume", &id]);
     }
     let mut content = vec![];
-    for item in editor_input(args)? {
+    for item in editor_input(args)?.into_iter().chain(batch.inputs) {
         if let Some(image) = item["path"].as_str() {
             let bytes = fs::read(image).map_err(|_| "Image unavailable")?;
             let mime = if bytes.starts_with(b"\x89PNG") {
@@ -89,11 +126,25 @@ pub fn infer(task: &Task, args: &Value) -> Result<(String, Value), String> {
                 return Err("Invalid image".into());
             };
             content.push(json!({"type":"image","source":{"type":"base64","media_type":mime,"data":STANDARD.encode(bytes)}}));
+        } else if let Some(url) = item["url"].as_str() {
+            let (mime, body) = url
+                .strip_prefix("data:")
+                .and_then(|s| s.split_once(";base64,"))
+                .ok_or("Invalid preview")?;
+            if !matches!(mime, "image/png" | "image/jpeg" | "image/webp") {
+                return Err("Invalid image encoding".into());
+            }
+            content.push(
+                json!({"type":"image","source":{"type":"base64","media_type":mime,"data":body}}),
+            );
         } else {
             content.push(json!({"type":"text","text":item["text"]}))
         }
     }
     task.check()?;
+    if let Some(source) = scope {
+        source.verify()?;
+    }
     let mut client = Process::start(&mut cmd)?;
     client.send(json!({"type":"user","message":{"role":"user","content":content}}))?;
     let deadline = Instant::now() + Duration::from_secs(1800);
@@ -116,7 +167,9 @@ pub fn infer(task: &Task, args: &Value) -> Result<(String, Value), String> {
                 fs::File::create_new(dir.join(&id)).map_err(|_| "Unable to bind Claude session")?;
             }
             task.set("thread", json!(id));
-            return operations::parse(&event["structured_output"].to_string());
+            let reply = operations::parse(&event["structured_output"].to_string())?;
+            task.record(&batch.receipts, batch.total);
+            return Ok(reply);
         }
     }
     Err("Claude Code timeout".into())
