@@ -91,7 +91,7 @@ Get-AuthenticodeSignature -FilePath $file | Select-Object Status, SignerCertific
 
 For release artifacts, generate the checksum file **after** any signing step. A fresh build can differ from an earlier binary even at the same application version. Verify the installer and the individual installed resources. In the R11 baseline, RC6 and RC6H2 used the same desktop executable with different Blender bridge code.
 
-The standard 1.1 build uses [GitHub Releases](windows-updates.md). Keep `WB_UPDATE_ENDPOINT` and `WB_UPDATE_PUBKEY` unset for that build. Confirm the stable tag, exact installer name and companion checksum before distribution.
+The standard 1.2 build uses [GitHub Releases](windows-updates.md). Keep `WB_UPDATE_ENDPOINT` and `WB_UPDATE_PUBKEY` unset for that build. Confirm the stable tag, exact installer name and companion checksum before distribution.
 
 ## 4. Verify the installed application
 

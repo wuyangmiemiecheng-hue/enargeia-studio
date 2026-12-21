@@ -1,0 +1,76 @@
+name: Verify Windows release installer
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Candidate version without the v prefix
+        required: true
+        type: string
+      sha256:
+        description: Installer SHA-256 computed on the packaging host
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    if: github.ref == 'refs/heads/main' && github.repository == 'wuyangmiemiecheng-hue/enargeia-studio'
+    runs-on: windows-2022
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [clean, upgrade]
+    env:
+      CANDIDATE: ${{ inputs.version }}
+      EXPECTED: ${{ inputs.sha256 }}
+      START: ${{ matrix.start }}
+    steps:
+      - name: Fetch and verify the exact NSIS bundles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:CANDIDATE -notmatch '^\d+\.\d+\.\d+$' -or $env:EXPECTED -notmatch '^[a-fA-F0-9]{64}$') {
+            throw 'Expected a stable version and SHA-256'
+          }
+          function Get-VerifiedBundle([string]$Version, [string]$Digest) {
+            $name = "Enargeia_${Version}_x64-setup.exe"
+            gh release download "v$Version" -R $env:GITHUB_REPOSITORY --pattern $name
+            if ($LASTEXITCODE -ne 0) { throw "Download failed for $Version" }
+            $actual = (Get-FileHash -LiteralPath $name -Algorithm SHA256).Hash
+            if ($actual -ne $Digest) { throw "Unexpected installer digest for $Version" }
+            Write-Output "$name $actual"
+          }
+          if ($env:START -eq 'upgrade') {
+            Get-VerifiedBundle '1.1.0' 'dd6fb10e19a9c4dd7de76f1862ed0789daca6a5c478fbdf0c229a0d9b51c9892'
+          }
+          Get-VerifiedBundle $env:CANDIDATE $env:EXPECTED
+      - name: Check the unmodified per-user installation on a disposable runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Enargeia'
+          $dir = Join-Path $env:LOCALAPPDATA 'Enargeia'
+          if ((Test-Path -LiteralPath $key) -or (Test-Path -LiteralPath $dir)) { throw 'Runner already has Enargeia' }
+          function Install-Release([string]$Version) {
+            $bundle = Resolve-Path -LiteralPath "Enargeia_${Version}_x64-setup.exe"
+            $proc = Start-Process -FilePath $bundle.Path -ArgumentList '/S /NS' -WindowStyle Hidden -PassThru -Wait
+            if ($proc.ExitCode -ne 0) { throw "NSIS exit $($proc.ExitCode)" }
+            $reg = Get-ItemProperty -LiteralPath $key
+            $exe = Join-Path $dir 'enargeia.exe'
+            if ($reg.DisplayVersion -ne $Version -or $reg.InstallLocation.Trim('"') -ne $dir -or
+                (Get-Item -LiteralPath $exe).VersionInfo.ProductVersion -ne $Version) {
+              throw 'Unexpected Windows registration or product version'
+            }
+            foreach ($asset in 'enargeia.exe','Kitchen-A.blend','worker.py','addon\bridge.py','THIRD-PARTY-INVENTORY.json','uninstall.exe') {
+              $digest = (Get-FileHash -LiteralPath (Join-Path $dir $asset) -Algorithm SHA256).Hash
+              Write-Output "$Version $asset $digest"
+            }
+          }
+          if ($env:START -eq 'upgrade') { Install-Release '1.1.0' }
+          Install-Release $env:CANDIDATE
+
