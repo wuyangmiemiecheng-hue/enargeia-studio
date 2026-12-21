@@ -60,7 +60,7 @@ describe('draft lifecycle at the workbench RPC boundary', () => {
     wb.doc.sessions.push(other)
     wb.update({ active: other.id })
     await batch
-    expect(calls('persist')).toHaveLength(1)
+    expect(calls('persist')).toHaveLength(2)
     expect(JSON.stringify(calls('persist'))).not.toContain('C:/local')
     expect(calls('ref_import').map((a) => a.session)).toEqual(Array(3).fill(original.id))
     expect(original.assets.map((a) => a.reference?.state)).toEqual(['ready', 'failed', 'ready', 'cancelled'])

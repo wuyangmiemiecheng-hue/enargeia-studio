@@ -73,6 +73,7 @@ class Workbench {
   }
   referenceWrites = 0
   refMember?: string
+  refDetail?: string
   private restoreChats() {
     for (const chat of this.doc.sessions) {
       for (const a of chat.assets) {
@@ -319,11 +320,17 @@ class Workbench {
   update(p: Partial<Doc> = {}) {
     if (p.active && p.active !== this.doc.active) this.comparison = undefined
     Object.assign(this.doc, p)
+    // Foreground reads are bound to the persisted active session. Queue
+    // its change before rendering a new session's thumbnails.
+    if (p.active) run(this.flush())
     render()
-    if (this.chatProject) {
+    if (!p.active && this.chatProject) {
       window.clearTimeout(this.debounce)
       this.debounce = window.setTimeout(() => run(this.flush()), 300)
     }
+  }
+  get persisted() {
+    return this.persisting
   }
   flush() {
     window.clearTimeout(this.debounce)

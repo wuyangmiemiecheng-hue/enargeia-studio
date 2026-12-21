@@ -7,7 +7,8 @@ import { getCurrentWindow } from '@tauri-apps/api/window'
 import { GlassActionButton as Action, GlassTabs } from '@/components/liquid-glass'
 import { I, IB, Drop, blue, B, clamp, type Glyph } from './ui'
 import { appTitle, t, wb, useWorkbench, run, render, rpc } from './core'
-import { files, capture } from './assets'
+import { files } from './references'
+import { capture } from './assets'
 import { Viewport } from './Viewport'
 import Timeline from './Timeline'
 import { Dialogs } from './Dialogs'
@@ -268,17 +269,24 @@ function App() {
       }).finally(() => setStarting(false)),
     )
     const windowHandle = getCurrentWindow()
-    run(
-      windowHandle.onDragDropEvent((e) => {
-        if (e.payload.type === 'drop' && !wb.modal && !document.getElementById('bw-intro')) run(files(e.payload.paths))
-      }),
-    )
-    run(
-      windowHandle.onCloseRequested((e) => {
-        e.preventDefault()
-        requestWindowClose()
-      }),
-    )
+    // Use Tauri's native drop only. Register once and release asynchronous
+    // listeners even when a development remount occurs before registration.
+    let disposed = false
+    const cleanup: (() => void)[] = []
+    function track(pending: Promise<() => void>) {
+      run(pending.then(unlisten => {
+        if (disposed) unlisten()
+        else cleanup.push(unlisten)
+      }))
+    }
+    track(windowHandle.onDragDropEvent(e => {
+      if (e.payload.type === 'drop' && !disposed && !wb.modal && !document.getElementById('bw-intro'))
+        run(files(e.payload.paths))
+    }))
+    track(windowHandle.onCloseRequested(e => {
+      e.preventDefault()
+      if (!disposed) requestWindowClose()
+    }))
     const timer = setInterval(() => {
       if (wb.migration === 'idle' && !wb.pending && !wb.playing && !wb.writing && !wb.navigating) run(wb.refresh())
     }, 850)
@@ -289,6 +297,8 @@ function App() {
       if (wb.project || wb.activeJobs.length) run(loadJobs())
     }, 1500)
     return () => {
+      disposed = true
+      cleanup.forEach(unlisten => unlisten())
       clearIntro?.()
       clearInterval(timer)
       clearInterval(monitor)

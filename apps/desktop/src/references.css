@@ -1,0 +1,173 @@
+.ref-batch,
+.ref-batch > button:first-of-type,
+.attachment .ref-open,
+.ref-leaf,
+.ref-leaf button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ref-card,
+.ref-batch {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+.ref-card {
+  border: 1px solid var(--edge);
+  background: var(--wb-tint);
+}
+.ref-batch {
+  padding: 4px 7px;
+  font-size: 12px;
+}
+.ref-batch button,
+.ref-open:enabled,
+.ref-leaf button,
+.ref-sources button:enabled {
+  cursor: pointer;
+}
+.attachment .ref-open {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  border-radius: 7px;
+  text-align: left;
+  min-height: 32px;
+  padding: 2px;
+}
+.ref-open img,
+.ref-open svg {
+  flex-shrink: 0;
+}
+.ref-open svg,
+.ref-batch > button:first-of-type,
+.ref-sources button span {
+  color: var(--active);
+}
+.ref-open small,
+.ref-sources small,
+.ref-alert {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: var(--low);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.ref-alert {
+  width: 100%;
+  display: grid;
+  gap: 5px;
+  user-select: text;
+}
+.ref-open small.error,
+.ref-alert .error {
+  color: #ffb299;
+}
+.ref-batch input,
+.attachment input,
+.settings .ref-tree input[type='checkbox'] {
+  flex: none;
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--wb-color);
+}
+.ref-sources {
+  font-size: 12px;
+  color: var(--low);
+}
+.ref-sources progress {
+  max-width: 45%;
+  accent-color: var(--wb-color);
+}
+.ref-sources button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 5px 8px;
+  margin: 2px 0;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.ref-sources button:disabled {
+  opacity: 0.65;
+}
+.ref-grant p {
+  font-size: 13px;
+  margin: 5px 0;
+}
+.settings .ref-tree,
+.settings .ref-reader pre,
+.ref-sources > details {
+  flex-shrink: 0;
+  max-height: min(240px, 29vh);
+  overflow: auto;
+  scrollbar-width: thin;
+  border-radius: 12px;
+  padding: 8px;
+  background: var(--wb-tint);
+}
+.ref-tree details > div {
+  padding-left: 15px;
+}
+.ref-tree summary {
+  overflow-wrap: anywhere;
+}
+.ref-tree summary svg {
+  display: inline;
+}
+.ref-leaf {
+  margin: 3px;
+}
+.ref-leaf button {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+.ref-leaf button span:first-child,
+.ref-leaf button small {
+  font-variant-numeric: tabular-nums;
+  color: var(--low);
+  flex: none;
+}
+.ref-leaf button small {
+  margin-left: auto;
+}
+.ref-open:enabled:hover,
+.ref-leaf button:is(:hover, [aria-pressed='true']),
+.ref-sources button:enabled:hover {
+  background-color: var(--wb-glow);
+}
+.ref-reader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.settings .ref-reader pre {
+  user-select: text;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.ref-reader > button {
+  align-self: flex-start;
+}
+.ref-reader :is(label, input, small) {
+  font-size: 13px;
+}
+.settings .ref-reader input[type='number'] {
+  width: 97px;
+}
+.ref-reader audio,
+.ref-preview {
+  max-width: 100%;
+  align-self: center;
+}
+.ref-preview {
+  object-fit: contain;
+  max-height: 37vh;
+  border-radius: 10px;
+}

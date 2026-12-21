@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { GlassTabs } from '@/components/liquid-glass'
 import { wb, t, run, rpc } from './core'
 import { B, IB, F, clamp } from './ui'
-import { load, label, marked, goTo, attach, Thumb } from './assets'
+import { identity, attachImage } from './references'
+import { imageSource, label, marked, goTo, attach, Thumb } from './assets'
 import type { Attachment } from './types'
 type Mark = { kind: string; x: number; y: number; u: number; v: number; text: string }
 function draw(c: CanvasRenderingContext2D, img: HTMLImageElement, list: Mark[]) {
@@ -44,7 +45,7 @@ function draw(c: CanvasRenderingContext2D, img: HTMLImageElement, list: Mark[]) 
     c.stroke()
   }
 }
-function Annotate({ a, done }: { a: Attachment; done: () => void }) {
+export function Annotate({ a, done }: { a: Attachment; done: () => void }) {
   const [image, set] = useState<HTMLImageElement>()
   const [kind, choose] = useState('rect'),
     [text, write] = useState('')
@@ -55,7 +56,7 @@ function Annotate({ a, done }: { a: Attachment; done: () => void }) {
   useEffect(() => {
     let stale = false
     run(
-      load(a.path).then(async (src) => {
+      imageSource(a).then(async (src) => {
         const img = new Image()
         img.src = src
         await img.decode()
@@ -65,7 +66,7 @@ function Annotate({ a, done }: { a: Attachment; done: () => void }) {
     return () => {
       stale = true
     }
-  }, [a.path])
+  }, [a.path, a.reference?.refId])
   useEffect(() => {
     if (!image || !c.current) return
     draw(c.current.getContext('2d')!, image, draft ? [...list, draft] : list)
@@ -108,6 +109,11 @@ function Annotate({ a, done }: { a: Attachment; done: () => void }) {
     const project = wb.project,
       chat = wb.chat
     try {
+      if (a.reference) {
+        await attachImage('annotation.png', c.current.toDataURL('image/png'))
+        if (wb.modal === 'ref' && wb.attachment === a) wb.dialog()
+        return
+      }
       const update = await marked(a, c.current)
       if (wb.project !== project) return
       const index = chat.assets.indexOf(a)
@@ -165,17 +171,17 @@ function Annotate({ a, done }: { a: Attachment; done: () => void }) {
     </>
   )
 }
-export function AttachmentEditor({ a }: { a: Attachment }) {
+export function AttachmentEditor({ a, source }: { a: Attachment; source?: string }) {
   const [edit, mode] = useState(false)
   const attached = wb.chat.assets.includes(a)
   const [against, compare] = useState<Attachment>()
   const available = [...wb.chat.assets, ...wb.chat.history.flatMap((m) => m.task.assets)].filter(
-    (b) => b.image && b.path !== a.path,
+    (b) => b.image && identity(b) !== identity(a),
   )
-  const unique = [...new Map(available.map((b) => [b.path, b])).values()]
+  const unique = [...new Map(available.map((b) => [identity(b), b])).values()]
   return (
     <>
-      <b>{label(a)}</b>
+      {!a.reference && <b>{label(a)}</b>}
       {edit ? (
         <Annotate a={a} done={() => mode(false)} />
       ) : (
@@ -184,7 +190,9 @@ export function AttachmentEditor({ a }: { a: Attachment }) {
             <div className="row justify-center gap-2">
               {[a, against].map((file, i) =>
                 file ? (
-                  <Thumb key={i} file={file} className="max-h-[44vh] min-w-0 object-contain rounded-xl" />
+                  i === 0 && source
+                    ? <img key={i} alt={file.name} src={source} className="max-h-[44vh] min-w-0 object-contain rounded-xl" />
+                    : <Thumb key={i} file={file} className="max-h-[44vh] min-w-0 object-contain rounded-xl" />
                 ) : null,
               )}
             </div>
@@ -211,7 +219,7 @@ export function AttachmentEditor({ a }: { a: Attachment }) {
                 {t('下一张', 'Next')}
               </B>
             )}
-            {!attached && (
+            {!attached && !a.reference && (
               <B
                 click={() => {
                   attach({ ...a })

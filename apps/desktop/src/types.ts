@@ -64,6 +64,7 @@ export type ManagedReference = {
   excluded: string[]
 }
 export type ReferenceRead = {
+  file?: number
   refId: string
   member: string
   name: string
@@ -259,7 +260,6 @@ export type Dialog =
   | 'exit'
   | 'queue'
   | 'poses'
-  | 'video'
   | 'recent'
   | 'objects'
   | 'camera'

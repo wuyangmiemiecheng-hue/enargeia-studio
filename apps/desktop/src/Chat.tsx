@@ -9,10 +9,12 @@ import {
 } from '@/components/liquid-glass/glass-popover'
 import { B, IB, I, slate, Drop } from './ui'
 import { t, wb, run, newChat } from './core'
-import { capture, files, paste, Thumb, label, preview } from './assets'
+import { capture } from './assets'
+import { AddMenu, AttachmentList, SendScope, Sources } from './ReferenceCards'
+import { discard, paste } from './references'
 import { confirmation, pending, submit, request, resume, stop, isPaused, isStopping, sameFrame,
-  canExpand, toggleExpansion, toggleDiscussion, selectionIds } from './agent'
-import type { Attachment, Chat as Session, Draft, Stage } from './types'
+  canExpand, toggleExpansion, toggleDiscussion, selectionIds, reused, toggleReuse } from './agent'
+import type { Chat as Session, Draft, Stage } from './types'
 function phase(stage: Stage) {
   const phases: Record<Stage, string> = {
     preparing: t('准备中', 'Preparing'),
@@ -28,68 +30,6 @@ function phase(stage: Stage) {
     uncertain: t('待核对', 'Needs review'),
   }
   return phases[stage]
-}
-const roles = ['reference', 'primary', 'detail', 'start', 'via', 'end', 'view']
-function roleNames() {
-  return [
-    t('参考', 'Reference'),
-    t('主图', 'Primary'),
-    t('补充', 'Detail'),
-    t('首帧', 'Start'),
-    t('中间', 'Via'),
-    t('尾帧', 'End'),
-    t('视图', 'View'),
-  ]
-}
-function Chip({ file, i, edit = false }: { file: Attachment; i: number; edit?: boolean }) {
-  const list = wb.chat.assets
-  const duplicate = !file.frame && file.hash && list.some(other => other.name === file.name && file.hash !== other.hash)
-  const display = label(file) + (duplicate ? ' · ' + file.hash!.slice(0, 8) : '')
-  return (
-    <div className="attachment">
-      <div
-        role="link"
-        className="row gap-2 min-w-0 cursor-pointer"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') preview(file)
-        }}
-        onClick={() => preview(file)}
-      >
-        <Thumb file={file} />
-        <span className="truncate" title={display}>
-          {display}
-        </span>
-      </div>
-      {edit ? (
-        <>
-          <Drop
-            label={roleNames()[roles.indexOf(file.role)] || file.role}
-            items={[...roleNames(), t('上移', 'Move up'), t('下移', 'Move down')]}
-            choose={(index) => {
-              if (index < roles.length) file.role = roles[index]
-              else {
-                const j = i + (index === roles.length ? -1 : 1)
-                if (list[j]) [list[i], list[j]] = [list[j], list[i]]
-              }
-              wb.update()
-            }}
-          />
-          <IB
-            small
-            n="cross"
-            label={t('移除引用', 'Remove attachment')}
-            onClick={() => {
-              list.splice(i, 1)
-              wb.update()
-            }}
-          />
-        </>
-      ) : (
-        <small>{roleNames()[roles.indexOf(file.role)]}</small>
-      )}
-    </div>
-  )
 }
 export function sendKey(e: Pick<KeyboardEvent, 'key' | 'shiftKey' | 'isComposing' | 'keyCode'>) {
   return e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229
@@ -142,6 +82,8 @@ export function Chat() {
     q = wb.doc.queue
   const scroll = useRef<HTMLDivElement>(null),
     input = useRef<HTMLTextAreaElement>(null)
+  const pasteFallback = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(pasteFallback.current), [])
   const send = () => {
     try {
       request()
@@ -201,9 +143,7 @@ export function Chat() {
         )}
         {c.history.map(({ task, reply, result, before, after, stage, outcome }) => (
           <section key={task.id} data-stage={stage}>
-            {task.assets.map((a, i) => (
-              <Chip key={i} i={i} file={a} />
-            ))}
+            <AttachmentList assets={task.assets} reply={reply} />
             {task.text && <div className="bubble">{task.text}</div>}
             {task.scene?.selected && !task.assets.some(a => a.selected) && (
               <small className="wrap-anywhere">
@@ -238,6 +178,7 @@ export function Chat() {
             ) : (
               <p className="whitespace-pre-wrap wrap-anywhere">{reply?.text}</p>
             )}
+            <Sources assets={task.assets} reply={reply} />
             {!!reply?.events?.length && (
               <details>
                 <summary>{t('工具日志', 'Tool log')}</summary>
@@ -292,9 +233,7 @@ export function Chat() {
       )}
       <div className="composer">
         <div className="draft-assets">
-          {c.assets.map((a, i) => (
-            <Chip key={a.path + i} i={i} file={a} edit />
-          ))}
+          <AttachmentList key={c.id} assets={c.assets} edit />
         </div>
         <textarea
           ref={input}
@@ -311,26 +250,28 @@ export function Chat() {
             wb.update()
           }}
           onKeyDown={(e) => {
+            // Some versions of WebView2 emit no DOM paste for Explorer
+            // folders. A real paste event supersedes this one-shot fallback.
+            if (e.ctrlKey && !e.altKey && !e.nativeEvent.isComposing && e.key.toLowerCase() === 'v') {
+              if (e.repeat) { e.preventDefault(); return }
+              window.clearTimeout(pasteFallback.current)
+              pasteFallback.current = window.setTimeout(() => run(paste([], c)), 100)
+            }
             if (sendKey(e.nativeEvent)) {
               e.preventDefault()
               send()
             }
           }}
           onPaste={(e) => {
+            window.clearTimeout(pasteFallback.current)
             const f = Array.from(e.clipboardData.files)
-            if (f.length) {
-              e.preventDefault()
-              run(paste(f))
-            }
+            if (!f.length && e.clipboardData.getData('text/plain')) return
+            e.preventDefault()
+            run(paste(f, c))
           }}
         />
         <div className="row gap-2">
-          <IB
-            n="plus"
-            label={t('添加素材', 'Add files')}
-            disabled={!wb.project}
-            onClick={() => run(files())}
-          />
+          <AddMenu />
           <Pop>
             <Trigger>
               {c.agent === 'claude' ? 'Claude' : 'Codex'}
@@ -546,6 +487,7 @@ export function ChatDialog() {
                 label={t('移除', 'Remove')}
                 onClick={() => {
                   d.queue.splice(i, 1)
+                  discard(q.assets)
                   wb.update()
                 }}
               />
@@ -606,13 +548,11 @@ export function ChatDialog() {
                 </div>
               )}
               <div className="row flex-wrap gap-2">
-                {pending.agent === 'codex' && (
-                  <B small click={toggleDiscussion}>
+                <B small click={toggleDiscussion}>
                     {pending.discussion
                       ? t('仅问答 · 切换为可提案', 'Read only · Enable proposals')
                       : t('切换为仅问答', 'Switch to discussion')}
-                  </B>
-                )}
+                </B>
                 {!pending.discussion && canExpand(pending) && (
                   <B small click={toggleExpansion}>
                     {pending.expandSelection
@@ -623,12 +563,11 @@ export function ChatDialog() {
               </div>
             </>
           )}
-          {pending.assets.map((v, i) => (
-            <small key={i}>
-              {label(v)} · {v.role} · {v.image ? t('图片', 'Image') : t('文本', 'Text')}
-              {v.hash && ' · ' + v.hash.slice(0, 8)}
-            </small>
-          ))}
+          {!!reused.length && <label className="row gap-2">
+            <input type="checkbox" checked={pending.assets.some(a => a.reference)} onChange={toggleReuse}/>
+            {t('本次也允许读取上次附件','Also allow access to previous attachments')} · {reused.length}
+          </label>}
+          <SendScope assets={pending.assets}/>
           <details>
             <summary>
               {pending.scene

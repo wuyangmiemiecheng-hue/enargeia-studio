@@ -14,7 +14,8 @@ import { Updates } from './Updates'
 import { NewProject, Storage, PathText, size } from './Storage'
 import { B, IB } from './ui'
 import { wb, t, run, rpc, render } from './core'
-import { files, videoPath, preview, goTo, Thumb, comparisonLabel } from './assets'
+import { ReferenceInspector } from './ReferenceInspector'
+import { preview, goTo, Thumb, comparisonLabel } from './assets'
 import { shade, keys, names } from './Viewport'
 import type { Dialog as Kind, Prefs } from './types'
 function Language() {
@@ -367,29 +368,9 @@ function Contents({ kind }: { kind: Kind }) {
         t('缺少同一构图的两次留图。', 'No matching captures available.')
       )
     case 'ref':
-      return a ? <AttachmentEditor a={a} /> : null
+      return a?.reference ? <ReferenceInspector file={a} /> : a ? <AttachmentEditor a={a} /> : null
     case 'recoveries':
       return <Recovery />
-    case 'video':
-      return (
-        <>
-          <small>{videoPath}</small>
-          <label>
-            {t('抽帧时间（秒）', 'Time (seconds)')}{' '}
-            <input type="number" min="0" step=".01" value={input} onChange={(e) => set(e.target.value)} />
-          </label>
-          <B
-            primary
-            disabled={Number(input) < 0}
-            click={() => {
-              wb.dialog()
-              run(files([videoPath], Number(input)))
-            }}
-          >
-            {t('抽取并预览', 'Extract frame')}
-          </B>
-        </>
-      )
   }
 }
 export function Dialogs() {
@@ -408,7 +389,6 @@ export function Dialogs() {
     exit: t('离开工程', 'Leave project'),
     queue: t('任务队列', 'Task queue'),
     poses: t('机位记录', 'Poses'),
-    video: t('参考视频', 'Reference video'),
     recoveries: t('恢复点', 'Recovery points'),
     recent: t('最近项目', 'Recent projects'),
     objects: t('对象列表', 'Objects'),

@@ -73,6 +73,7 @@ export function validate(task: Task, s?: Scene | null) {
     if (locked && !same(locked.material, matches[0].material))
       throw t('目标材质已变化，请重新核对', 'The target material changed. Review again.')
   }
+  let selectedItems = 0
   for (const a of task.assets) {
     const ref = a.reference
     if (ref) {
@@ -82,6 +83,9 @@ export function validate(task: Task, s?: Scene | null) {
         throw a.name + ' · ' + (['queued','importing','changing'].includes(ref.state)
           ? t('附件处理中，请完成后再发送', 'Wait for attachments to finish before sending')
           : t('请重试、重新定位或移除附件', 'Retry, locate or remove this attachment'))
+      if (!ref.count) throw a.name + ' · ' + t('空分组，请移除或选择其他文件', 'Empty group. Remove it or choose other files.')
+      selectedItems += ref.count - ref.excluded.length
+      if (selectedItems > 4096) throw t('每轮最多选择 4096 项，请分批发送。','Choose up to 4096 items per message.')
       if (!ready(ref)) throw a.name + ' · ' + t('请勾选要发送的内容，或移除附件', 'Choose items to send or remove this attachment')
       continue
     }

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { open } from '@tauri-apps/plugin-dialog'
+import { identity, inspect, ready } from './references'
 import { rpc, t, wb, render, run } from './core'
 import { F } from './ui'
-import type { Attachment, Chat, View, Pose } from './types'
+import type { Attachment, View, Pose } from './types'
 type FileResult = { path: string; name: string; hash: string; dataUrl?: string; text?: string }
 const cache = new Map<string, Promise<string>>()
 export function load(path: string) {
@@ -13,21 +13,31 @@ export function load(path: string) {
   task.catch(() => cache.delete(path))
   return task
 }
+export async function imageSource(file: Attachment, thumb = false) {
+  if (!file.reference) return load(file.path)
+  const ref = file.reference
+  if (ready(ref) && ref.project === wb.chatProject && ref.session === wb.chat.id) {
+    const result = await inspect<{ dataUrl?: string }>(ref, 'ref_read', { mode: 'preview', thumb })
+    if (result.dataUrl) return result.dataUrl
+  }
+  throw t('图像预览不可用', 'Image preview unavailable')
+}
 export function Thumb({ file, className }: { file: Attachment; className?: string }) {
   const [state, set] = useState<{ path: string; src: string }>()
   useEffect(() => {
     let stale = false
+    const key = identity(file)
     if (file.image)
-      load(file.path).then(
-        (src) => !stale && set({ path: file.path, src }),
-        () => !stale && set({ path: file.path, src: '' }),
+      imageSource(file, !className).then(
+        (src) => !stale && set({ path: key, src }),
+        () => !stale && set({ path: key, src: '' }),
       )
     return () => {
       stale = true
     }
-  }, [file.path, file.image])
+  }, [file.path, file.image, file.reference?.refId])
   if (!file.image) return <span className="mono">FILE</span>
-  if (!state || state.path !== file.path) return <span>…</span>
+  if (!state || state.path !== identity(file)) return <span>…</span>
   return state.src ? (
     <img className={className} src={state.src} alt={file.name} />
   ) : (
@@ -44,7 +54,9 @@ export function label(a: Attachment) {
 export function comparisonLabel(source: Attachment, frame: Attachment) {
   return label({ ...frame, name: source.name })
 }
-export function preview(a: Attachment) {
+export function preview(a: Attachment, member?: string, detail?: string) {
+  wb.refDetail = detail
+  wb.refMember = member
   wb.attachment = a
   wb.dialog('ref')
 }
@@ -52,63 +64,9 @@ export function attach(a: Attachment, chat = wb.chat) {
   chat.assets.push(a)
   wb.update({ hide: false })
 }
-function addFile(file: FileResult, chat: Chat, time?: number) {
-  const { dataUrl, ...info } = file
-  if (dataUrl) {
-    cache.set(file.path, Promise.resolve(dataUrl))
-    if (cache.size > 24) cache.delete(cache.keys().next().value!)
-  }
-  attach({ ...info, role: 'reference', image: !!dataUrl || /\.(?:png|jpe?g|webp)$/i.test(info.path), time }, chat)
-}
 export function assertProject() {
   if (!wb.project || wb.pending) throw t('请先打开工程', 'Open a project first')
   return wb.project.id
-}
-export let videoPath = ''
-export async function files(paths?: string[], time?: number) {
-  const key = assertProject(),
-    chat = wb.chat
-  const input = paths || (await open({ multiple: true })) || []
-  const failed: string[] = []
-  let video = ''
-  for (const path of input) {
-    if (key !== wb.project?.id) return
-    if (/\.(mov|mp4|webm|mkv|avi|m4v)$/i.test(path) && time == null) {
-      if (!video) video = path
-      else failed.push((path.split(/[\\/]/).pop() || path) + t(' · 请逐个提取视频帧', ' · Extract one video at a time'))
-      continue
-    }
-    try {
-      const result = await rpc<FileResult>('import', { path, time })
-      if (key === wb.project?.id) addFile(result, chat, time)
-    } catch (e) {
-      failed.push((path.split(/[\\/]/).pop() || path) + ' · ' + String(e))
-    }
-  }
-  if (key !== wb.project?.id) return
-  if (video && chat === wb.chat) {
-    videoPath = video
-    wb.dialog('video')
-  } else if (video) {
-    failed.push(t('会话已切换，请重新添加视频。', 'Chat changed. Add the video again.'))
-  }
-  if (failed.length) wb.note(failed.join(' · '))
-}
-export async function paste(list: File[]) {
-  const key = assertProject(),
-    chat = wb.chat
-  for (const image of list) {
-    if (!image.type.startsWith('image/')) throw t('请用文件选择器添加', 'Use the file picker')
-    const dataUrl = await new Promise<string>((resolve, reject) => {
-      const r = new FileReader()
-      r.onload = () => resolve(String(r.result))
-      r.onerror = () => reject(r.error)
-      r.readAsDataURL(image)
-    })
-    if (key !== wb.project?.id) return
-    const result = await rpc<FileResult>('import', { name: image.name, dataUrl })
-    if (key === wb.project?.id) addFile(result, chat)
-  }
 }
 export async function annotate(a: Attachment, box: number[]) {
   const img = new Image()

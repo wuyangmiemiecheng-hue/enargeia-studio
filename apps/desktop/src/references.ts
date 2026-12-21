@@ -29,7 +29,30 @@ export const scope = ({ project, session, refId }: ManagedReference) => ({ proje
 export const identity = (file: Attachment) => file.reference?.refId || file.path
 
 export function ready(ref: ManagedReference) {
-  return ref.state === 'ready' && ref.count !== undefined && (!ref.count || ref.excluded.length < ref.count)
+  return ref.state === 'ready' && ref.count !== undefined && ref.excluded.length < ref.count
+}
+
+// A history switch may schedule several thumbnails at once. Bound concurrent
+// decodes independently of imports, and verify the active chat after waiting.
+let readers = 0
+const readQueue: (() => void)[] = []
+export async function inspect<T>(
+  ref: ManagedReference,
+  action: 'ref_list' | 'ref_read',
+  args: Record<string, unknown>,
+) {
+  if (readers >= 2) await new Promise<void>((resolve) => readQueue.push(resolve))
+  else readers++
+  try {
+    await wb.persisted
+    if (ref.session !== wb.chat.id || ref.project !== wb.chatProject || ref.state !== 'ready')
+      throw t('附件不可用，请核对会话或重试', 'Attachment unavailable. Check the chat or retry.')
+    return await rpc<T>(action, { ...args, ...scope(ref) })
+  } finally {
+    const next = readQueue.shift()
+    if (next) next()
+    else readers--
+  }
 }
 
 function destination(): Destination {
@@ -219,12 +242,28 @@ export async function retry(file: Attachment, relocate = false, directory = fals
   if (!source) return
   check(target)
   const i = target.chat.assets.indexOf(file)
-  if (i === -1 || old !== file.reference || !['cancelled', 'failed', 'revoked'].includes(old.state)) return
+  if (
+    i === -1 ||
+    old !== file.reference ||
+    (old.state === 'ready' ? !relocate : !['cancelled', 'failed', 'revoked'].includes(old.state))
+  )
+    return
   const next = placeholder(source, target)
   next.role = file.role
-  target.chat.assets[i] = next
+  // Keep a previously usable grant until replacement has succeeded.
+  const replacing = old.state === 'ready'
+  if (replacing) target.chat.assets.splice(i + 1, 0, next)
+  else target.chat.assets[i] = next
   wb.update()
   await importOne(next, wb.flush())
+  if (replacing && next.reference?.state === 'ready' && target.chat.assets.includes(next)) {
+    const oldIndex = target.chat.assets.indexOf(file)
+    if (oldIndex !== -1 && file.reference === old) {
+      target.chat.assets.splice(oldIndex, 1)
+      discard([file])
+      wb.update()
+    }
+  }
 }
 
 function shared(ref: ManagedReference) {
@@ -246,6 +285,7 @@ export async function selectMembers(file: Attachment, excluded: string[]) {
   wb.referenceWrites++
   wb.update()
   try {
+    await wb.persisted
     const result = await rpc<Manifest>(clone ? 'ref_clone' : 'ref_select', {
       ...scope(ref),
       excluded,
