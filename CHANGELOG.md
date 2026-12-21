@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+- Add [chat attachments](docs/chat-attachments.md) for ordinary local files, mixed selections, folders and archives. Drag, paste from Explorer or use the **+** menu. Review and exclude individual members, including same-named files in different folders.
+- Keep managed copies with the project or library. Reuse a selection from history, revoke a reference or retry a failed import without changing the original. The [privacy guide](docs/data-handling.md) explains which copies can remain.
+- Inspect text, PDF pages, Office content, images, media and stored scene data within the available decoder limits. Read raw bytes at a chosen offset even when no specialized reader is available.
+- Supply selected content to [agent clients](docs/agent-compatibility.md) in numbered batches. Review the file sources under each reply. Compatible new Codex threads can request additional reads. The optional Claude Code adapter uses prepared content and still needs live Windows verification.
+- Existing 1.1 installations can [check for updates](docs/windows-updates.md) from **Settings → About**. Back up projects and the library, verify the installer digest and run the installer manually.
+
 ## [1.1.0](https://github.com/wuyangmiemiecheng-hue/enargeia-studio/releases/tag/v1.1.0) · 2026-12-17
 
 - Check the latest stable Windows release from **Settings → About**. The default channel opens GitHub for manual download. Upgrade existing 1.0 installations manually.

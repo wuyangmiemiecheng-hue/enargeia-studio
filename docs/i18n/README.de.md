@@ -27,6 +27,14 @@ In der antiken griechischen Rhetorik bezeichnete [ἐνάργεια](https://ass
 
 <p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Aufnahme unter Windows mit Enargeia 1.1 · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Aufnahme unter Windows mit Enargeia 1.1 · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
+### 1.2 · Drehvorgaben mit Referenzdateien abgleichen
+
+Ziehe einen Ordner oder ein ZIP-Archiv in den Chat, füge im Explorer kopierte Dateien mit **Strg+V** ein oder wähle über **+** mehrere Dateien aus. Klappe die Gruppe auf und prüfe, welche Dateien der Agent lesen darf. Du kannst schon vor dem Öffnen von Blender Fragen zum Material stellen.
+
+> Vergleiche die Brennweiten in `A/notes.txt` und `B/notes.txt`. Welche stimmt mit der Einstellungsliste überein? Nenne beide relativen Pfade und die verwendete Tabellenzeile.
+
+Prüfe die Quellen unter der Antwort. Eine Vorschau oder ein Auszug kann nur einen Teil der Datei zeigen. Bei unbekannten Binärformaten kannst du einen bestimmten Bytebereich anfordern. [Dateiformate, Datenschutz und Grenzen](../chat-attachments.md)
+
 ### 01 · Raum grob modellieren
 
 Öffne das Beispiel Kitchen-A und gehe in Animation zu Bild 60. Vergleiche die freie Ansicht mit dem Bildausschnitt der Kamera. Dafür ist kein Modellaufruf nötig.

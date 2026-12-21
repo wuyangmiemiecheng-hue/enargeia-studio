@@ -31,6 +31,14 @@ At send time, the desktop captures the project, scene revision, active camera, s
 
 Enargeia records the [chosen client](agent-compatibility.md) with a local conversation. The Claude Code adapter checks a UUID session marker before resuming the CLI. The Codex adapter binds a conversation to a thread, account and working directory. A follow-up resumes that binding. A deliberately new chat creates a separate thread. If ownership or the directory no longer matches, the local history remains available and the application can refuse the resume. The official client's project grouping and ordering are outside this binding.
 
+### Keep file access inside the chat
+
+The [reference store](../apps/desktop/src-tauri/src/references.rs) copies local files in blocks, hashes them and publishes the immutable copies under digest names in the existing flat asset directory. SQLite stores versioned manifests keyed by project, local chat and reference ID. An archive member name never serves as a destination path. The manifest retains the hierarchy, the per-file digest and the exclusion list. Library migration verifies the scratch chat's live copies alongside the index. Project migration uses the existing asset inventory.
+
+The [host](../apps/desktop/src-tauri/src/reference_bridge.rs) checks the selected members against the manifest before assigning file numbers for the turn. Each file number resolves to a specific member. A client can request content using that number on a compatible thread. It cannot specify a filesystem path. Reading raw bytes checks the digest of each touched block. Opening a file for a decoder checks its full digest.
+
+The [adapters](../packages/agents/src/references.rs) preserve file numbering across batches. Intermediate requests gather observations in the same conversation. A final response can propose an operation, subject to the existing scene and selection checks. See the [format and resource limits](chat-attachments.md).
+
 ### Why summarize the scene?
 
 A full object list can exceed the input budget before the user asks a question. The desktop prioritizes selected and named objects, budgets ordinary context to 128 objects and 96 KiB, and samples up to 17 poses along the motion path. The summary carries the total object count and a partial-list indication. A model should ask for a selection if it lacks the necessary object details.

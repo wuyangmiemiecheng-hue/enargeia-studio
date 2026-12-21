@@ -34,6 +34,12 @@ def main():
                 errors.append(f"{rel} must open with the Enargeia animation once")
             if "workflow-windows.mp4" in content or "/download/v1.0.0/" in content:
                 errors.append(f"{rel} has a superseded walkthrough or pinned release")
+            attachment_guide = (
+                "chat-attachments.zh-CN.md" if page.name == "README.zh-CN.md"
+                else "chat-attachments.md"
+            )
+            if not any(link.split("/")[-1] == attachment_guide for link in links):
+                errors.append(f"{rel} needs the 1.2 attachment guide")
             for asset in REQUIRED:
                 if not any(link.endswith("/" + asset) for link in links):
                     errors.append(f"{rel} needs {asset}")

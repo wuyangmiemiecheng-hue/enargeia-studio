@@ -27,6 +27,14 @@ Dans la rhétorique grecque antique, [ἐνάργεια](https://assets.cambridg
 
 <p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Capture d’Enargeia 1.1 sous Windows · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Capture d’Enargeia 1.1 sous Windows · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
+### 1.2 · Comparer les consignes de tournage aux documents de référence
+
+Glissez un dossier ou une archive ZIP dans la discussion, collez des fichiers depuis l’Explorateur avec **Ctrl+V** ou sélectionnez-en plusieurs avec **+**. Dépliez le groupe pour vérifier les fichiers que l’agent pourra lire. Vous pouvez poser vos questions avant même d’ouvrir Blender.
+
+> Compare les focales indiquées dans `A/notes.txt` et `B/notes.txt`. Laquelle correspond à la liste des plans ? Précise les deux chemins relatifs et la ligne du tableau que tu as consultée.
+
+Vérifiez les sources sous la réponse. Un aperçu ou un extrait peut ne couvrir qu’une partie du fichier. Pour un format binaire inconnu, demandez une plage d’octets. [Fichiers pris en charge, confidentialité et limites](../chat-attachments.md)
+
 ### 01 · Ébauchez les volumes de la pièce
 
 Ouvrez l’exemple Kitchen-A et passez à l’image 60 dans Animation. Comparez la vue générale et le cadrage de la caméra. Cette étape ne nécessite aucun appel au modèle.

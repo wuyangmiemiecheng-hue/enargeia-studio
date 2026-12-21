@@ -27,6 +27,14 @@
 
 <p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Enargeia 1.1 Windows 安装版实录 · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Enargeia 1.1 Windows 安装版实录 · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
+### 1.2 · 把任务书和参考素材放在一起核对
+
+把文件夹或 ZIP 拖进聊天框，在资源管理器复制文件后按 **Ctrl+V** 粘贴，或用 **＋** 多选文件。展开分组，核对允许 Agent 读取的内容。即使还没打开 Blender，也可以先讨论资料。
+
+> 比较 `A/notes.txt` 和 `B/notes.txt` 里的焦距。哪一个与分镜表一致？请注明各自的相对路径和参考的表格行。
+
+在回复下方查看文件来源。预览图或摘录可能只涵盖部分内容。遇到陌生的二进制格式，可以指定偏移量和字节数读取原始数据。[文件支持、隐私与限制](chat-attachments.zh-CN.md)
+
 ### 01 · 搭建空间
 
 先试已有镜头。打开 Kitchen-A 样例，切到「动画」，拖到第 60 帧，对照场景和摄影机构图。此步骤无需请求模型。

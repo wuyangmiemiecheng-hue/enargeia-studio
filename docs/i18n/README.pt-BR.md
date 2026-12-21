@@ -27,6 +27,14 @@ Na retórica da Grécia antiga, [ἐνάργεια](https://assets.cambridge.org
 
 <p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Captura do Enargeia 1.1 no Windows · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Captura do Enargeia 1.1 no Windows · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
+### 1.2 · Confira as instruções de filmagem com o material de referência
+
+Arraste uma pasta ou um ZIP para o chat, cole arquivos do Explorador de Arquivos com **Ctrl+V** ou selecione vários arquivos com **+**. Expanda o grupo e confira quais itens o agente pode ler. Você pode tirar dúvidas sobre o material antes de abrir o Blender.
+
+> Compare as distâncias focais em `A/notes.txt` e `B/notes.txt`. Qual delas corresponde à lista de planos? Indique os dois caminhos relativos e a linha da tabela que você consultou.
+
+Confira as fontes abaixo da resposta. Uma prévia ou um trecho pode mostrar apenas parte do arquivo. Para um formato binário desconhecido, peça um intervalo de bytes. [Arquivos compatíveis, privacidade e limites](../chat-attachments.md)
+
 ### 01 · Esboce os volumes do ambiente
 
 Abra o exemplo Kitchen-A e vá até o quadro 60 em Animation. Compare a vista geral com o enquadramento da câmera. Essa etapa dispensa o uso do modelo.

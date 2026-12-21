@@ -27,6 +27,14 @@
 
 <p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Enargeia 1.1 Windows 安裝版實錄 · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Enargeia 1.1 Windows 安裝版實錄 · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
+### 1.2 · 對照拍攝需求與參考素材
+
+將資料夾或 ZIP 拖進聊天室，在檔案總管複製檔案後按 **Ctrl+V** 貼上，或用 **＋** 選取多個檔案。展開群組，確認允許 AI 代理程式讀取的項目。開啟 Blender 之前，就能先討論這些資料。
+
+> 比較 `A/notes.txt` 和 `B/notes.txt` 記載的焦距。哪一個符合分鏡表？請列出各自的相對路徑，並註明引用了表中的哪一列。
+
+在回覆下方查看檔案來源。預覽圖或摘錄可能只涵蓋部分內容。若遇到陌生的二進位格式，可指定偏移量和位元組數來讀取原始資料。[支援的檔案、隱私與限制](../chat-attachments.md)
+
 ### 01 · 搭建空間
 
 先預覽現有鏡頭。開啟 Kitchen-A 範例，切到「動畫」，將時間軸拖至第 60 格，比對場景與攝影機構圖。此步驟無須呼叫模型。

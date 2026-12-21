@@ -17,6 +17,6 @@ The desktop checks metadata for an installer and its checksum file. You still ne
 
 ## Maintainers
 
-Use a stable tag such as `v1.1.0`. Upload `Enargeia_1.1.0_x64-setup.exe` and `Enargeia_1.1.0_x64-setup.exe.sha256` before publishing the draft. Compute the hash after any signing step. Confirm that the published release is the repository's latest stable release. Keep both assets available.
+Use a stable tag such as `v1.2.0`. Upload `Enargeia_1.2.0_x64-setup.exe` and `Enargeia_1.2.0_x64-setup.exe.sha256` before publishing the draft. Compute the hash after any signing step. Confirm that the published release is the repository's latest stable release. Keep both assets available.
 
 Leave `WB_UPDATE_ENDPOINT` and `WB_UPDATE_PUBKEY` unset for the public build. The separately configured [signed updater](https://v2.tauri.app/plugin/updater/) requires its own compatible manifest, key and signed artifacts. A GitHub release metadata response cannot be used as that manifest. See the [source](../packages/updater/src/github.rs) and [Windows build guide](build.md).

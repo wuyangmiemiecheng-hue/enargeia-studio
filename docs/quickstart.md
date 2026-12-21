@@ -15,7 +15,7 @@ Use Windows x64 with Microsoft Edge WebView2 Runtime. The historical **0.1.11 RC
 | Explore a scene | Install Blender separately. Locate its `blender.exe`. |
 | Ask questions or propose edits | Install and sign in to a [supported local agent](agent-compatibility.md). The two adapters have different account and discussion options. Choose an image-capable model for photos. |
 | Apply approved proposals | Use a dedicated Python environment with `mcp-for-blender==2.2.7`. Enargeia checks for the matching add-on 1.8 and protocol 15. |
-| Extract video frames or deliver H.264 | Put `ffmpeg.exe` and `ffprobe.exe` in the same folder. The encoder build needs `libx264` for video output. |
+| Extract video frames or deliver H.264 | Put `ffmpeg.exe` and `ffprobe.exe` in the same folder. For chat previews, both executables need the `fd` protocol. The encoder build needs `libx264` for video output. |
 
 Download the x64 installer and its matching `.exe.sha256` from the same trusted release. In PowerShell, open a folder containing just that installer and checksum, then check them before running anything.
 
@@ -49,10 +49,14 @@ if ($LASTEXITCODE -ne 0) { throw 'MCP installation failed' }
 $python
 ```
 
-1. Open the connection guide at launch. In 1.1, choose **Settings → Connections** to check again without leaving Settings. Save and close any open project before changing tool paths.
+1. Open the connection guide at launch. Choose **Settings → Connections** to check again without leaving Settings. Save and close any open project before changing tool paths.
 2. Select **Browse** to locate Blender. Use **Detect again** if you installed it while Enargeia was open.
 3. Expand **Setup and repair**. Choose **MCP environment** and select the `Scripts\python.exe` printed above. Select **Choose FFmpeg** and select `ffmpeg.exe`. Check the H.264 indicator.
 4. Select **Check connections**. Check your chosen agent and MCP separately. MCP can show **Installed** until a project is open. Choose **Try sample**, wait for Blender, then check again for **Connected**. Enargeia starts its own Blender session and handles the bridge.
+
+### Check the brief before you open a scene
+
+In chat, use **+ → Choose files** or **Choose folders**, paste from Explorer with **Ctrl+V**, or drag in a ZIP. Open the card and check the selected members. After sending, expand **File sources** below the reply and choose a file to inspect it. For a worked example, try [checking two lens notes against a shot list](chat-attachments.md).
 
 **Before sending a message**, review the attachments, scene summary and target in the confirmation window. Agent requests use your account allowance and can send project context to the model service. Discussion also sends context. Use materials you have permission to share.
 
@@ -62,7 +66,7 @@ $python
 
 **From a photo.** Choose **New project**, select a writable local parent folder and check the path shown under **New working copy**. To keep projects off your system drive, select a different drive here. Choose **Use as default folder** only if future projects should use it too.
 
-Open **Settings → Appearance** and keep **Ask before edits** selected. In chat, use **Add files** to attach a room photo. Replace the example dimension with a real measurement from your scene.
+Open **Settings → Appearance** and keep **Ask before edits** selected. In chat, use **+ → Choose files** to attach a room photo. Replace the example dimension with a real measurement from your scene.
 
 > Build a first-pass kitchen from this photo. The island is 2.0 m wide. Use separate, named objects for the walls, cabinet fronts, worktop and island. Add a camera matching the photo. Tell me which dimensions you estimated.
 

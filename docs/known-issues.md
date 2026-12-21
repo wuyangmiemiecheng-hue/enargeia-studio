@@ -2,6 +2,13 @@
 
 [Home](../README.md) · [Performance study](benchmarks/README.md) · [Roadmap](roadmap.md)
 
+## 1.2 attachment boundaries
+
+- A local copy, a successful preview and a correct answer are different checks. Follow the [file support table](chat-attachments.md) when interpreting source details. Verify OCR against the page and inspect the original scene before relying on extracted mesh bounds.
+- A long text may reach the model as excerpts. Search and request missing ranges where the client supports further reads. The optional Claude Code adapter does not offer the on-demand read tool and still needs an installed, signed-in Windows test.
+- Ordinary ZIP files have a built-in reader. Encrypted or ambiguous archives can remain excluded originals. The optional 7z and RAR path requires a local 7-Zip installation. Format support varies by decoder.
+- A revocation applies to the selected reference. It cannot recall content already sent. Review [what stays on disk](data-handling.md) before sharing a project or moving a library.
+
 ## 1.1 compatibility notes
 
 - The standard update checker looks up metadata and opens the [official release page](windows-updates.md) on request.

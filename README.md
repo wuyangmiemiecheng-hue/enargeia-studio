@@ -29,6 +29,14 @@ In ancient Greek rhetoric, [ἐνάργεια](https://assets.cambridge.org/9780
 
 [Explore the sample files](examples/kitchen/README.md) · [View the demos](docs/media/README.md)
 
+**Compare a brief with its references in 1.2**
+
+Drag a folder or ZIP into chat, paste files from Explorer with **Ctrl+V**, or choose several files with **+**. Open the group and check which items the agent may read. You can ask about the files before opening Blender.
+
+> Compare the focal lengths in `A/notes.txt` and `B/notes.txt`. Which one matches the shot list? Cite each path and the row you used.
+
+Check the sources below the reply. A preview or an excerpt may cover only part of a file. For an unfamiliar binary format, ask for a byte range. [File support, privacy and limits](docs/chat-attachments.md)
+
 **01　Block out the room**<br>
 Start with a copy or a blank project. Attach a reference and give the dimensions you know. Walk through the scene to check scale and depth. A single image leaves hidden surfaces uncertain.
 

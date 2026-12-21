@@ -27,6 +27,14 @@ En la retórica de la antigua Grecia, [ἐνάργεια](https://assets.cambrid
 
 <p align="center"><a href="../media/README.md"><img src="../media/workspace-overview.png" width="940" alt="Captura de Enargeia 1.1 en Windows · Kitchen-A · Shot.01 · F060 · 31 mm"></a><br><sub>Captura de Enargeia 1.1 en Windows · Kitchen-A · Shot.01 · F060 · 31 mm</sub></p>
 
+### 1.2 · Contrasta las instrucciones de rodaje con las referencias
+
+Arrastra una carpeta o un ZIP al chat, pega archivos del Explorador con **Ctrl+V** o selecciona varios con **+**. Despliega el grupo y revisa qué archivos puede leer el agente. Puedes consultar el material antes de abrir Blender.
+
+> Compara las distancias focales de `A/notes.txt` y `B/notes.txt`. ¿Cuál coincide con la lista de planos? Indica las dos rutas relativas y la fila que has consultado.
+
+Revisa las fuentes debajo de la respuesta. Una vista previa o un extracto puede abarcar solo parte del archivo. Para un formato binario desconocido, pide un intervalo de bytes. [Archivos compatibles, privacidad y límites](../chat-attachments.md)
+
 ### 01 · Traza los volúmenes de la habitación
 
 Abre el ejemplo Kitchen-A y ve al fotograma 60 en Animation. Compara la vista general con el encuadre de cámara. Puedes hacerlo sin enviar una solicitud al modelo.
