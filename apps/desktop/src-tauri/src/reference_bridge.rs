@@ -71,8 +71,7 @@ fn decode_scope(db: &Store, a: &V) -> Result<V> {
     if a["mode"] == "bytes" {
         return references::read_db(db, a);
     }
-    let (path, name) = references::resolve_db(db, a)?;
-    let mut v = decode::read(&path, &name, a)?;
+    let mut v = references::decoded(db, a, |path, name| decode::read(path, name, a))?;
     if a["page"].is_number() {
         v["page"] = a["page"].clone()
     }
@@ -316,6 +315,10 @@ mod tests {
         req["member"] = json!("1");
         let mut send = json!({"project":id,"session":chat,"references":[{"refId":req["refId"],"excluded":[]} ]});
         assert!(bind(app.db.clone(), &send)?.is_some());
+        references::decoded(&app.db, &req, |p, _| {
+            assert!(fs::OpenOptions::new().write(true).open(p).is_err());
+            Ok(())
+        })?;
         let raw = source_data(&app.db, &req, &json!({"initial":true}), "")?;
         assert_eq!(raw["partial"], true);
         assert!(s(&raw, "text").ends_with("final line"));

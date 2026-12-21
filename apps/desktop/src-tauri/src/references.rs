@@ -144,7 +144,19 @@ pub(crate) fn list_db(db: &Store, a: &V) -> Result<V> {
     Ok(result)
 }
 
-pub(crate) fn resolve_db(db: &Store, a: &V) -> Result<(PathBuf, String)> {
+#[cfg(test)]
+fn resolve_db(db: &Store, a: &V) -> Result<(PathBuf, String)> {
+    decoded(db, a, |p, name| Ok((p.to_owned(), name.to_owned())))
+}
+
+// Keep the read-only, share-read handle open until decoding finishes. A
+// decoder may reopen this path but another process cannot replace the blob
+// between digest verification and the last read.
+pub(crate) fn decoded<T>(
+    db: &Store,
+    a: &V,
+    read: impl FnOnce(&Path, &str) -> Result<T>,
+) -> Result<T> {
     let g = Grant::load(db, a)?;
     let item = g.member(a)?;
     let (path, mut file) = load_blob(db, &g.project, item)?;
@@ -153,7 +165,10 @@ pub(crate) fn resolve_db(db: &Store, a: &V) -> Result<(PathBuf, String)> {
     ensure!(format!("{:x}", hash.finalize()) == item.hash, "{CHANGED}");
     // Revocation during a long verification takes precedence.
     confirm(db, a, item)?;
-    Ok((path, item.name.clone()))
+    let result = read(&path, &item.name)?;
+    confirm(db, a, item)?;
+    drop(file);
+    Ok(result)
 }
 
 fn confirm(db: &Store, a: &V, m: &Member) -> Result<()> {
