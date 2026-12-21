@@ -10,6 +10,8 @@
       "cargo:mac v0.1.1",
       "cargo:siphasher v0.3.11",
       "cargo:siphasher v1.0.2",
+      "cargo:zune-core v0.4.12",
+      "cargo:zune-jpeg v0.4.21",
       "packaging:Rust v1.94.0"
     ]
   },
@@ -218,6 +220,18 @@
       "cargo:webview2-com v0.38.2",
       "cargo:webview2-com-macros v0.8.1",
       "cargo:webview2-com-sys v0.38.2"
+    ]
+  },
+  {
+    "file": "LICENSES/third-party/zune-image-COPYRIGHT.txt",
+    "sha256": "3d9796539a28548f73dcbca50b23c040b8f5b890acf5885baf0baeadfe89ba09",
+    "sources": [
+      "https://raw.githubusercontent.com/etemesi254/zune-image/f8fbb123d5ed04441e8324a555bfcda0cb1bd28f/LICENSE.md",
+      "https://raw.githubusercontent.com/etemesi254/zune-image/fa2c767a01d7d9373911d0bf63e0588553d67e0e/LICENSE.md"
+    ],
+    "packages": [
+      "cargo:zune-core v0.4.12",
+      "cargo:zune-jpeg v0.4.21"
     ]
   }
 ]

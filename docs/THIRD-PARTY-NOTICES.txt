@@ -13,7 +13,7 @@ https://static.crates.io/crates/dtoa-short/dtoa-short-0.3.5.crate
 https://static.crates.io/crates/option-ext/option-ext-0.2.0.crate
 https://static.crates.io/crates/selectors/selectors-0.24.0.crate
 
-fxhash 0.2.1, mac 0.1.1 and siphasher 0.3.11/1.0.2 use Apache-2.0.
+fxhash 0.2.1, mac 0.1.1 siphasher 0.3.11/1.0.2, zune-core 0.4.12 and zune-jpeg 0.4.21 use Apache-2.0.
 mac is by Jonathan Reem. brotli-decompressor 5.0.0 uses BSD-3-Clause.
 dunce 1.0.5 uses CC0-1.0. moxcms and pxfm use BSD-3-Clause.
 convert_case 0.4.0 credits David Purdum. Its package declares MIT and omits a
@@ -891,6 +891,8 @@ cargo:fxhash v0.2.1 / LICENSES/third-party/Apache-2.0.txt
 cargo:mac v0.1.1 / LICENSES/third-party/Apache-2.0.txt
 cargo:siphasher v0.3.11 / LICENSES/third-party/Apache-2.0.txt
 cargo:siphasher v1.0.2 / LICENSES/third-party/Apache-2.0.txt
+cargo:zune-core v0.4.12 / LICENSES/third-party/Apache-2.0.txt
+cargo:zune-jpeg v0.4.21 / LICENSES/third-party/Apache-2.0.txt
 packaging:Rust v1.94.0 / LICENSES/third-party/Apache-2.0.txt
 
 Apache License
@@ -16185,6 +16187,21 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ---------------------------------------------------------
+
+==============================================================================
+SHA256 3d9796539a28548f73dcbca50b23c040b8f5b890acf5885baf0baeadfe89ba09
+cargo:zune-core v0.4.12 / LICENSES/third-party/zune-image-COPYRIGHT.txt
+cargo:zune-jpeg v0.4.21 / LICENSES/third-party/zune-image-COPYRIGHT.txt
+
+Copyright (c) zune-image developers
+
+Licensed under the Apache License, Version 2.0
+<LICENSE-APACHE or
+http://www.apache.org/licenses/LICENSE-2.0> or the MIT
+license <LICENSE-MIT or http://opensource.org/licenses/MIT>,
+at your option. All files in the project carrying such
+notice may not be copied, modified, or distributed except
+according to those terms
 
 ==============================================================================
 SHA256 22152d68b13f0260c7e4f2f8d905a566db39c32f1c9933ac58fdbcd27c530e3d

@@ -10414,7 +10414,10 @@
         "MIT OR Apache-2.0 OR Zlib"
       ],
       "installed": true,
-      "notices": {},
+      "notices": {
+        "LICENSES/third-party/Apache-2.0.txt": "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179",
+        "LICENSES/third-party/zune-image-COPYRIGHT.txt": "3d9796539a28548f73dcbca50b23c040b8f5b890acf5885baf0baeadfe89ba09"
+      },
       "checksums": [
         "sha256:3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a"
       ]
@@ -10450,7 +10453,10 @@
         "MIT OR Apache-2.0 OR Zlib"
       ],
       "installed": true,
-      "notices": {},
+      "notices": {
+        "LICENSES/third-party/Apache-2.0.txt": "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179",
+        "LICENSES/third-party/zune-image-COPYRIGHT.txt": "3d9796539a28548f73dcbca50b23c040b8f5b890acf5885baf0baeadfe89ba09"
+      },
       "checksums": [
         "sha256:29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713"
       ]
@@ -14179,6 +14185,8 @@
         "cargo:mac v0.1.1",
         "cargo:siphasher v0.3.11",
         "cargo:siphasher v1.0.2",
+        "cargo:zune-core v0.4.12",
+        "cargo:zune-jpeg v0.4.21",
         "packaging:Rust v1.94.0"
       ],
       "notice": "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179"
@@ -14407,6 +14415,19 @@
         "cargo:webview2-com-sys v0.38.2"
       ],
       "notice": "008f1b11c6d18763126e46b92fe95de75dc318df884a0aaa795a54ea53ad7aa7"
+    },
+    {
+      "file": "LICENSES/third-party/zune-image-COPYRIGHT.txt",
+      "sha256": "3d9796539a28548f73dcbca50b23c040b8f5b890acf5885baf0baeadfe89ba09",
+      "sources": [
+        "https://raw.githubusercontent.com/etemesi254/zune-image/f8fbb123d5ed04441e8324a555bfcda0cb1bd28f/LICENSE.md",
+        "https://raw.githubusercontent.com/etemesi254/zune-image/fa2c767a01d7d9373911d0bf63e0588553d67e0e/LICENSE.md"
+      ],
+      "packages": [
+        "cargo:zune-core v0.4.12",
+        "cargo:zune-jpeg v0.4.21"
+      ],
+      "notice": "3d9796539a28548f73dcbca50b23c040b8f5b890acf5885baf0baeadfe89ba09"
     }
   ]
 }

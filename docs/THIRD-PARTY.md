@@ -3,14 +3,14 @@
 The original standalone desktop code uses the MIT license. The Blender Python API integration uses GPL-3.0-or-later. Third-party terms remain in force. See [licensing and credits](licensing.md).
 
 - [Inventory](THIRD-PARTY-INVENTORY.json) covers 750 distinct package records, including development, test, build and optional dependencies.
-- [Notices](THIRD-PARTY-NOTICES.txt) contains 351 distinct texts. Text hashes use UTF-8, LF line endings and trimmed outer whitespace.
+- [Notices](THIRD-PARTY-NOTICES.txt) contains 352 distinct texts. Text hashes use UTF-8, LF line endings and trimmed outer whitespace.
 - A version match indicates a locally available package. Its presence in this report does not establish that it ships in the installer.
 - Cargo license metadata comes from locally available matching crates. Missing metadata and multi-license choices require review.
 
 | Source | Locked or bundled | Matched locally | With notices | Unavailable locally |
 | --- | ---: | ---: | ---: | ---: |
 | npm | 213 | 132 | 132 | 81 |
-| cargo | 536 | 536 | 495 | 0 |
+| cargo | 536 | 536 | 497 | 0 |
 | vendored | 1 | 1 | 1 | 0 |
 
 ## Interface components
@@ -93,8 +93,6 @@ These records are part of the cross-platform locks. The list excludes matches wi
 | cargo | winapi-x86_64-pc-windows-gnu | 0.4.0 | MIT/Apache-2.0 |
 | cargo | wit-component | 0.244.0 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
 | cargo | wit-parser | 0.244.0 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
-| cargo | zune-core | 0.4.12 | MIT OR Apache-2.0 OR Zlib |
-| cargo | zune-jpeg | 0.4.21 | MIT OR Apache-2.0 OR Zlib |
 
 ## Scope and verification
 

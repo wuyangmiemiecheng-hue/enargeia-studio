@@ -105,7 +105,7 @@ def distribution_notes(rows):
         "The Cargo lockfiles give the SHA-256 checksum of each source archive.",
         *mpl_sources(rows),
         "",
-        "fxhash 0.2.1, mac 0.1.1 and siphasher 0.3.11/1.0.2 use Apache-2.0.",
+        "fxhash 0.2.1, mac 0.1.1 siphasher 0.3.11/1.0.2, zune-core 0.4.12 and zune-jpeg 0.4.21 use Apache-2.0.",
         "mac is by Jonathan Reem. brotli-decompressor 5.0.0 uses BSD-3-Clause.",
         "dunce 1.0.5 uses CC0-1.0. moxcms and pxfm use BSD-3-Clause.",
         "convert_case 0.4.0 credits David Purdum. Its package declares MIT and omits a",
