@@ -256,7 +256,8 @@ export function AttachmentList({ assets, edit, reply }: ListProps) {
                 <span className="block truncate">{display}</span>
                 {ref && (
                   <small className={failed ? 'error' : ''}>
-                    {[formatLabel(ref), status].filter(Boolean).join(' · ')}
+                    {formatLabel(ref)}{' '}
+                    <span className="ref-status">{status}</span>
                   </small>
                 )}
               </span>

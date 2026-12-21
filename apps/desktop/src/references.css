@@ -171,3 +171,23 @@
   max-height: 37vh;
   border-radius: 10px;
 }
+
+/* Preserve the whole reference board including the outermost color swatches. */
+.ref-card .ref-open img {
+  object-fit: contain;
+  background: var(--sink);
+}
+.ref-open .ref-status {
+  display: inline-block;
+  max-width: 100%;
+}
+.ref-original {
+  max-height: 44vh;
+  width: 100%;
+  overflow: auto;
+  border-radius: 10px;
+}
+.ref-original img {
+  max-width: none;
+  margin-inline: auto;
+}

@@ -195,3 +195,22 @@ it.each(['en', 'zh-CN'] as const)(
     expect(wb.modal).toBe('ref')
   },
 )
+
+it('requests original encoding only when explicitly selected', async () => {
+  const file = fixture('board.png')
+  wb.chat.assets = [file]
+  call.mockImplementation(async (_cmd, request) => {
+    const { action } = request as Input
+    if (action === 'ref_list') return { items: [{ id: '1', name: 'board.png', format: 'png', size: 4 }] }
+    if (action === 'ref_read')
+      return { format: 'png', dataUrl: 'data:image/png;base64,AA==', originalAvailable: true, original: true }
+    return null
+  })
+  const ui = render(<Inspector file={file} />)
+  const original = await ui.findByRole('button', { name: 'Original' })
+  await waitFor(() => expect((original as HTMLButtonElement).disabled).toBe(false))
+  expect(calls('ref_read').map((a) => a.mode)).toEqual(['preview'])
+  fireEvent.click(original)
+  expect(await ui.findByLabelText('Original image')).toBeTruthy()
+  expect(calls('ref_read').map((a) => a.mode)).toEqual(['preview', 'original'])
+})

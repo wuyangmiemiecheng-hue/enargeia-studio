@@ -135,8 +135,8 @@ export function Chat() {
           <div className="chat-empty">
             <p>
               {t(
-                '拖入空间照片，告诉我你想还原什么',
-                'Drop a photo and describe the space you want to recreate.',
+                '拖入文件、文件夹或压缩包，告诉我你想完成什么',
+                'Drop files, folders or archives and describe your task.',
               )}
             </p>
           </div>

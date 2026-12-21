@@ -17,7 +17,7 @@ import { formatLabel, sizeLabel } from './ReferenceCards'
 import type { Attachment, ManagedReference } from './types'
 
 type ReadRequest = {
-  mode: 'preview' | 'search' | 'text' | 'bytes'
+  mode: 'preview' | 'original' | 'search' | 'text' | 'bytes'
   offset?: number
   limit?: number
   page?: number
@@ -38,6 +38,8 @@ type ReadResult = {
   pages?: number
   page?: number
   partial?: boolean
+  originalAvailable?: boolean
+  original?: boolean
   time?: number
   nextOffset?: number
 }
@@ -82,6 +84,8 @@ function Reader({ file, member }: { file: Attachment; member: Member }) {
   const format = data?.format || member.format
   const media = /^(audio|video|mp4|mkv|mov|webm|mp3|m4a|avi|wav|ogg|flac)$/i.test(format)
   const singleImage = file.image && ref.kind === 'file'
+  const original = request.mode === 'original'
+  const canViewOriginal = /^(png|jpe?g|webp)$/i.test(format)
   const raw = request.mode === 'bytes'
   const preview = request.mode === 'preview'
   const busy = !data && !error
@@ -100,7 +104,12 @@ function Reader({ file, member }: { file: Attachment; member: Member }) {
         <B small disabled={busy} click={() => requestRead({ mode: 'preview' })}>
           {t('预览', 'Preview')}
         </B>
-        {!media && !singleImage && (
+        {canViewOriginal && data?.originalAvailable && (
+          <B small disabled={busy || (original && !error)} click={() => requestRead({ mode: 'original' })}>
+            {t('原图', 'Original')}
+          </B>
+        )}
+        {!media && !singleImage && !canViewOriginal && (
           <>
             <input
               type="search"
@@ -214,7 +223,11 @@ function Reader({ file, member }: { file: Attachment; member: Member }) {
         </p>
       )}
       {data?.warning && <small>{data.warning}</small>}
-      {data?.dataUrl && singleImage && preview ? (
+      {data?.dataUrl && original && data.original ? (
+        <div className="ref-original" tabIndex={0} aria-label={t('原图', 'Original image')}>
+          <img alt={member.name} src={data.dataUrl} />
+        </div>
+      ) : data?.dataUrl && singleImage && preview ? (
         <AttachmentEditor a={file} source={data.dataUrl} />
       ) : (
         data?.dataUrl && (
@@ -224,7 +237,11 @@ function Reader({ file, member }: { file: Attachment; member: Member }) {
               small
               click={() => {
                 const image = data.dataUrl!
-                const suffix = image.startsWith('data:image/jpeg') ? 'jpg' : 'png'
+                const suffix = image.startsWith('data:image/jpeg')
+                  ? 'jpg'
+                  : image.startsWith('data:image/webp')
+                    ? 'webp'
+                    : 'png'
                 const name =
                   member.name.split('/').pop() +
                   (media ? '-' + (data.time ?? 0) + 's' : data.page ? '-p' + data.page : '') +
