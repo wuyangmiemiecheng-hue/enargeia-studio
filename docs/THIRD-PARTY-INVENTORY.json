@@ -1,7 +1,7 @@
 {
   "lockfiles": {
-    "package-lock.json": "aaac9d1209eb614c2b54c02c856501084f56781d9cc45744f61d3972d5172a83",
-    "apps/desktop/src-tauri/Cargo.lock": "c4aff0d60319b9151ae54da36f88c96419188c357a49d076bc94fa1fac1ea315",
+    "package-lock.json": "3df34135e14ae074b066aefdbf369b0057ce0b921a95f544257cec74d1442a0e",
+    "apps/desktop/src-tauri/Cargo.lock": "dcd134bc16a248588b2d80c747f7b4f0a75e9a6bd2d86209efb30245053405e9",
     "packages/agents/Cargo.lock": "5de072ace82e9be055ec3db2218003a5d815e52a97684dbdd518696d43b1c2ec",
     "packages/updater/Cargo.lock": "c79cad896b19fb80bd1ca91e6603adb679a20ce4f29fcef1088b056c2e91f58e"
   },
@@ -736,6 +736,24 @@
     },
     {
       "system": "cargo",
+      "name": "color_quant",
+      "version": "1.1.0",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE": "a24abca538cdcc16c56812aa37746897a98dc9258de0487ad0b312162792f95f"
+      },
+      "checksums": [
+        "sha256:3d7b894f5411737b7867f4827955924d7c254fc9f4d91a6aad6b097804b1018b"
+      ]
+    },
+    {
+      "system": "cargo",
       "name": "combine",
       "version": "4.6.7",
       "scopes": [
@@ -893,6 +911,25 @@
     },
     {
       "system": "cargo",
+      "name": "core_detect",
+      "version": "1.0.0",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT/Apache-2.0"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE-APACHE": "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+        "LICENSE-MIT": "57895cdbc8febf233f2296b27ee98593e57f974896a4216b4a9629f5bd953f1d"
+      },
+      "checksums": [
+        "sha256:7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
+      ]
+    },
+    {
+      "system": "cargo",
       "name": "cpufeatures",
       "version": "0.2.17",
       "scopes": [
@@ -971,6 +1008,24 @@
       },
       "checksums": [
         "sha256:d0a5c400df2834b80a4c3327b3aad3a4c4cd4de0629063962b03235697506a28"
+      ]
+    },
+    {
+      "system": "cargo",
+      "name": "crunchy",
+      "version": "0.2.4",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE": "e35e8f8a37b546c01c7eb82d11d7554bb6292a29fc6147c21765d1e9c40b2bae"
+      },
+      "checksums": [
+        "sha256:460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
       ]
     },
     {
@@ -1433,6 +1488,27 @@
     },
     {
       "system": "cargo",
+      "name": "encoding_rs",
+      "version": "0.8.44",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "(Apache-2.0 OR MIT) AND BSD-3-Clause"
+      ],
+      "installed": true,
+      "notices": {
+        "COPYRIGHT": "1961703c278284db0ba353f5cfb2f3e2b1c1f584a2791db44aacfe7d78656f70",
+        "LICENSE-APACHE": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+        "LICENSE-MIT": "7dc2f64024477c92b147ae4a93bbcef90031b33ba0de6a84bd570d59e6c0688b",
+        "LICENSE-WHATWG": "b1d6d97b0476a82862312e776bd4f2b902fb6c53e46f28166ccd2f63b17d4f8a"
+      },
+      "checksums": [
+        "sha256:89253175e704ab869b04f9db224d38630e0211a53841a79181deae0889e169f5"
+      ]
+    },
+    {
+      "system": "cargo",
       "name": "equivalent",
       "version": "1.0.2",
       "scopes": [
@@ -1548,6 +1624,24 @@
       },
       "checksums": [
         "sha256:da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
+      ]
+    },
+    {
+      "system": "cargo",
+      "name": "fax",
+      "version": "0.2.7",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE": "153e780a0397642856de82bc0a73b306b84271302742ba2682f006b39e4646f5"
+      },
+      "checksums": [
+        "sha256:caf1079563223d5d59d83c85886a56e586cfd5c1a26292e971a0fa266531ac5a"
       ]
     },
     {
@@ -2243,6 +2337,25 @@
     },
     {
       "system": "cargo",
+      "name": "gif",
+      "version": "0.14.2",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE-APACHE": "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+        "LICENSE-MIT": "1b6f7ab81ae259795889e8f3855879c6a4dd4435b664106416c8d69b74c20760"
+      },
+      "checksums": [
+        "sha256:ee8cfcc411d9adbbaba82fb72661cc1bcca13e8bba98b364e62b2dba8f960159"
+      ]
+    },
+    {
+      "system": "cargo",
       "name": "gio",
       "version": "0.18.4",
       "scopes": [
@@ -2435,6 +2548,25 @@
       },
       "checksums": [
         "sha256:52ff3c5b21f14f0736fed6dcfc0bfb4225ebf5725f3c0209edeec181e4d73e9d"
+      ]
+    },
+    {
+      "system": "cargo",
+      "name": "half",
+      "version": "2.7.1",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE-APACHE": "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+        "LICENSE-MIT": "1847e0e0698142ed4347c1441a9fa81c8fbddd44b1d8bbcd5e3647f991759d7f"
+      },
+      "checksums": [
+        "sha256:6ea2d84b969582b4b1864a92dc5d27cd2b77b622a8d79306834f1be5ba20d84b"
       ]
     },
     {
@@ -3889,6 +4021,26 @@
       },
       "checksums": [
         "sha256:01c1738382f66ed56b3b9c8119e794a2e23148ac8ea214eda86622d4cb9d415a"
+      ]
+    },
+    {
+      "system": "cargo",
+      "name": "multiversion_no_op",
+      "version": "1.0.0",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "Apache-2.0 OR MIT"
+      ],
+      "installed": true,
+      "notices": {
+        "COPYRIGHT": "e08d6d9195b9428a64353f1392fb44c0acdf9cb5bdab00d1daa7b9a41bcd77fb",
+        "LICENSE-APACHE": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+        "LICENSE-MIT": "7dc2f64024477c92b147ae4a93bbcef90031b33ba0de6a84bd570d59e6c0688b"
+      },
+      "checksums": [
+        "sha256:743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
       ]
     },
     {
@@ -5834,6 +5986,24 @@
     },
     {
       "system": "cargo",
+      "name": "ruzstd",
+      "version": "0.8.3",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE": "4a02f4ce5599917e71cec1aedcbe43f2b0595a94a12819e00c8166eb522a91aa"
+      },
+      "checksums": [
+        "sha256:a7c1c839d570d835527c9a5e4db7cb2198683a988cb9d7293fc8674e6bd58fc8"
+      ]
+    },
+    {
+      "system": "cargo",
       "name": "same-file",
       "version": "1.0.6",
       "scopes": [
@@ -6408,6 +6578,25 @@
       },
       "checksums": [
         "sha256:e320a6c5ad31d271ad523dcf3ad13e2767ad8b1cb8f047f75a8aeaf8da139da2"
+      ]
+    },
+    {
+      "system": "cargo",
+      "name": "simdutf8",
+      "version": "0.1.5",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE-Apache": "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+        "LICENSE-MIT": "1847e0e0698142ed4347c1441a9fa81c8fbddd44b1d8bbcd5e3647f991759d7f"
+      },
+      "checksums": [
+        "sha256:e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
       ]
     },
     {
@@ -7276,6 +7465,24 @@
     },
     {
       "system": "cargo",
+      "name": "tiff",
+      "version": "0.10.3",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE": "8aaaf39c2b504caa31e58447c69817553aa57be3ec0ca15b0e70eada7f4330cd"
+      },
+      "checksums": [
+        "sha256:af9605de7fee8d9551863fd692cce7637f548dbd9db9180fcc07ccc6d26c336f"
+      ]
+    },
+    {
+      "system": "cargo",
       "name": "time",
       "version": "0.3.47",
       "scopes": [
@@ -7759,6 +7966,43 @@
       },
       "checksums": [
         "sha256:e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
+      ]
+    },
+    {
+      "system": "cargo",
+      "name": "twox-hash",
+      "version": "2.1.5",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE.txt": "c600573d4e2a3b6a541898aac0dae9f115f58d8caa199c92357ec36c887ba938"
+      },
+      "checksums": [
+        "sha256:86a801b3cea342a06d468c8710662aa29e5e05e4f5c0d62f00bbb7f2ad7941c2"
+      ]
+    },
+    {
+      "system": "cargo",
+      "name": "typed-path",
+      "version": "0.12.4",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE-APACHE": "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179",
+        "LICENSE-MIT": "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652"
+      },
+      "checksums": [
+        "sha256:54ec2755506471f54baf5e4bb5499d8e510cc1caf271270e778a736bd2d7336c"
       ]
     },
     {
@@ -8578,6 +8822,25 @@
       },
       "checksums": [
         "sha256:381336cfffd772377d291702245447a5251a2ffa5bad679c99e61bc48bacbf9c"
+      ]
+    },
+    {
+      "system": "cargo",
+      "name": "weezl",
+      "version": "0.1.12",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE-APACHE": "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+        "LICENSE-MIT": "603c83c4c200b7a9119c10f2e9f793d7f67a7b982682fd86a646f167a5e96efb"
+      },
+      "checksums": [
+        "sha256:a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
       ]
     },
     {
@@ -10069,6 +10332,42 @@
     },
     {
       "system": "cargo",
+      "name": "zip",
+      "version": "8.6.0",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE": "6ac8711fb340c62ce0a4ecd463342d3fa0e8e70de697c863a2e1c0c53006003c"
+      },
+      "checksums": [
+        "sha256:2d04a6b5381502aa6087c94c669499eb1602eb9c5e8198e534de571f7154809b"
+      ]
+    },
+    {
+      "system": "cargo",
+      "name": "zlib-rs",
+      "version": "0.6.10",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "Zlib"
+      ],
+      "installed": true,
+      "notices": {
+        "LICENSE": "1a7d409d51427f4f3edeb7c0a015fc0ef0369ce4a12b9d2ae01772ab35ad1536"
+      },
+      "checksums": [
+        "sha256:7e4ed0bf7436019eef56a2c8f4a7a7b420b63852ef94040b93a82877682feb14"
+      ]
+    },
+    {
+      "system": "cargo",
       "name": "zmij",
       "version": "1.0.21",
       "scopes": [
@@ -10107,6 +10406,22 @@
     {
       "system": "cargo",
       "name": "zune-core",
+      "version": "0.4.12",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT OR Apache-2.0 OR Zlib"
+      ],
+      "installed": true,
+      "notices": {},
+      "checksums": [
+        "sha256:3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a"
+      ]
+    },
+    {
+      "system": "cargo",
+      "name": "zune-core",
       "version": "0.5.1",
       "scopes": [
         "apps/desktop/src-tauri/Cargo.lock"
@@ -10122,6 +10437,22 @@
       },
       "checksums": [
         "sha256:cb8a0807f7c01457d0379ba880ba6322660448ddebc890ce29bb64da71fb40f9"
+      ]
+    },
+    {
+      "system": "cargo",
+      "name": "zune-jpeg",
+      "version": "0.4.21",
+      "scopes": [
+        "apps/desktop/src-tauri/Cargo.lock"
+      ],
+      "licenses": [
+        "MIT OR Apache-2.0 OR Zlib"
+      ],
+      "installed": true,
+      "notices": {},
+      "checksums": [
+        "sha256:29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713"
       ]
     },
     {
