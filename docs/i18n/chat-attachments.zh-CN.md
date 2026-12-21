@@ -71,7 +71,7 @@
 | 文件组过大 | 每个导入项上限 8 GiB。文件夹和归档各允许最多 2,048 个条目，含目录，最深 48 层。一条消息最多选择 4,096 个文件。网页剪贴板文件上限 32 MiB，较大文件请通过资源管理器或选择器引用。 |
 | 归档无法展开 | 尝试解密后的单卷标准 ZIP。不支持 ZIP64 中央目录、冲突的 Windows 文件名、不安全的路径或链接。展开总量上限 1 GiB。嵌套归档作为文件保留。无法展开的原件会显示警告，并默认排除。 |
 | 无法预览 7z 或 RAR | 检查 `C:\Program Files\7-Zip\7z.exe`。此外部读取器最多处理 256 个文件，限时 90 秒，进程内存上限 512 MiB。必要时可改用标准 ZIP。 |
-| 无法预览大文件 | PDF、图片和 Blender 解析器的输入各限 64 MiB，Blender 文件解压后同样限 64 MiB。图片最多 3,600 万像素，编码后预览上限 12 MiB。可导出较小副本，或按每次最多 65,536 字节读取。 |
+| 无法预览大文件 | PDF、图片和 Blender 解析器的输入各限 64 MiB，Blender 文件解压后同样限 64 MiB。图片最多 3,600 万像素，编码后预览上限 12 MiB。可请求 PNG、JPEG 或 WebP 原图，文件上限 20 MiB、3,600 万像素，解码后最多 128 MiB。可导出较小副本，或按每次最多 65,536 字节读取。 |
 | 进度停滞或磁盘空间不足 | 取消导入，释放空间后重试。预留原包、解压内容和临时副本所需的空间。最多同时导入两项，每项限时五分钟。 |
 
 [引用存储与授权](../../apps/desktop/src-tauri/src/references.rs) · [格式解析](../../apps/desktop/src-tauri/src/decode.rs) · [宿主选择范围](../../apps/desktop/src-tauri/src/reference_bridge.rs) · [客户端分批](../../packages/agents/src/references.rs) · [文件系统测试](../../apps/desktop/src-tauri/src/references/tests.rs)
