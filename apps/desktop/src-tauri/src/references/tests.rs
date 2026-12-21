@@ -353,3 +353,29 @@ fn seven_zip_decodes_when_installed_or_reports_missing_decoder() -> Result<()> {
     assert_eq!(read_db(&app.db, &a)?["hex"], "4344");
     Ok(())
 }
+
+#[test]
+fn rar_handlers_preserve_ordinary_files() -> Result<()> {
+    let (app, root, mut a) = fixture()?;
+    // Minimal, independently generated RAR4 and RAR5 records, each storing
+    // the three bytes "abc" as notes.txt without compression or links.
+    let samples: [&[u8];2]=[b"Rar!\x1a\x07\x00\xcf\x90s\x00\x00\x0d\x00\x00\x00\x00\x00\x00\x00$\xe8t\x00\x80)\x00\x03\x00\x00\x00\x03\x00\x00\x00\x02\xc2A$5\x00\x00!P\x140\x09\x00 \x00\x00\x00notes.txtabc\xc4={\x00@\x07\x00",b"Rar!\x1a\x07\x01\x00\xc5\x1a32\x03\x01\x00\x00G\xed]\xa2\x16\x02\x02\x03\x04\x03 \xc2A$5\x00\x00\x09notes.txtabc\x19\xb2:5\x03\x05\x00\x00"];
+    for data in samples {
+        let path = root.join("plain.rar");
+        fs::write(&path, data)?;
+        a["refId"] = json!(new_id());
+        a["path"] = json!(path);
+        let g = dispatch(&app, "ref_import", &a)?;
+        if !Path::new(r"C:\Program Files\7-Zip\7z.exe").is_file() {
+            assert!(s(&g, "warning").contains("7-Zip"));
+            assert_eq!(g["excluded"], json!(["1"]));
+            continue;
+        }
+        assert_eq!(g["kind"], "archive", "{g}");
+        assert_eq!(g["count"], 1);
+        assert_eq!(list_db(&app.db, &a)?["items"][0]["name"], "notes.txt");
+        a["member"] = json!("1");
+        assert_eq!(read_db(&app.db, &a)?["hex"], "616263");
+    }
+    Ok(())
+}

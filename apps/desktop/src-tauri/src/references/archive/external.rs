@@ -96,20 +96,54 @@ pub(super) fn expand(
         ensure!(text.len() <= 4 << 20, "{LIMIT}");
         Ok(text.replace('\r', ""))
     })?;
+    let selected = parse_listing(&listing, names, format)?;
+    for (raw, name, size) in selected {
+        import.check()?;
+        let mut cmd = native::command(bin);
+        cmd.current_dir(&import.stage)
+            .args(["x", "-ba", "-bd", "-mmt1", "-spd", "-so"])
+            .arg(format!("-t{format}"))
+            .arg(format!("-i!{raw}"))
+            .arg("--")
+            .arg(path);
+        let member = pipe(cmd, import.progress.clone(), import.started, |stream| {
+            import.ingest(name, stream, size, MAX_EXPANDED)
+        })?;
+        import.add(member);
+    }
+    Ok(())
+}
+
+fn parse_listing<'a>(
+    listing: &'a str,
+    names: &mut Names,
+    format: &str,
+) -> Result<Vec<(&'a str, String, u64)>> {
     let mut selected = vec![];
-    for entry in listing.trim_end().split("\n\n") {
+    // An empty final value (e.g. RAR's "Volume Index = ") still has a
+    // mandatory space after '='. Strip record separators only.
+    for entry in listing.trim_end_matches('\n').split("\n\n") {
         let mut fields = BTreeMap::new();
         for line in entry.lines() {
             let (k, v) = line.split_once(" = ").context(BAD)?;
             ensure!(fields.insert(k, v).is_none(), "{BAD}");
         }
         ensure!(fields.get("Encrypted") != Some(&"+"), "{ENCRYPTED}");
-        ensure!(
-            !fields
-                .keys()
-                .any(|k| k.contains("Link") || k.contains("Stream") || k.contains("Reparse")),
-            "{UNSAFE}"
-        );
+        // The RAR5 handler includes these four negative properties even
+        // for regular files. Never accept targets or stream indicators.
+        for (&key, &value) in &fields {
+            if matches!(
+                (format, key, value),
+                ("rar5", "Alternate Stream", "-")
+                    | ("rar5", "Symbolic Link" | "Hard Link" | "Copy Link", "")
+            ) {
+                continue;
+            }
+            ensure!(
+                !key.contains("Link") && !key.contains("Stream") && !key.contains("Reparse"),
+                "{UNSAFE}"
+            );
+        }
         let attributes = fields.get("Attributes").copied().unwrap_or_default();
         ensure!(
             !attributes.contains('L') && !attributes.contains(" l"),
@@ -124,19 +158,33 @@ pub(super) fn expand(
         }
     }
     ensure!(selected.len() <= 256, "{LIMIT}");
-    for (raw, name, size) in selected {
-        import.check()?;
-        let mut cmd = native::command(bin);
-        cmd.current_dir(&import.stage)
-            .args(["x", "-ba", "-bd", "-mmt1", "-spd", "-so"])
-            .arg(format!("-t{format}"))
-            .arg(format!("-i!{raw}"))
-            .arg("--")
-            .arg(path);
-        let member = pipe(cmd, import.progress.clone(), import.started, |stream| {
-            import.ingest(name, stream, size, MAX_EXPANDED)
-        })?;
-        import.add(member);
+    Ok(selected)
+}
+
+#[test]
+fn rar_empty_final_property_keeps_the_field_separator() -> Result<()> {
+    let listing = "Path = notes.txt\nSize = 25\nEncrypted = -\nVolume Index = \n\n";
+    let files = parse_listing(listing, &mut Names::default(), "rar")?;
+    assert_eq!(files, vec![("notes.txt", "notes.txt".into(), 25)]);
+    for invalid in [
+        listing.replace(" = -", " = +"),
+        listing.replace("notes.txt", "../notes.txt"),
+        listing.replace("Volume Index", "Symbolic Link"),
+        listing.replace("Index = ", "Index ="),
+    ] {
+        assert!(parse_listing(&invalid, &mut Names::default(), "rar").is_err());
+    }
+    let normal="Path = notes.txt\nSize = 3\nAlternate Stream = -\nSymbolic Link = \nHard Link = \nCopy Link = \nNT Security = \n\n";
+    assert_eq!(
+        parse_listing(normal, &mut Names::default(), "rar5")?.len(),
+        1
+    );
+    for invalid in [
+        normal.replace("Stream = -", "Stream = +"),
+        normal.replace("Link = ", "Link = target"),
+        normal.replace("Copy Link", "Reparse"),
+    ] {
+        assert!(parse_listing(&invalid, &mut Names::default(), "rar5").is_err());
     }
     Ok(())
 }

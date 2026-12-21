@@ -196,7 +196,19 @@ impl Import {
                 }
                 ensure!(!names.seen.is_empty(), "{BAD}");
             }
-            "7z" | "rar" => external::expand(self, path, format, &mut names)?,
+            "7z" => external::expand(self, path, format, &mut names)?,
+            "rar" => {
+                // 7-Zip exposes separate RAR4 and RAR5 decoders. Keep the
+                // public family label and pin both listing and extraction.
+                let mut header = [0; 8];
+                f.read_exact(&mut header).context(BAD)?;
+                let decoder = match &header {
+                    b"Rar!\x1a\x07\x01\x00" => "rar5",
+                    _ if header.starts_with(b"Rar!\x1a\x07\x00") => "rar",
+                    _ => bail!("{BAD}"),
+                };
+                external::expand(self, path, decoder, &mut names)?;
+            }
             _ => bail!("{BAD}"),
         }
         Ok(None)
