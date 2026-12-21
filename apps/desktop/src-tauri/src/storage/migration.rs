@@ -181,7 +181,7 @@ impl App {
         let parent = Path::new(s(a, "parent"));
         let disk = writable(parent)?;
         let mut dirs = DirectorySet::new();
-        let mut files = BTreeMap::new();
+        let files;
         let mut retained = vec![];
         let mut threads = 0usize;
         let (from, to, bytes) = if library {
@@ -196,10 +196,11 @@ impl App {
                 }
                 retained.push(PathBuf::from(s(&row, "cwd")));
             }
+            files = crate::references::scratch_files(db)?;
             (
                 db.root.clone(),
                 parent.join("Enargeia Library"),
-                db.history_size(),
+                db.history_size().saturating_add(files.values().sum()),
             )
         } else {
             let root = db.verify_dir(id)?;
@@ -245,7 +246,7 @@ impl App {
         }
         retained.sort();
         retained.dedup();
-        let public = json!({"from":from,"to":to,"bytes":bytes,"files":if library{1}else{files.len()},"free":free,"threads":threads,"retained":retained});
+        let public = json!({"from":from,"to":to,"bytes":bytes,"files":if library{1+files.len()}else{files.len()},"free":free,"threads":threads,"retained":retained});
         let identity = json!([from, to, library, threads, retained, destination_volume]);
         Ok(Plan {
             public,
@@ -289,7 +290,7 @@ impl App {
         let stage = plan.to.with_file_name(format!(".wb-stage-{}", new_id()));
         fs::create_dir(&stage)?;
         if plan.library {
-            self.publish_library(&plan.to, &stage)?;
+            self.publish_library(&plan.to, &stage, &plan.files)?;
         } else {
             self.publish_project(s(a, "id"), &plan, &stage)?;
         }
@@ -298,9 +299,23 @@ impl App {
         )
     }
 
-    fn publish_library(&self, to: &Path, stage: &Path) -> Result<()> {
+    fn publish_library(
+        &self,
+        to: &Path,
+        stage: &Path,
+        files: &BTreeMap<PathBuf, u64>,
+    ) -> Result<()> {
         let id = new_id();
         snapshot_index(&self.db, stage)?;
+        for rel in files.keys() {
+            let target = stage.join(rel);
+            fs::create_dir_all(target.parent().context("Missing reference folder")?)?;
+            let digest = copy_verified(&self.db.root.join(rel), &target)?;
+            ensure!(
+                rel.file_stem().and_then(|s| s.to_str()) == Some(digest.as_str()),
+                "Scratch attachment changed during migration"
+            );
+        }
         {
             let copy = Store::existing(stage.to_owned())?;
             copy.set("library-id", &json!(id))?;
